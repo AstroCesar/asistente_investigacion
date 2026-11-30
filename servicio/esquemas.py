@@ -1,0 +1,45 @@
+"""Datos que recibe y devuelve la API de este primer hito."""
+
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class Consulta(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    pregunta: str = Field(
+        min_length=3,
+        max_length=500,
+        description="Pregunta sobre los archivos cargados, entre 3 y 500 caracteres.",
+        examples=["¿Cada cuánto se planifican las tomas?"],
+    )
+
+
+class Respuesta(BaseModel):
+    respuesta: str = Field(description="Texto de la respuesta o aviso de información insuficiente.")
+    fuentes: list[str] = Field(
+        description="Nombres de los archivos cargados que respaldan la respuesta; vacía si no hay."
+    )
+
+
+class DocumentoCargado(BaseModel):
+    documento_id: str = Field(description="Identificador opaco para consultar esta carga.")
+    fuente: str = Field(description="Nombre del archivo recibido.")
+    estado: str = Field(description="Dónde quedó guardado el contenido en esta etapa.")
+    fragmentos_indexados: int = Field(description="Fragmentos guardados en Chroma; todavía son cero.")
+
+
+class Salud(BaseModel):
+    estado: str = Field(description="Estado del proceso HTTP.")
+
+
+class CampoInvalido(BaseModel):
+    campo: str = Field(description="Campo de la petición que no cumple una regla.")
+    problema: str = Field(description="Regla que no se cumplió.")
+
+
+class ErrorRespuesta(BaseModel):
+    codigo: str = Field(description="Código estable para identificar el error.")
+    mensaje: str = Field(description="Explicación breve para quien usa la API.")
+    campos: list[CampoInvalido] | None = Field(
+        default=None, description="Detalle de los campos inválidos, si corresponde."
+    )

@@ -10,7 +10,7 @@ Un investigador científico reúne artículos, notas y a veces tablas para traba
 
 - RF-01: La persona carga archivos TXT o Markdown con artículos, notas o tablas pequeñas, de a uno y en distintos momentos; el sistema añade el contenido al índice del proyecto sin borrar lo anterior y conserva el nombre de cada archivo como fuente.
 - RF-02: La persona hace una pregunta sobre esos archivos y recibe una respuesta que cita un archivo cargado donde realmente aparece el dato. Si los fragmentos recuperados no sostienen la respuesta, el sistema lo dice sin inventar datos ni fuentes.
-- RF-03: FastAPI expone la carga de archivos y la consulta mediante `POST /documentos` y `POST /consultas`, con respuestas JSON que incluyen las fuentes.
+- RF-03: FastAPI expone la carga de archivos y la consulta mediante `POST /documentos` y `POST /consultas`, con respuestas JSON que incluyen las fuentes. Para controlar entradas demasiado largas en este prototipo, la pregunta tendrá entre 3 y 500 caracteres después de quitar los espacios de los extremos.
 - RF-04: Docker levanta el servicio y conserva el índice de Chroma en un volumen entre reinicios.
 - RF-05: La persona puede cargar directamente archivos PDF con texto seleccionable y las citas incluyen el número de página cuando se puede extraer.
 - RF-06: La persona carga una tabla grande de mediciones en un formato estructurado y consulta sus filas con filtros y cálculos que respetan unidades y datos faltantes; más adelante puede combinarla con los artículos del mismo proyecto.
@@ -48,14 +48,14 @@ Diagrama: docs/diagrama_arquitectura.png
 - Exposición: FastAPI permite probar la carga y la consulta con dos endpoints y respuestas JSON, sin construir una interfaz web ni cuentas en esta versión.
 - Empaquetado: Docker reúne FastAPI y la orquestación para repetir el arranque en otra máquina. El volumen deja el índice fuera de la capa del contenedor, así se conserva aunque el contenedor se reemplace.
 
-El diagrama muestra la arquitectura que vamos a construir durante el Módulo 3. El Gate 2 ya tiene recuperación, citas y controles sobre un corpus fijo; la carga de TXT o Markdown, FastAPI y Docker aún no están implementados. Para esta demostración usaremos material público o de prueba, porque el modelo y los embeddings actuales llaman a Gemini. Los archivos privados que no deban salir del entorno del investigador quedan para una versión local posterior.
+El diagrama muestra la arquitectura que vamos construyendo durante el Módulo 3. El Gate 2 ya tiene recuperación, citas y controles sobre un corpus fijo. En el Bloque 35 agregamos una API que recibe TXT o Markdown y responde dos preguntas de práctica, pero los archivos todavía quedan solo en memoria. El índice propio con Chroma, las consultas a Gemini sobre esos archivos y Docker vienen en los siguientes hitos. Para esas pruebas usaremos material público o de práctica; los archivos privados que no deban salir del equipo quedan para una versión local posterior.
 
 ## 4. Criterios de aceptación
 
 Cada prueba parte de un índice vacío, separado del corpus del Gate 2, salvo cuando el criterio indica que se cargan archivos antes de consultar. Las notas simuladas están en `docs/datos_prueba/`. Para probar el contador se usa `_collection.count()` sobre esa misma colección de Chroma antes y después de la operación.
 
 - CA-01 (RF-03): Con el índice de prueba vacío, al enviar `{"pregunta": "¿Cada cuánto se planifican las tomas?"}` a `POST /consultas`, el servicio devuelve HTTP 200 y un JSON donde `respuesta` es "No tengo información suficiente y verificada para responder esto." y `fuentes` es `[]`.
-- CA-02 (RF-03): Al enviar `{"pregunta": ""}` a `POST /consultas`, el servicio devuelve HTTP 422 con un error en JSON.
+- CA-02 (RF-03): Al enviar `{"pregunta": ""}` o una pregunta de 600 caracteres a `POST /consultas`, el servicio devuelve HTTP 422 con un error en JSON que identifica el campo `pregunta` sin repetir el texto recibido.
 - CA-03 (RF-01): Al enviar `docs/datos_prueba/plan_transito.txt` en el campo multipart `archivo` de `POST /documentos`, la respuesta HTTP 201 identifica `plan_transito.txt` como fuente y el contador de Chroma indica al menos 1 fragmento nuevo.
 - CA-04 (RF-01): Al enviar un TXT vacío llamado `vacio.txt` en el campo multipart `archivo` de `POST /documentos`, el servicio devuelve HTTP 400 y `_collection.count()` conserva el mismo valor de antes del envío.
 - CA-05 (RF-02): Tras cargar las dos notas de `docs/datos_prueba/`, la pregunta "¿Cada cuánto se planifican las tomas?" recibe "cada 10 minutos" y cita `plan_transito.txt`.
