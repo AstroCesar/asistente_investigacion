@@ -24,6 +24,9 @@ ARCHIVOS_ENTREGA = (
     "verificar_stack.py", "buscar_secretos.py", "verificar_entrega.py",
     "docs/verificacion_cruzada.md",
 )
+# El README también menciona este estado local del Gate 2. Se crea al aprobar
+# un prompt y .gitignore lo excluye; un clon nuevo no debe traerlo.
+ARCHIVOS_GENERADOS = {"prompt_activo.json"}
 
 
 def leer(ruta: str) -> str | None:
@@ -100,7 +103,8 @@ def archivos_existentes() -> tuple[bool, str]:
                if not enlace.startswith(("https://", "http://", "#"))]
     en_codigo = re.findall(r"(?<!`)`([^`\n]+)`(?!`)", texto)
     patron_archivo = r"[\w./-]+\.(?:py|md|txt|yaml|yml|json|jsonl|svg|png|toml)"
-    citados = [nombre for nombre in en_codigo if re.fullmatch(patron_archivo, nombre)]
+    citados = [nombre for nombre in en_codigo
+               if re.fullmatch(patron_archivo, nombre) and nombre not in ARCHIVOS_GENERADOS]
     rutas = sorted(set(ARCHIVOS_ENTREGA) | set(locales) | set(citados))
     def existe(ruta: str) -> bool:
         if (RAIZ / ruta).is_file():

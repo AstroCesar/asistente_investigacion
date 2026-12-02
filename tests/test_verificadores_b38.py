@@ -35,6 +35,19 @@ def test_readme_sin_titulo_y_con_enlace_roto(monkeypatch):
     assert "verificar_todo_b38.py" in evidencia
 
 
+def test_estado_local_del_prompt_no_se_exige_en_clon(tmp_path, monkeypatch):
+    for nombre in verificar_entrega.ARCHIVOS_ENTREGA:
+        ruta = tmp_path / nombre
+        ruta.parent.mkdir(parents=True, exist_ok=True)
+        ruta.write_text("archivo de prueba", encoding="utf-8")
+    (tmp_path / "README.md").write_text(
+        "El estado local se guarda en `prompt_activo.json`.\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(verificar_entrega, "RAIZ", tmp_path)
+    assert verificar_entrega.archivos_existentes()[0]
+
+
 def test_puerto_sin_direccion_en_readme(monkeypatch):
     datos = {"services": {"api": {"ports": [{"published": "8000"}]},
                           "interfaz": {"ports": [{"published": "8080"}]}}}
