@@ -75,6 +75,8 @@ print(all(no_compensables.values()))         # True
 
 ## Último chequeo local
 
+Nota para quien repita el ensayo: el archivo de dependencias que entonces se llamaba `requirements.txt` ahora se llama `requirements-gate2.txt`. El nombre `requirements.txt` quedó reservado para la API del Módulo 3.
+
 Después de la aprobación y la consulta real, pasaron **28 pruebas** del proyecto. `python verificar_entorno.py` encontró la clave, el modelo y el índice sin imprimir valores secretos. Con los archivos actuales preparados para Git hice otra copia limpia en `D:\Proyectos\Curso_Skillnest_IA\_gate2_clean_final_249980b2`: no incluí `.env`, `vectorstore/` ni `prompt_activo.json`. Creé un entorno Python nuevo, instalé `requirements.txt`, corrí `pip check` sin dependencias rotas y repetí las **28 pruebas**: pasaron.
 
 Al principio, esa copia todavía tenía la clave de ejemplo. Google la rechazó y Chroma dejó una colección vacía; corregí `verificar_entorno.py` para que detecte el valor de ejemplo y cuente los fragmentos reales. Después de configurar la clave en la copia, `python indexar_corpus.py` guardó **10 nuevos**, `python verificar_entorno.py` encontró **10 fragmentos** y la consulta real terminó sin errores. Sus eventos compartieron `trace-e86701f1`, usó **244 tokens de entrada y 31 de salida** y respondió con `[1] cliente_reintento.py`. La huella fue `717e37e31b73`, la versión anterior: la aprobación del prompt en el proyecto principal no se copió a esta instalación. No copié la clave del proyecto principal ni subí el archivo `.env` de la prueba.

@@ -1,19 +1,122 @@
 # Asistente de investigación
 
-Mi idea es construir un asistente que me ayude con la investigación astronómica. Todavía estamos armando la base. En el primer módulo hice consultas directas a Gemini; en este ya puedo guardar textos, buscar los que tienen relación con una pregunta y responder mostrando de qué archivo salió la información.
+**Un prototipo para consultar fuentes elegidas por quien investiga y comprobar de dónde sale cada respuesta.**
 
-Por ahora el corpus es chico: cinco fragmentos que explican partes del programa y cinco fichas inventadas para practicar cómo se organizaría una observación. Las fichas están en `corpus_practica.py` y no representan observaciones reales. El asistente todavía no lee artículos ni PDF ni consulta un catálogo de estrellas. Me sirve para probar el recorrido completo antes de incorporar fuentes de investigación.
+---
 
-## Gate 2: indexar y consultar el RAG
+## El problema que aborda
 
-Estas instrucciones son para Windows PowerShell. Probé las dependencias de `requirements.txt` con Python 3.14.7. Para instalar estas versiones, usa Python 3.12 o superior.
+Al investigar un tema, los artículos, notas y tablas pueden terminar repartidos entre muchos archivos. Encontrar un dato lleva tiempo; después hay que volver al documento original para comprobarlo. Una IA también puede dar una respuesta convincente sin que esos archivos la respalden. Este proyecto acota la consulta al material seleccionado para el estudio y pone la fuente junto a la respuesta. Cuando no encuentra respaldo suficiente, debe decirlo. La cita permite revisar la afirmación, no garantiza por sí sola que sea correcta.
+
+## Estado del proyecto
+
+| Pieza | Qué funciona hoy | Qué falta integrar |
+| --- | --- | --- |
+| RAG del Gate 2 | Indexa diez fragmentos de un corpus fijo, busca en Chroma y consulta a Gemini con citas, filtro de inyección y registros por consulta. | Usar los archivos que carga el investigador. |
+| API del Módulo 3 | Recibe TXT y Markdown, valida entradas y devuelve JSON con respuesta y fuente en dos consultas de práctica. | Indexar y recuperar el contenido general de esos archivos. |
+| Docker | Empaqueta la API, responde en `/salud` y corre con un usuario sin privilegios. | Conservar el futuro índice en un volumen entre reinicios. |
+
+Los diez fragmentos del Gate 2 incluyen cinco textos sobre este programa y cinco fichas inventadas para ensayar. Las fichas no son observaciones científicas. La API del Módulo 3 también trabaja con notas de prueba; por ahora guarda cada archivo en memoria y lo pierde al quitar el contenedor.
+
+## Avance de las actividades
+
+| Etapa | Qué quedó hecho | Dónde se comprueba |
+| --- | --- | --- |
+| Gate 2 | RAG con índice persistente, recuperación citada, registros por consulta, filtro de inyección y supervisión humana para acciones de riesgo. | [Ensayo y revisión del Gate 2](docs/entrega_gate2.md), [`servicio_rag.py`](servicio_rag.py), [`test_gate2.py`](test_gate2.py) |
+| Bloques 33 y 34 | Problema, alcance de 30 horas, arquitectura prevista, criterios de aceptación y cinco hitos revisados. | [Ficha funcional](docs/ficha_diseno_funcional.md), [revisión del alcance](docs/revision_alcance.md), [`verificar_ficha_completa.py`](verificar_ficha_completa.py) |
+| Bloque 35 | Primera API con carga de TXT y Markdown, consultas, modelos de entrada y salida y documentación en `/docs`. | [`servicio/main.py`](servicio/main.py), [`servicio/esquemas.py`](servicio/esquemas.py) |
+| Bloque 36 | Validación de entradas y pruebas de las mismas rutas desde Python y desde un cliente HTTP externo. | [Registro de 16 casos](docs/registro_pruebas.md), [`casos.py`](casos.py), [`tests/test_api.py`](tests/test_api.py) |
+| Bloque 37 | La imagen final `0.3` pasó las siete reglas del Dockerfile y las seis comprobaciones en ejecución. Dentro del contenedor pasaron los 16 casos HTTP. | [`Dockerfile`](Dockerfile), [`.dockerignore`](.dockerignore), [`verificar_dockerfile.py`](verificar_dockerfile.py), [`verificar_imagen.py`](verificar_imagen.py) |
+
+La tabla reúne pruebas del prototipo en cada etapa. La imagen de Docker empaqueta la **API actual**; todavía no empaqueta el RAG con los archivos que carga una persona.
+
+`requirements.txt` fija las librerías que necesita la API dentro del contenedor y `requirements-dev.txt` agrega las de prueba. Conservé las dependencias del RAG anterior en `requirements-gate2.txt` para poder instalarlo por separado.
+
+---
+
+## Arquitectura de la aplicación
+
+El servicio separa la entrada HTTP de la lógica que responde. [`servicio/main.py`](servicio/main.py) recibe archivos y preguntas, valida las peticiones y devuelve JSON. [`servicio/logica.py`](servicio/logica.py) guarda los textos en memoria y busca los dos datos preparados para esta etapa. El contenedor ejecuta esas piezas sin incluir claves ni el índice del Gate 2.
+
+![Dos recorridos actuales del prototipo: API con archivos en memoria y RAG del Gate 2 con corpus fijo; la conexión entre ambos está pendiente](docs/arquitectura_actual_readme.png)
+
+El [diagrama en SVG](docs/arquitectura_actual_readme.svg) permite ampliar el esquema sin perder nitidez.
+
+El RAG del Gate 2 corre por separado en [`servicio_rag.py`](servicio_rag.py). Allí están la indexación persistente, la recuperación de fragmentos, el filtro y la consulta a Gemini. El siguiente hito conectará ese recorrido con los archivos recibidos por FastAPI y usará un índice propio, separado del corpus del Gate 2. El [diagrama de la solución prevista](docs/diagrama_arquitectura.png) muestra esa integración completa; todavía no representa el estado de la API actual.
+
+---
+
+## Probar la API actual
+
+Desde la raíz del repositorio, con Docker Desktop abierto y el puerto 8000 libre:
+
+```powershell
+docker build -t asistente-investigacion:0.3 .
+docker run -d --name investigacion-demo -p 8000:8000 asistente-investigacion:0.3
+curl.exe http://127.0.0.1:8000/salud
+```
+
+La última orden debe devolver `{"estado":"ok"}`. Ahora carga una nota de prueba y hazle una pregunta:
+
+```powershell
+curl.exe -F "archivo=@docs/datos_prueba/plan_transito.txt" http://127.0.0.1:8000/documentos
+$cuerpo = @{ pregunta = "¿Cada cuánto se planifican las tomas?" } | ConvertTo-Json -Compress
+Invoke-RestMethod -Uri "http://127.0.0.1:8000/consultas" -Method Post -ContentType "application/json; charset=utf-8" -Body ([Text.Encoding]::UTF8.GetBytes($cuerpo))
+```
+
+La respuesta de esa prueba incluye el dato y el archivo donde aparece:
+
+```json
+{"respuesta":"Las tomas se planifican cada 10 minutos.","fuentes":["plan_transito.txt"]}
+```
+
+Al terminar, usa `docker stop investigacion-demo` y `docker rm investigacion-demo`. Esta versión guarda lo cargado en la memoria del contenedor: al quitarlo, también se pierden esos archivos. Para ver las rutas y los modelos de entrada y salida, abre `http://127.0.0.1:8000/docs` mientras esté encendido.
+
+Para repetir la comprobación del Bloque 37, instala las dependencias de prueba en tu entorno virtual y ejecuta los dos verificadores desde la raíz:
+
+```powershell
+python -m pip install -r requirements-dev.txt
+python verificar_dockerfile.py
+docker build -t asistente-investigacion:0.3 .
+python verificar_imagen.py asistente-investigacion:0.3
+docker ps -a
+```
+
+El primero revisa siete reglas del Dockerfile. El segundo arranca un contenedor temporal en el puerto 8099, comprueba la ruta de salud, el usuario, los archivos incluidos, los 16 casos HTTP y el estado de salud de Docker. Al terminar, elimina ese contenedor. Si una comprobación falla, el script lo indica y termina con código de error.
+
+La imagen final `0.3` pasó dos veces las seis comprobaciones y `docker ps -a` no mostró contenedores restantes. También probé una copia temporal del Dockerfile con `USER root`: falló la regla DF-4 y el script terminó con código 1. Con una imagen derivada que corría como root, el verificador de la imagen falló en IMG-3 aunque `/salud`, los 16 casos y el estado de salud seguían bien. Dio 5 de 6 y retiró el contenedor. El Dockerfile de trabajo quedó con `USER app`.
+
+Después exporté los archivos preparados para Git a una carpeta nueva, sin `.env` ni entorno virtual. Desde esa copia, Docker construyó la imagen y `/salud` respondió 200. El contenedor se retiró al terminar. Queda la prueba en otro equipo con un clon del repositorio, como pide el último paso de la actividad.
+
+## Pruebas y resultados
+
+| Prueba | Resultado | Alcance de la medición |
+| --- | --- | --- |
+| [Casos HTTP de la API](docs/registro_pruebas.md) | 16 de 16 cumplidos | Rutas, validaciones, dos respuestas de práctica y casos sin información. |
+| [Imagen de Docker](verificar_imagen.py) | 6 de 6 en la versión `0.3` | Salud, usuario, contenido de `/app`, los 16 casos HTTP y estado `healthy`. |
+| [Recuperación del Gate 2](resultados_evaluacion.txt) | 14 de 14 preguntas con respuesta recuperaron su fragmento; precisión@3 de 0,311 y recall@3 de 1,000 | Corpus fijo de diez fragmentos. No mide archivos cargados por la API. |
+| [Evaluación prevista para el Módulo 3](docs/datos_prueba/preguntas_evaluacion.md) | Pendiente | Diez preguntas sobre archivos cargados, una vez conectada la recuperación real. |
+
+## Alcance de esta versión
+
+1. Los archivos de entrada son TXT o Markdown preparados y revisados antes de cargarlos. La [guía de preparación](docs/guia_preparacion_fuentes.md) explica cómo separar artículos, notas y tablas pequeñas.
+2. La carga directa de PDF, las tablas grandes con filtros y cálculos, y la combinación de datos numéricos con artículos quedan para otra etapa. Una tabla grande necesita conservar unidades, valores faltantes y filas concretas; dividirla en texto no resuelve eso.
+3. El prototipo usa Gemini en el RAG del Gate 2. Para trabajar con material privado habrá que probar una versión donde modelo, embeddings e índice funcionen localmente, sin enviar ese material a una API externa.
+
+La [ficha de diseño funcional](docs/ficha_diseno_funcional.md) reúne los requisitos, criterios de aceptación, arquitectura prevista y plan de construcción. Las secciones siguientes conservan las instrucciones y ensayos de los módulos anteriores.
+
+---
+
+## Base técnica: el RAG del Gate 2
+
+Estas instrucciones son para Windows PowerShell. Probé las dependencias de `requirements-gate2.txt` con Python 3.14.7. Para instalar estas versiones, usa Python 3.12 o superior.
 
 ```powershell
 git clone https://github.com/AstroCesar/asistente_investigacion.git
 cd asistente_investigacion
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-gate2.txt
 Copy-Item .env.example .env
 notepad .env
 ```
@@ -52,9 +155,9 @@ La corrida real y mi revisión de la rúbrica están en `docs/entrega_gate2.md`.
 
 También probé la instalación en carpetas nuevas, sin copiar `.env` ni el índice. Instalé las dependencias, corrí las pruebas e hice consultas reales a Gemini desde esas copias con una clave configurada en cada una. Después agregué `--mostrar-supervision`, probé `s` y `n`, y corrí la consulta real con esa opción. Dejé los resultados en `docs/entrega_gate2.md`.
 
-## Lo que quiero hacer después
+## Del Gate 2 al servicio actual
 
-Este Gate 2 prueba que las piezas funcionan juntas con un corpus de práctica. Más adelante quiero usar la misma base para un asistente que me ayude a investigar: cargar fuentes astronómicas que pueda revisar, buscar información sobre estrellas u otros objetos y ver de dónde sale cada respuesta. Ahí tendré que decidir qué datos reales usar y cómo mantenerlos al día. La indexación, la búsqueda, las citas y los controles ya están en partes separadas, así que puedo cambiar el corpus y mejorar cada parte sin rehacer todo el programa. Eso todavía es trabajo pendiente, no una función que esté lista hoy.
+El Gate 2 comprobó la indexación, la búsqueda, las citas y los controles sobre un corpus de práctica. La API del Módulo 3 suma la carga de archivos y las rutas HTTP. Conectar ambas partes permitirá consultar las fuentes seleccionadas para un estudio y comprobar cada respuesta contra esos archivos. Todavía falta probar esa unión con material de investigación y definir cómo mantenerlo actualizado.
 
 ## Primer módulo: consulta directa a Gemini (Windows, PowerShell)
 
@@ -65,7 +168,7 @@ git clone https://github.com/AstroCesar/asistente_investigacion.git
 cd asistente_investigacion
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-gate2.txt
 Copy-Item .env.example .env
 ```
 
@@ -126,12 +229,12 @@ Estas pruebas simulan las respuestas de la API y las esperas; no gastan tokens.
 
 ## Ensayo de instalación limpia
 
-El 22 de octubre de 2026 cloné este repositorio desde GitHub en otra carpeta (`prueba-gate1`). Creé un entorno virtual nuevo, instalé lo indicado en `requirements.txt` y configuré la clave en un `.env` local. El script recibió una respuesta de Gemini y terminó sin errores. También comprobé que Git solo registra `.env.example`, no la clave real.
+El 22 de octubre de 2026 cloné este repositorio desde GitHub en otra carpeta (`prueba-gate1`). Creé un entorno virtual nuevo, instalé las dependencias que hoy están en `requirements-gate2.txt` y configuré la clave en un `.env` local. El script recibió una respuesta de Gemini y terminó sin errores. También comprobé que Git solo registra `.env.example`, no la clave real.
 
 Antes del ensayo faltaba este README. Lo agregué para que otra persona tenga los pasos sin depender de cómo tengo configurado mi computador.
 
 Repetí la prueba en otro computador con Windows 10 y Python 3.13.15. El programa también recibió una respuesta de Gemini. Ahí PowerShell bloqueó la activación del entorno; usé el cambio temporal indicado arriba. No faltaron dependencias.
 
-El 22 de octubre repetí el ensayo desde otro clon (`prueba-gate1-main`), esta vez ejecutando `python main.py`. Instalé las dependencias desde `requirements.txt`, configuré un `.env` local y recibí una respuesta de Gemini. Al revisar las instrucciones encontré que el comentario de `.env.example` mencionaba otros proveedores y que el README podía indicar más claramente dónde editar la clave. Aclaré ambos textos; no hubo que cambiar el código ni las dependencias.
+El 22 de octubre repetí el ensayo desde otro clon (`prueba-gate1-main`), esta vez ejecutando `python main.py`. Instalé las dependencias que hoy están en `requirements-gate2.txt`, configuré un `.env` local y recibí una respuesta de Gemini. Al revisar las instrucciones encontré que el comentario de `.env.example` mencionaba otros proveedores y que el README podía indicar más claramente dónde editar la clave. Aclaré ambos textos; no hubo que cambiar el código ni las dependencias.
 
 Antes de entregar Gate 1, ejecuté de nuevo `python main.py` desde la carpeta principal. Recibí una respuesta de Gemini sobre la distancia al centro de la Vía Láctea y el programa terminó sin errores.

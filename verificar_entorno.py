@@ -16,7 +16,7 @@ DIRECTORIO_INDICE = Path(__file__).with_name("vectorstore")
 def main():
     problemas = []
     print("Python:", sys.version.split()[0])
-    # Las versiones de requirements.txt se probaron con Python 3.14.
+    # Las versiones de requirements-gate2.txt se probaron con Python 3.14.
     if sys.version_info < (3, 12):
         problemas.append("usar Python 3.12 o superior con estas versiones fijadas")
 
@@ -25,14 +25,14 @@ def main():
             print(f"{paquete}: {version(paquete)}")
         except PackageNotFoundError:
             print(f"{paquete}: FALTA")
-            problemas.append(f"instalar {paquete} desde requirements.txt")
+            problemas.append(f"instalar {paquete} desde requirements-gate2.txt")
 
     valor_ejemplo = None
     clave_en_archivo = None
     try:
         from dotenv import dotenv_values, load_dotenv
     except ImportError:
-        aviso = "instalar python-dotenv desde requirements.txt"
+        aviso = "instalar python-dotenv desde requirements-gate2.txt"
         if aviso not in problemas:
             problemas.append(aviso)
     else:
