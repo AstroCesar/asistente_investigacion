@@ -62,7 +62,7 @@ def base_fija(ins: list[tuple[str, str]]) -> tuple[bool, str]:
     return fija, f"imagen base {base}" if fija else f"{base} no fija una versión"
 
 
-def dependencias_antes(ins: list[tuple[str, str]]) -> tuple[bool, str]:
+def dependencias_antes(ins: list[tuple[str, str]], contexto: Path = RAIZ) -> tuple[bool, str]:
     copias_requisitos = [i for i, (nombre, resto) in enumerate(ins)
                          if nombre == "COPY" and "requirements" in resto]
     instalaciones = [i for i, (nombre, resto) in enumerate(ins)
@@ -75,10 +75,10 @@ def dependencias_antes(ins: list[tuple[str, str]]) -> tuple[bool, str]:
         return False, "el código se copia antes de instalar las librerías"
     if any(nombre == "COPY" and resto.split()[:1] == ["."] for nombre, resto in ins):
         return False, "COPY . . incluye archivos que el servicio no necesita"
-    dockerignore = leer(RAIZ / ".dockerignore")
+    dockerignore = leer(contexto / ".dockerignore")
     for posicion in copias_requisitos:
         archivo = ins[posicion][1].split()[0]
-        if not (RAIZ / archivo).is_file():
+        if not (contexto / archivo).is_file():
             return False, f"{archivo} no existe para COPY"
         if dockerignore is not None and not incluido_en_contexto(archivo, dockerignore):
             return False, f".dockerignore excluye {archivo} del contexto"
@@ -116,8 +116,8 @@ def sin_secretos(ins: list[tuple[str, str]]) -> tuple[bool, str]:
     return True, "ningún ENV ni ARG con nombre de secreto"
 
 
-def ignora_lo_sensible(_: list[tuple[str, str]]) -> tuple[bool, str]:
-    texto = leer(RAIZ / ".dockerignore")
+def ignora_lo_sensible(_: list[tuple[str, str]], contexto: Path = RAIZ) -> tuple[bool, str]:
+    texto = leer(contexto / ".dockerignore")
     if texto is None:
         return False, "falta .dockerignore"
     lineas = [linea.strip() for linea in texto.splitlines()
@@ -154,7 +154,10 @@ def ejecutar(ruta: Path) -> bool:
     ins = instrucciones(texto)
     cumplidas = 0
     for codigo, descripcion, prueba in COMPROBACIONES:
-        ok, detalle = prueba(ins)
+        if codigo in {"DF-2", "DF-6"}:
+            ok, detalle = prueba(ins, ruta.resolve().parent)
+        else:
+            ok, detalle = prueba(ins)
         print(f"{'PASA ' if ok else 'FALLA'} {codigo} {descripcion} -> {detalle}")
         cumplidas += int(ok)
     print(f"\n{cumplidas} de {len(COMPROBACIONES)} reglas cumplidas")

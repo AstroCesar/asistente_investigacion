@@ -1,0 +1,22 @@
+name: asistente-investigacion
+
+services:
+  api:
+    build: .
+    image: asistente-investigacion/api:0.4
+    environment:
+      API_KEY: ${API_KEY:-}
+      ENTORNO: ${ENTORNO:-desarrollo}
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  interfaz:
+    build: ./interfaz
+    image: asistente-investigacion/interfaz:0.1
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:8080:8000"
+    depends_on:
+      api:
+        condition: service_healthy

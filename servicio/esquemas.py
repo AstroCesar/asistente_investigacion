@@ -30,6 +30,8 @@ class DocumentoCargado(BaseModel):
 
 class Salud(BaseModel):
     estado: str = Field(description="Estado del proceso HTTP.")
+    entorno: str = Field(description="Entorno declarado al arrancar el contenedor.")
+    modelo: str = Field(description="Indica si la clave está presente, sin mostrarla.")
 
 
 class CampoInvalido(BaseModel):

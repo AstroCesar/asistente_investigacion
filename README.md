@@ -1,62 +1,150 @@
 # Asistente de investigación
 
-**Un prototipo para consultar fuentes elegidas por quien investiga y comprobar de dónde sale cada respuesta.**
+Este repositorio reúne la API de práctica, una interfaz pequeña para probarla desde el navegador y el RAG del Gate 2. La API recibe TXT o Markdown y responde por HTTP; el RAG busca y cita información de un corpus fijo de diez fragmentos. Todavía funcionan por separado: cargar un archivo en la API no lo incorpora al RAG.
+
+La idea del proyecto es que una persona pueda reunir las fuentes de un estudio, preguntar sobre ellas y volver al archivo que respalda cada dato. Para llegar ahí falta conectar la carga con la recuperación de fragmentos. La versión de hoy permite comprobar las rutas, las respuestas, los secretos y la conexión entre dos contenedores con datos de práctica.
+
+[Qué hace hoy](#qué-hace-hoy-la-api) · [Arquitectura](#cómo-funciona) · [Cómo arrancar](#cómo-arrancar) · [Pruebas](#comprobaciones) · [Trabajo realizado](#registro-del-trabajo)
 
 ---
 
-## El problema que aborda
+## Qué hace hoy la API
 
-Al investigar un tema, los artículos, notas y tablas pueden terminar repartidos entre muchos archivos. Encontrar un dato lleva tiempo; después hay que volver al documento original para comprobarlo. Una IA también puede dar una respuesta convincente sin que esos archivos la respalden. Este proyecto acota la consulta al material seleccionado para el estudio y pone la fuente junto a la respuesta. Cuando no encuentra respaldo suficiente, debe decirlo. La cita permite revisar la afirmación, no garantiza por sí sola que sea correcta.
+Se usa desde `curl`, `/docs` o la interfaz web de prueba; todavía no tiene un chat continuo. `POST /documentos` recibe un archivo `.txt` o `.md`, lo valida y lo guarda en la memoria del proceso. Devuelve el nombre del archivo, un identificador y `fragmentos_indexados: 0`. Ese cero importa: el contenido aún no entra a Chroma.
 
-## Estado del proyecto
+### Una respuesta de prueba
 
-| Pieza | Qué funciona hoy | Qué falta integrar |
-| --- | --- | --- |
-| RAG del Gate 2 | Indexa diez fragmentos de un corpus fijo, busca en Chroma y consulta a Gemini con citas, filtro de inyección y registros por consulta. | Usar los archivos que carga el investigador. |
-| API del Módulo 3 | Recibe TXT y Markdown, valida entradas y devuelve JSON con respuesta y fuente en dos consultas de práctica. | Indexar y recuperar el contenido general de esos archivos. |
-| Docker | Empaqueta la API, responde en `/salud` y corre con un usuario sin privilegios. | Conservar el futuro índice en un volumen entre reinicios. |
+Con `docs/datos_prueba/plan_transito.txt` cargado, esta consulta:
 
-Los diez fragmentos del Gate 2 incluyen cinco textos sobre este programa y cinco fichas inventadas para ensayar. Las fichas no son observaciones científicas. La API del Módulo 3 también trabaja con notas de prueba; por ahora guarda cada archivo en memoria y lo pierde al quitar el contenedor.
+```json
+{"pregunta":"¿Cada cuánto se planifican las tomas?"}
+```
 
-## Avance de las actividades
+devuelve:
 
-| Etapa | Qué quedó hecho | Dónde se comprueba |
-| --- | --- | --- |
-| Gate 2 | RAG con índice persistente, recuperación citada, registros por consulta, filtro de inyección y supervisión humana para acciones de riesgo. | [Ensayo y revisión del Gate 2](docs/entrega_gate2.md), [`servicio_rag.py`](servicio_rag.py), [`test_gate2.py`](test_gate2.py) |
-| Bloques 33 y 34 | Problema, alcance de 30 horas, arquitectura prevista, criterios de aceptación y cinco hitos revisados. | [Ficha funcional](docs/ficha_diseno_funcional.md), [revisión del alcance](docs/revision_alcance.md), [`verificar_ficha_completa.py`](verificar_ficha_completa.py) |
-| Bloque 35 | Primera API con carga de TXT y Markdown, consultas, modelos de entrada y salida y documentación en `/docs`. | [`servicio/main.py`](servicio/main.py), [`servicio/esquemas.py`](servicio/esquemas.py) |
-| Bloque 36 | Validación de entradas y pruebas de las mismas rutas desde Python y desde un cliente HTTP externo. | [Registro de 16 casos](docs/registro_pruebas.md), [`casos.py`](casos.py), [`tests/test_api.py`](tests/test_api.py) |
-| Bloque 37 | La imagen final `0.3` pasó las siete reglas del Dockerfile y las seis comprobaciones en ejecución. Dentro del contenedor pasaron los 16 casos HTTP. | [`Dockerfile`](Dockerfile), [`.dockerignore`](.dockerignore), [`verificar_dockerfile.py`](verificar_dockerfile.py), [`verificar_imagen.py`](verificar_imagen.py) |
+```json
+{"respuesta":"Las tomas se planifican cada 10 minutos.","fuentes":["plan_transito.txt"]}
+```
 
-La tabla reúne pruebas del prototipo en cada etapa. La imagen de Docker empaqueta la **API actual**; todavía no empaqueta el RAG con los archivos que carga una persona.
-
-`requirements.txt` fija las librerías que necesita la API dentro del contenedor y `requirements-dev.txt` agrega las de prueba. Conservé las dependencias del RAG anterior en `requirements-gate2.txt` para poder instalarlo por separado.
+La otra pregunta preparada para esta etapa consulta el filtro de la toma A2 en `registro_sesion.md`. Son dos casos de prueba, no una búsqueda general sobre cualquier paper. Si la pregunta o el archivo no contienen el dato en el formato previsto, la API responde que no tiene información suficiente y deja `fuentes` vacía. La fuente es el **nombre del archivo**, sin número de página ni pasaje: todavía hay que abrirlo para revisar la afirmación.
 
 ---
 
-## Arquitectura de la aplicación
+## Cómo funciona
 
-El servicio separa la entrada HTTP de la lógica que responde. [`servicio/main.py`](servicio/main.py) recibe archivos y preguntas, valida las peticiones y devuelve JSON. [`servicio/logica.py`](servicio/logica.py) guarda los textos en memoria y busca los dos datos preparados para esta etapa. El contenedor ejecuta esas piezas sin incluir claves ni el índice del Gate 2.
+`POST /documentos` recibe el archivo TXT o Markdown y guarda su texto solo en la memoria del programa. Si detienes o reinicias la API, tienes que cargarlo otra vez, aunque conserves el contenedor. `POST /consultas` usa ese texto para dos casos temporales de prueba, uno sobre el intervalo entre tomas y otro sobre el filtro de la toma A2. El RAG del Gate 2 funciona aparte con su propio corpus. Los archivos que cargas en la API no se agregan a ese índice.
 
-![Dos recorridos actuales del prototipo: API con archivos en memoria y RAG del Gate 2 con corpus fijo; la conexión entre ambos está pendiente](docs/arquitectura_actual_readme.png)
+![Esquema de carga en memoria, consultas de prueba y RAG del Gate 2 por separado](docs/vista_api_readme.png)
 
-El [diagrama en SVG](docs/arquitectura_actual_readme.svg) permite ampliar el esquema sin perder nitidez.
+[Abrir el póster completo](docs/vista_api_poster.png)
 
-El RAG del Gate 2 corre por separado en [`servicio_rag.py`](servicio_rag.py). Allí están la indexación persistente, la recuperación de fragmentos, el filtro y la consulta a Gemini. El siguiente hito conectará ese recorrido con los archivos recibidos por FastAPI y usará un índice propio, separado del corpus del Gate 2. El [diagrama de la solución prevista](docs/diagrama_arquitectura.png) muestra esa integración completa; todavía no representa el estado de la API actual.
+`servicio/main.py` define las rutas y valida los campos de las peticiones. `servicio/logica.py` valida el archivo, guarda el texto por nombre y busca los dos datos de práctica cuando la pregunta coincide con uno de los casos previstos. Extrae el valor del texto cargado si aparece en el formato esperado; no tiene las respuestas escritas de antemano. El archivo con el mismo nombre reemplaza al anterior. `GET /documentos/{documento_id}` devuelve los datos de una carga, `/salud` comprueba que la API responde y `/docs` muestra sus rutas.
+
+`interfaz/main.py` muestra un campo para preguntar y pasa la consulta a la API por `http://api:8000`, el nombre que tiene dentro de la red de Compose. El navegador entra por el puerto 8080 de tu equipo; la API también queda accesible en el 8000 para cargar los archivos. La interfaz no carga archivos todavía. Si no cargaste uno por la API, la respuesta dirá que no hay información suficiente.
+
+El contenedor lleva esta API y sus librerías. No lleva una clave de Gemini ni el índice del Gate 2.
 
 ---
 
-## Probar la API actual
+## El RAG del Gate 2, por separado
+
+`indexar_corpus.py` prepara diez fragmentos de prueba y guarda sus vectores en Chroma. `servicio_rag.py` recibe una pregunta por consola, busca en ese índice, filtra fragmentos sospechosos y consulta a Gemini. Solo entrega la respuesta si puede citar una fuente válida; también registra tiempos, tokens y eventos de la consulta. Esas piezas ya se probaron juntas sobre el corpus fijo, pero **no leen los archivos recibidos por `POST /documentos`**.
+
+El próximo paso es indexar los archivos que cargue la persona en una colección propia y hacer que `/consultas` recupere fragmentos de esa colección. La [ficha funcional](docs/ficha_diseno_funcional.md) describe ese alcance y los criterios para comprobarlo. La carga directa de PDF, las tablas grandes con filtros y cálculos, y los modelos locales para material sensible quedan para etapas posteriores.
+
+---
+
+## Requisitos
+
+Para levantar esta versión necesitas Docker Desktop con Compose (`docker compose version`), Git y los puertos 8000 y 8080 libres en tu equipo. En Windows puedes revisar cada puerto con `netstat -ano | findstr :8000` y `netstat -ano | findstr :8080`; `docker ps` muestra si lo ocupa un contenedor. Para ejecutar los verificadores necesitas Python 3.11 o superior y las dependencias de `requirements-dev.txt`. Los comandos siguientes se ejecutan desde la raíz del repositorio.
+
+## Configuración
+
+Después de clonar, copia `.env.example` como `.env` con `Copy-Item .env.example .env`. La variable `API_KEY` es la clave de Gemini y es secreta; cada persona obtiene la suya del servicio de Gemini y la guarda solo en su `.env` local. **Para probar esta API y la interfaz puede quedar vacía**, porque las dos preguntas actuales no llaman al modelo. `ENTORNO` indica el entorno; para este ensayo usa `desarrollo`. `MODEL_NAME` nombra el modelo que utiliza el RAG del Gate 2 cuando se ejecuta por separado; Compose no lo necesita para esta API de práctica. `.env` está excluido de Git y de las imágenes.
+
+## Cómo arrancar
+
+Estas instrucciones son para una copia nueva del repositorio en Windows PowerShell. Necesitas Docker Desktop activo y los puertos 8000 y 8080 libres. En un clon limpio, prepara la configuración sin clave:
+
+```powershell
+git clone https://github.com/AstroCesar/asistente_investigacion.git
+cd asistente_investigacion
+Copy-Item .env.example .env
+docker compose config --quiet
+docker compose up -d --build --wait
+docker compose ps
+```
+
+Deja `API_KEY` vacía para esta prueba; la API funciona sin Gemini. `ENTORNO` vale `desarrollo` en el ejemplo. Si tu terminal ya tiene `API_KEY` definida, Compose puede tomarla por encima del archivo. Para un ensayo sin usar esa clave en esta carpeta de trabajo, corre `python verificar_stack.py` desde el entorno virtual: ese script usa la plantilla vacía y no pasa la clave del equipo. No ejecutes `docker compose config` sin `--quiet`, porque mostraría cualquier valor resuelto.
+
+Compose construye dos imágenes: una desde la raíz para `api` y otra desde `interfaz/`, que tiene su propio Dockerfile y su propio `requirements.txt`. Espera a que la API esté sana antes de arrancar la interfaz. En `docker compose ps` deben aparecer `api` e `interfaz` como `healthy`.
+
+La API queda en `http://127.0.0.1:8000` y su documentación en `http://127.0.0.1:8000/docs`. La interfaz web queda en `http://127.0.0.1:8080`. Esos son puertos de tu equipo; entre los contenedores se usa `http://api:8000`.
+
+## Cómo comprobar que funciona
+
+`docker compose ps` debe mostrar `api` e `interfaz` como `healthy`. Abre `http://127.0.0.1:8000/docs` para ver las rutas de la API y `http://127.0.0.1:8080` para probar la interfaz. Primero carga el TXT en la API; después pregunta por la interfaz:
+
+```powershell
+curl.exe http://127.0.0.1:8080/salud
+curl.exe -F "archivo=@docs/datos_prueba/plan_transito.txt" http://127.0.0.1:8000/documentos
+$pregunta = [uri]::EscapeDataString("¿Cada cuánto se planifican las tomas?")
+Invoke-RestMethod "http://127.0.0.1:8080/preguntar?texto=$pregunta"
+curl.exe -i "http://127.0.0.1:8080/preguntar?texto=a"
+```
+
+La respuesta válida debe mencionar `cada 10 minutos` y citar `plan_transito.txt`. La pregunta de una letra debe conservar el estado 422 de la API. También puedes abrir `http://127.0.0.1:8080` en el navegador. Esta pantalla usa una dirección GET para las preguntas de práctica, que queda en los registros de acceso; no pongas material privado ahí.
+
+Para pasar todas las pruebas, apaga primero los servicios que acabas de abrir. `verificar_stack.py` usa esos mismos puertos y necesita encontrarlos libres. Desde la raíz del repositorio, con Docker Desktop abierto, ejecuta:
+
+```powershell
+docker compose down
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-dev.txt
+python verificar_dockerfile.py
+python verificar_dockerfile.py interfaz/Dockerfile
+docker compose build
+python buscar_secretos.py asistente-investigacion/api:0.4
+python buscar_secretos.py asistente-investigacion/interfaz:0.1
+python verificar_stack.py
+python ensayo_red_compose.py
+python verificar_entrega.py
+```
+
+Los dos Dockerfiles deben dar 7 de 7 y el control de secretos, 5 de 5 para cada imagen. `verificar_stack.py` levanta los servicios, prueba una respuesta con cita, la pregunta inválida y los 16 casos HTTP; después los apaga, incluso si algo falla. Debe terminar con 7 de 7. `ensayo_red_compose.py` prueba dos errores que ya vimos: si la interfaz usa `localhost`, se llama a sí misma y recibe 404; si se detiene la API, devuelve 502. Ese ensayo debe dar 2 de 2 y también deja todo apagado.
+
+`verificar_entrega.py` revisa siete puntos. Por ahora dará 6 de 7: falta la revisión de otra persona, registrada en [verificación cruzada](docs/verificacion_cruzada.md). Cuando esa revisión se haga y quede anotada con sus resultados, el resultado esperado será 7 de 7. Ya repetí `verificar_stack.py` desde una copia local sin `.env` ni entorno virtual y volvió a dar 7 de 7; aún falta comprobarlo desde un clon del repositorio publicado.
+
+## Cómo detener
+
+Si dejaste los servicios abiertos después de la prueba manual, apágalos con:
+
+```powershell
+docker compose down
+```
+
+## Problemas frecuentes
+
+- Si Compose dice que el puerto 8000 o 8080 está ocupado, detén el proceso que lo usa y repite `docker compose up -d --build --wait`.
+- Si la interfaz devuelve 502, comprueba `docker compose ps` y `docker compose logs api`. Dentro de Compose la interfaz llama a `http://api:8000`; `localhost` apuntaría al propio contenedor.
+- Si la consulta devuelve fuentes vacías, comprueba que cargaste el TXT después del último arranque. La carga vive solo en memoria.
+- Si `verificar_entrega.py` informa archivos faltantes, revisa `git status --short`: los archivos nuevos que todavía aparecen con `??` no estarán en un clon remoto.
+
+---
+
+## Probar la API con Docker
 
 Desde la raíz del repositorio, con Docker Desktop abierto y el puerto 8000 libre:
 
 ```powershell
-docker build -t asistente-investigacion:0.3 .
-docker run -d --name investigacion-demo -p 8000:8000 asistente-investigacion:0.3
+docker build -t asistente-investigacion:0.4 .
+docker run -d --name investigacion-demo -p 8000:8000 asistente-investigacion:0.4
+Start-Sleep -Seconds 5
 curl.exe http://127.0.0.1:8000/salud
 ```
 
-La última orden debe devolver `{"estado":"ok"}`. Ahora carga una nota de prueba y hazle una pregunta:
+La última orden debe devolver `{"estado":"ok","entorno":"desarrollo","modelo":"sin clave"}`. La API de esta etapa arranca sin clave porque sus dos respuestas de práctica no llaman a Gemini. `modelo: configurado` solo indica que recibió una variable `API_KEY`; no comprueba si esa clave funciona. Para repetir la consulta de arriba desde PowerShell:
 
 ```powershell
 curl.exe -F "archivo=@docs/datos_prueba/plan_transito.txt" http://127.0.0.1:8000/documentos
@@ -64,46 +152,77 @@ $cuerpo = @{ pregunta = "¿Cada cuánto se planifican las tomas?" } | ConvertTo-
 Invoke-RestMethod -Uri "http://127.0.0.1:8000/consultas" -Method Post -ContentType "application/json; charset=utf-8" -Body ([Text.Encoding]::UTF8.GetBytes($cuerpo))
 ```
 
-La respuesta de esa prueba incluye el dato y el archivo donde aparece:
+Para terminar, ejecuta `docker stop investigacion-demo` y `docker rm investigacion-demo`. Si vuelves a arrancar la API tendrás que cargar los archivos otra vez. La [guía de preparación](docs/guia_preparacion_fuentes.md) explica cómo organizar artículos, notas y tablas pequeñas en TXT o Markdown. Hoy la API los acepta como archivos de texto, aunque solo responde las dos preguntas de práctica.
 
-```json
-{"respuesta":"Las tomas se planifican cada 10 minutos.","fuentes":["plan_transito.txt"]}
+La imagen instala únicamente las dependencias de `requirements.txt`. `requirements-dev.txt` agrega las herramientas de prueba. Las dependencias del RAG anterior están en `requirements-gate2.txt` para que se pueda instalar por separado.
+
+### Configuración y claves
+
+La API puede arrancar sin `API_KEY`. En ese caso, `/salud` responde `modelo: sin clave`; las dos consultas de práctica siguen funcionando porque aún no usan Gemini. Si recibe la variable al arrancar, responde `modelo: configurado`. Eso confirma que la variable llegó, no que la clave sea válida. `ENTORNO` identifica el entorno y, si no se define, vale `desarrollo`.
+
+El nombre `API_KEY` es el mismo que ya usa el RAG del Gate 2. `.env.example` muestra los campos y deja la clave vacía. El archivo `.env` queda en cada equipo y está excluido tanto de Git como de la imagen. La imagen se construye sin claves y se le pasan al contenedor cuando arranca. Para probar este paso basta una clave falsa en un archivo temporal, sin tocar tu `.env` real:
+
+```powershell
+docker build -t asistente-investigacion:0.4 .
+docker run -d --rm --name investigacion-b38 -p 8098:8000 asistente-investigacion:0.4
+Start-Sleep -Seconds 5
+curl.exe http://127.0.0.1:8098/salud
+docker stop investigacion-b38
+
+$archivoPrueba = New-TemporaryFile
+$nombreClave = 'API_KEY'
+Set-Content -LiteralPath $archivoPrueba.FullName -Value ($nombreClave + '=clave-falsa-b38'), 'ENTORNO=prueba'
+docker run -d --rm --name investigacion-b38 -p 8098:8000 --env-file $archivoPrueba.FullName asistente-investigacion:0.4
+Start-Sleep -Seconds 5
+curl.exe http://127.0.0.1:8098/salud
+docker stop investigacion-b38
+Remove-Item -LiteralPath $archivoPrueba.FullName
+
+python buscar_secretos.py asistente-investigacion:0.4
 ```
 
-Al terminar, usa `docker stop investigacion-demo` y `docker rm investigacion-demo`. Esta versión guarda lo cargado en la memoria del contenedor: al quitarlo, también se pierden esos archivos. Para ver las rutas y los modelos de entrada y salida, abre `http://127.0.0.1:8000/docs` mientras esté encendido.
+La primera consulta de salud debe decir `sin clave` y la segunda `configurado`, sin mostrar el valor. También probé `-e` con una clave falsa escrita en la orden: funciona, pero esa forma deja el valor en el historial de la terminal. Con una clave real usa el archivo local. La variante `-e API_KEY` toma la variable de la terminal que ejecuta Docker, si existe; no la uso en el ensayo porque podría pasar una clave real sin querer.
 
-Para repetir la comprobación del Bloque 37, instala las dependencias de prueba en tu entorno virtual y ejecuta los dos verificadores desde la raíz:
+Con la clave falsa, revisé `docker logs` y hubo cero líneas con ese valor. El verificador revisa los archivos del repositorio, las reglas de Git, el ejemplo de configuración y la imagen, incluidos posibles `.env` copiados dentro de `/app`. Para completar la prueba hay que verlo terminar con `5 de 5 comprobaciones cumplidas`.
+
+---
+
+## Comprobaciones
+
+| Qué se probó | Resultado | Alcance |
+| --- | --- | --- |
+| [Casos HTTP de la API](docs/registro_pruebas.md) | 16 de 16 | Rutas, validaciones, respuestas de práctica y falta de información. |
+| [Dockerfile](verificar_dockerfile.py) | 7 de 7 | Base, orden de capas, usuario, archivos excluidos y salud. |
+| [Imagen en ejecución](verificar_imagen.py) | 6 de 6 | `/salud`, usuario 10001, contenido de `/app`, 16 casos y estado `healthy`. |
+| [Secretos](buscar_secretos.py) | 5 de 5 | Archivos, Git, ejemplo de variables e imagen `0.4`; se probó un fallo con valores falsos y la exclusión de un `.env` anidado. |
+| [Compose](verificar_stack.py) | 7 de 7 | Dos servicios sanos, carga, respuesta citada, 16 casos HTTP y apagado limpio. |
+| [Red entre servicios](ensayo_red_compose.py) | 2 de 2 | Dirección `localhost` equivocada y API detenida. |
+| [Recuperación del Gate 2](resultados_evaluacion.txt) | Precisión@3: 0,311; recall@3: 1,000 | Quince preguntas sobre el corpus fijo. No mide los archivos cargados por la API. |
+
+Para repetir los dos verificadores de Docker con el entorno virtual activo:
 
 ```powershell
 python -m pip install -r requirements-dev.txt
 python verificar_dockerfile.py
-docker build -t asistente-investigacion:0.3 .
-python verificar_imagen.py asistente-investigacion:0.3
+python verificar_imagen.py asistente-investigacion:0.4
 docker ps -a
 ```
 
-El primero revisa siete reglas del Dockerfile. El segundo arranca un contenedor temporal en el puerto 8099, comprueba la ruta de salud, el usuario, los archivos incluidos, los 16 casos HTTP y el estado de salud de Docker. Al terminar, elimina ese contenedor. Si una comprobación falla, el script lo indica y termina con código de error.
+La imagen `0.3` pasó las seis comprobaciones dos veces y el verificador retiró su contenedor temporal. Probé además una variante con `USER root`: el verificador del Dockerfile falló en DF-4 y el de la imagen en IMG-3. Desde una carpeta limpia exportada de los archivos preparados para Git, Docker también construyó la imagen y `/salud` respondió 200. Con los cambios del Bloque 38, la imagen `0.4` pasó otra vez las seis comprobaciones y la revisión de secretos dio 5 de 5. La API respondió sin clave y con una clave falsa pasada al arrancar. Una imagen de ensayo con esa clave falsa dentro falló en SEC-5, como debía, y la retiré. Falta que otra persona repita la construcción desde un clon en su equipo.
 
-La imagen final `0.3` pasó dos veces las seis comprobaciones y `docker ps -a` no mostró contenedores restantes. También probé una copia temporal del Dockerfile con `USER root`: falló la regla DF-4 y el script terminó con código 1. Con una imagen derivada que corría como root, el verificador de la imagen falló en IMG-3 aunque `/salud`, los 16 casos y el estado de salud seguían bien. Dio 5 de 6 y retiró el contenedor. El Dockerfile de trabajo quedó con `USER app`.
+---
 
-Después exporté los archivos preparados para Git a una carpeta nueva, sin `.env` ni entorno virtual. Desde esa copia, Docker construyó la imagen y `/salud` respondió 200. El contenedor se retiró al terminar. Queda la prueba en otro equipo con un clon del repositorio, como pide el último paso de la actividad.
+## Registro del trabajo
 
-## Pruebas y resultados
-
-| Prueba | Resultado | Alcance de la medición |
+| Etapa | Qué se construyó | Evidencia |
 | --- | --- | --- |
-| [Casos HTTP de la API](docs/registro_pruebas.md) | 16 de 16 cumplidos | Rutas, validaciones, dos respuestas de práctica y casos sin información. |
-| [Imagen de Docker](verificar_imagen.py) | 6 de 6 en la versión `0.3` | Salud, usuario, contenido de `/app`, los 16 casos HTTP y estado `healthy`. |
-| [Recuperación del Gate 2](resultados_evaluacion.txt) | 14 de 14 preguntas con respuesta recuperaron su fragmento; precisión@3 de 0,311 y recall@3 de 1,000 | Corpus fijo de diez fragmentos. No mide archivos cargados por la API. |
-| [Evaluación prevista para el Módulo 3](docs/datos_prueba/preguntas_evaluacion.md) | Pendiente | Diez preguntas sobre archivos cargados, una vez conectada la recuperación real. |
+| Gate 2 | RAG con Chroma, Gemini, citas, registros, filtro de inyección y supervisión humana de acciones de riesgo. | [Entrega y ensayo](docs/entrega_gate2.md), [`servicio_rag.py`](servicio_rag.py), [`test_gate2.py`](test_gate2.py) |
+| Bloques 33 y 34 | Problema, alcance de 30 horas, arquitectura prevista, criterios y hitos. | [Ficha funcional](docs/ficha_diseno_funcional.md), [revisión del alcance](docs/revision_alcance.md) |
+| Bloques 35 y 36 | API, validaciones y casos probados desde dentro y fuera del servicio. | [`servicio/main.py`](servicio/main.py), [`tests/test_api.py`](tests/test_api.py), [registro de pruebas](docs/registro_pruebas.md) |
+| Bloque 37 | Imagen Docker de la API actual, prueba positiva y prueba con un fallo deliberado. | [`Dockerfile`](Dockerfile), [`verificar_dockerfile.py`](verificar_dockerfile.py), [`verificar_imagen.py`](verificar_imagen.py) |
+| Bloque 38 | Configuración sin claves en la imagen, dos servicios con Compose y ensayo de la conexión entre ellos. La revisión con un colega aún está pendiente. | [`compose.yaml`](compose.yaml), [`verificar_stack.py`](verificar_stack.py), [`buscar_secretos.py`](buscar_secretos.py), [pauta](docs/verificacion_cruzada.md) |
 
-## Alcance de esta versión
-
-1. Los archivos de entrada son TXT o Markdown preparados y revisados antes de cargarlos. La [guía de preparación](docs/guia_preparacion_fuentes.md) explica cómo separar artículos, notas y tablas pequeñas.
-2. La carga directa de PDF, las tablas grandes con filtros y cálculos, y la combinación de datos numéricos con artículos quedan para otra etapa. Una tabla grande necesita conservar unidades, valores faltantes y filas concretas; dividirla en texto no resuelve eso.
-3. El prototipo usa Gemini en el RAG del Gate 2. Para trabajar con material privado habrá que probar una versión donde modelo, embeddings e índice funcionen localmente, sin enviar ese material a una API externa.
-
-La [ficha de diseño funcional](docs/ficha_diseno_funcional.md) reúne los requisitos, criterios de aceptación, arquitectura prevista y plan de construcción. Las secciones siguientes conservan las instrucciones y ensayos de los módulos anteriores.
+Las secciones siguientes conservan las instrucciones y ensayos de los módulos anteriores.
 
 ---
 
@@ -121,9 +240,9 @@ Copy-Item .env.example .env
 notepad .env
 ```
 
-Edita `.env` y reemplaza `tu_llave_aqui` por tu clave en `API_KEY`. `MODEL_NAME` trae el modelo usado en el proyecto. La clave no se imprime ni se sube a Git.
+Edita `.env` y escribe tu clave en el campo vacío `API_KEY`. `MODEL_NAME` trae el modelo usado en el proyecto. La clave no se imprime ni se sube a Git.
 
-`verificar_entorno.py` detecta si dejaste la clave de ejemplo y cuenta los fragmentos guardados. Si aparece que falta el índice antes de indexar, está bien: todavía no lo creaste. El verificador no llama a Gemini; una clave inválida se detecta cuando el programa necesita llamar a la API para indexar o consultar.
+`verificar_entorno.py` detecta si falta la clave y cuenta los fragmentos guardados. Si aparece que falta el índice antes de indexar, está bien: todavía no lo creaste. El verificador no llama a Gemini; una clave inválida se detecta cuando el programa necesita llamar a la API para indexar o consultar.
 
 En un clon nuevo, crea el índice una vez y luego abre el servicio:
 
@@ -181,7 +300,7 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 
 El cambio de política dura solo mientras esté abierta esa terminal.
 
-Abre el archivo `.env` con el editor que uses (por ejemplo, con `notepad .env` desde PowerShell) y pon tu clave de Gemini en `API_KEY`, reemplazando `tu_llave_aqui`. La otra variable, `MODEL_NAME`, ya trae el modelo usado en las pruebas. Guarda el archivo y ejecuta:
+Abre el archivo `.env` con el editor que uses (por ejemplo, con `notepad .env` desde PowerShell) y pon tu clave de Gemini en el campo vacío `API_KEY`. La otra variable, `MODEL_NAME`, ya trae el modelo usado en las pruebas. Guarda el archivo y ejecuta:
 
 ```powershell
 python main.py

@@ -4,7 +4,7 @@ from typing import Annotated
 
 from fastapi import FastAPI, File, HTTPException, Path, UploadFile
 
-from servicio import logica
+from servicio import config, logica
 from servicio.errores import registrar
 from servicio.esquemas import Consulta, DocumentoCargado, ErrorRespuesta, Respuesta, Salud
 
@@ -28,7 +28,11 @@ ERROR_422 = {"model": ErrorRespuesta, "description": "Entrada inválida."}
 
 @app.get("/salud", response_model=Salud, tags=["sistema"], summary="Comprobar el servicio")
 def salud():
-    return Salud(estado="ok")
+    return Salud(
+        estado="ok",
+        entorno=config.entorno(),
+        modelo="configurado" if config.modelo_configurado() else "sin clave",
+    )
 
 
 @app.post(

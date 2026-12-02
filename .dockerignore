@@ -8,5 +8,6 @@
 __pycache__
 *.pyc
 .env
+**/.env*
 tests
 docs
