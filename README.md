@@ -95,6 +95,16 @@ curl.exe -i "http://127.0.0.1:8080/preguntar?texto=a"
 
 La respuesta válida debe mencionar `cada 10 minutos` y citar `plan_transito.txt`. La pregunta de una letra debe conservar el estado 422 de la API. También puedes abrir `http://127.0.0.1:8080` en el navegador. Esta pantalla usa una dirección GET para las preguntas de práctica, que queda en los registros de acceso; no pongas material privado ahí.
 
+Hay un segundo caso de práctica con la tabla de `registro_sesion.md`. Cárgala y pregunta con esta redacción:
+
+```powershell
+curl.exe -F "archivo=@docs/datos_prueba/registro_sesion.md" http://127.0.0.1:8000/documentos
+$preguntaA2 = [uri]::EscapeDataString("¿Qué filtro figura en la toma A2?")
+Invoke-RestMethod "http://127.0.0.1:8080/preguntar?texto=$preguntaA2"
+```
+
+Debe responder `El filtro de la toma A2 es rojo.` y citar `registro_sesion.md`. Esta API de práctica reconoce solo las dos preguntas indicadas aquí. Si cambias la redacción, puede decir que no tiene información suficiente; aún no es la consulta libre del RAG.
+
 Para pasar todas las pruebas, apaga primero los servicios que acabas de abrir. `verificar_stack.py` usa esos mismos puertos y necesita encontrarlos libres. Desde la raíz del repositorio, con Docker Desktop abierto, ejecuta:
 
 ```powershell
@@ -114,7 +124,7 @@ python verificar_entrega.py
 
 Los dos Dockerfiles deben dar 7 de 7 y el control de secretos, 5 de 5 para cada imagen. `verificar_stack.py` levanta los servicios, prueba una respuesta con cita, la pregunta inválida y los 16 casos HTTP; después los apaga, incluso si algo falla. Debe terminar con 7 de 7. `ensayo_red_compose.py` prueba dos errores que ya vimos: si la interfaz usa `localhost`, se llama a sí misma y recibe 404; si se detiene la API, devuelve 502. Ese ensayo debe dar 2 de 2 y también deja todo apagado.
 
-`verificar_entrega.py` revisa siete puntos. Por ahora dará 6 de 7: falta la revisión de otra persona, registrada en [verificación cruzada](docs/verificacion_cruzada.md). Cuando esa revisión se haga y quede anotada con sus resultados, el resultado esperado será 7 de 7. Ya repetí `verificar_stack.py` desde una copia local sin `.env` ni entorno virtual y volvió a dar 7 de 7; aún falta comprobarlo desde un clon del repositorio publicado.
+`verificar_entrega.py` revisa siete puntos. La [verificación cruzada](docs/verificacion_cruzada.md) ya registra la prueba de un colega sobre el commit `0522dbd` y sus hallazgos. Los cambios que salieron de esa revisión son posteriores: queda comprobar esta versión publicada desde un clon nuevo. El verificador revisa que el registro exista y esté completo; esa salida no reemplaza la prueba del clon.
 
 ## Cómo detener
 
@@ -130,12 +140,13 @@ docker compose down
 - Si la interfaz devuelve 502, comprueba `docker compose ps` y `docker compose logs api`. Dentro de Compose la interfaz llama a `http://api:8000`; `localhost` apuntaría al propio contenedor.
 - Si la consulta devuelve fuentes vacías, comprueba que cargaste el TXT después del último arranque. La carga vive solo en memoria.
 - Si `verificar_entrega.py` informa archivos faltantes, revisa `git status --short`: los archivos nuevos que todavía aparecen con `??` no estarán en un clon remoto.
+- Si Git muestra `Filename too long` al clonar en Windows, prueba con una ruta corta para el clon. En la revisión cruzada funcionó al cambiar de carpeta.
 
 ---
 
 ## Probar la API con Docker
 
-Desde la raíz del repositorio, con Docker Desktop abierto y el puerto 8000 libre:
+Desde la raíz del repositorio, con Docker Desktop abierto y el puerto 8000 libre. Aquí se construye la API sola con la etiqueta `asistente-investigacion:0.4`. Compose construye esa misma API con otra etiqueta, `asistente-investigacion/api:0.4`, además de la interfaz. Son dos formas de probarla; usa la etiqueta de Compose cuando revises sus dos imágenes juntas.
 
 ```powershell
 docker build -t asistente-investigacion:0.4 .
@@ -220,7 +231,7 @@ La imagen `0.3` pasó las seis comprobaciones dos veces y el verificador retiró
 | Bloques 33 y 34 | Problema, alcance de 30 horas, arquitectura prevista, criterios y hitos. | [Ficha funcional](docs/ficha_diseno_funcional.md), [revisión del alcance](docs/revision_alcance.md) |
 | Bloques 35 y 36 | API, validaciones y casos probados desde dentro y fuera del servicio. | [`servicio/main.py`](servicio/main.py), [`tests/test_api.py`](tests/test_api.py), [registro de pruebas](docs/registro_pruebas.md) |
 | Bloque 37 | Imagen Docker de la API actual, prueba positiva y prueba con un fallo deliberado. | [`Dockerfile`](Dockerfile), [`verificar_dockerfile.py`](verificar_dockerfile.py), [`verificar_imagen.py`](verificar_imagen.py) |
-| Bloque 38 | Configuración sin claves en la imagen, dos servicios con Compose y ensayo de la conexión entre ellos. La revisión con un colega aún está pendiente. | [`compose.yaml`](compose.yaml), [`verificar_stack.py`](verificar_stack.py), [`buscar_secretos.py`](buscar_secretos.py), [pauta](docs/verificacion_cruzada.md) |
+| Bloque 38 | Configuración sin claves en la imagen, dos servicios con Compose y ensayo de la conexión entre ellos. Un colega revisó el despliegue y sus hallazgos quedaron registrados. | [`compose.yaml`](compose.yaml), [`verificar_stack.py`](verificar_stack.py), [`buscar_secretos.py`](buscar_secretos.py), [revisión](docs/verificacion_cruzada.md) |
 
 Las secciones siguientes conservan las instrucciones y ensayos de los módulos anteriores.
 
