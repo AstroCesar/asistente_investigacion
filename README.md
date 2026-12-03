@@ -124,7 +124,7 @@ python verificar_entrega.py
 
 Los dos Dockerfiles deben dar 7 de 7 y el control de secretos, 5 de 5 para cada imagen. `verificar_stack.py` levanta los servicios, prueba una respuesta con cita, la pregunta inválida y los 16 casos HTTP; después los apaga, incluso si algo falla. Debe terminar con 7 de 7. `ensayo_red_compose.py` prueba dos errores que ya vimos: si la interfaz usa `localhost`, se llama a sí misma y recibe 404; si se detiene la API, devuelve 502. Ese ensayo debe dar 2 de 2 y también deja todo apagado.
 
-`verificar_entrega.py` revisa siete puntos. La [verificación cruzada](docs/verificacion_cruzada.md) ya registra la prueba de un colega sobre el commit `0522dbd` y sus hallazgos. Los cambios que salieron de esa revisión son posteriores: queda comprobar esta versión publicada desde un clon nuevo. El verificador revisa que el registro exista y esté completo; esa salida no reemplaza la prueba del clon.
+`verificar_entrega.py` revisa siete puntos. La [verificación cruzada](docs/verificacion_cruzada.md) registra la prueba de un colega sobre el commit `0522dbd`, los cambios que salieron de sus hallazgos y una segunda prueba suya desde un clon de `c428bf4`. El autor también probó ese commit desde otro clon. En ambos recorridos, `verificar_entrega.py` dio 7 de 7. El verificador revisa que el registro exista y esté completo; el resultado de los scripts se acompaña aquí con la revisión de otra persona.
 
 ## Cómo detener
 
