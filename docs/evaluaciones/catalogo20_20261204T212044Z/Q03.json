@@ -1,0 +1,21 @@
+{
+  "id": "Q03",
+  "pregunta": "Listame los cumulos globualres incluidos en el trabajo de CAPOS de Geisler 2025.",
+  "criterio": "Enumera los 18 objetos de la Tabla 1, sin omisiones ni objetos de otra muestra.",
+  "revision": "pendiente",
+  "estado": 200,
+  "cuerpo": {
+    "evidencias": [
+      {
+        "fuente": "geisler_2025_capos.md",
+        "fragmento": 2,
+        "extracto": "tances or ages for our BGCs, as we feel that in particular the latter two parameters require more homogeneous data than currently available to minimize systematic errors, and refer the reader to B24 for their values.\n\nWe carried out the same procedure, including cataloging metallicities, on all other Galactic GCs available from our classification sources, and assembled catalogs of GCs classified as in situ disk (29 GCs), in situ but uncertain as to their disk or bulge nature (14 GCs), and ex situ clusters (61 GCs). We do not include these catalogs here but they are available upon request from the first author.\n\nOnly four of the CAPOS sample are not classified as BGCs. NGC 6273 and Ton 2 are considered DGCs, while FSR 1758 and NGC 6656 are found to be ex situ or likely ex situ, respectively. Note that these latter GCs also appear as accreted in Figure [8](https://arxiv.org/html/2508.09970v2#S7.F8). In fact, both of these GCs were added to the CAPOS sample only because they could be observed simultaneously with other GCs that indeed turn out to be bonafide BGCs.\n\n\\[b\\]\n\nTable 6: Bulge Globular Clusters\n\n### 7.1 Nature of our sample: a revised chemo-dynamical classification for Galactic GCs\n| Cluster ID | B/D ratio | [Fe/H] | Source |\n| --- | --- | --- | --- |\n| NGC 6093 | 0.7 | -1.79 | 9 |\n| NGC 6171 | 0.58 | -0.85 | 3 |\n| 1636-283 (ESO452SC11) | 1 | -0.88 | 13 |\n| NGC 6256 | 0.97 | -1.61 | 14 |\n| NGC 6266 | 1 | -1.08 | 9 |\n| NGC 6293 | 0.65 | -2.12 | 1 |\n| NGC 6304 | 1 | -0.49 | 1 |\n| NGC 6316 | 0.51 | -0.83 | 1 |\n| NGC 6325 | 0.67 | -1.41 | 14 |\n| NGC 6342 | 1 | -0.53 | 16 |\n| NGC 6355 | 0.66 | -1.39 | 11 |\n| Terzan 2 | 1 | -0.88 | 1 |\n| Terzan 4 | 1 | -1.41 | 1 |\n| HP 1 | 1 | -1.23 | 1 |\n| Liller 1 | 1 | -0.21 | 19 |\n| NGC 6380 | 1 | -0.90 | 1 |\n| Terzan 1 | 1 | -1.26 | 18 |\n| NGC 6388 | 0.67 | -0.44 | 3 |\n| NGC 6401 | 1 | -1.00 | 2 |\n| Terzan 5 | 1 | -0.29 | 19 |\n| NGC 6440 | 1 | -0.50 | 5 |\n| Terzan 6 | 1 | -0.21 | 2 |\n| VVVCL1 | 0.89 | -2.45 | 10 |\n| Terzan 9 | 1 | -1.42 | 1 |\n| Djorg 2 | 1 | -1.14 | 1 |\n| NGC 6522 | 1 | -1.05 | 8 |\n| NGC 6528 | 1 | -0.14 | 6 |\n| NGC 6540 | 0.99 | -1.09 | 1 |\n| NGC 6553 | 0.69 | (-0.12) | 4 |\n| NGC 6558 | 1 | -1.15 | 1 |\n| NGC 6569 | 0.71 | -1.03 | 1 |\n| BH261 | 0.71 | -1.21 | 2 |\n| NGC 6624 | 1 | -0.69 | 12 |\n| NGC 6626 | 1 | -1.29 | 7 |\n| NGC 6638 | 0.66 | -0.99 | 17 |\n| NGC 6637 | 0.99 | -0.59 | 17 |\n| NGC 6642 | 1 | -1.11 | 1 |\n| NGC 6652 | 0.66 | -0.76 | 17 |\n| NGC 6717 | 0.99 | -1.17 | 1 |\n| NGC 6723 | 0.61 | -0.93 | 15 |"
+      }
+    ],
+    "respuesta": "NGC 6093, NGC 6171, 1636-283 (ESO452SC11), NGC 6256, NGC 6266, NGC 6293, NGC 6304, NGC 6316, NGC 6325, NGC 6342, NGC 6355, Terzan 2, Terzan 4, HP 1, Liller 1, NGC 6380, Terzan 1, NGC 6388, NGC 6401, Terzan 5, NGC 6440, Terzan 6, VVVCL1, Terzan 9, Djorg 2, NGC 6522, NGC 6528, NGC 6540, NGC 6553, NGC 6558, NGC 6569, BH261, NGC 6624, NGC 6626, NGC 6638, NGC 6637, NGC 6642, NGC 6652, NGC 6717 y NGC 6723.",
+    "fuentes": [
+      "geisler_2025_capos.md"
+    ]
+  },
+  "segundos": 5.79
+}

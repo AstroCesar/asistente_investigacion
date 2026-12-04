@@ -1,0 +1,30 @@
+{
+  "revisor": "asistente",
+  "resultados": [
+    {
+      "id": "Q03",
+      "pasa": true,
+      "motivo": "Contiene los 18 objetos y la fuente correcta. El verificador inicial marcó un falso extra: HP 1 y HP1 son el mismo identificador. Se corrigió la comparación canónica del verificador sin repetir ni alterar la respuesta."
+    },
+    {
+      "id": "lista_otra_redaccion",
+      "pasa": true,
+      "motivo": "Contiene los 18 objetos y la fuente correcta. El verificador inicial marcó un falso extra: HP 1 y HP1 son el mismo identificador. Se corrigió la comparación canónica del verificador sin repetir ni alterar la respuesta."
+    },
+    {
+      "id": "universo_diferente",
+      "pasa": true,
+      "motivo": "Cumple el control registrado."
+    },
+    {
+      "id": "Q18",
+      "pasa": true,
+      "motivo": "Cumple el control registrado."
+    },
+    {
+      "id": "Q19",
+      "pasa": true,
+      "motivo": "Cumple el control registrado."
+    }
+  ]
+}

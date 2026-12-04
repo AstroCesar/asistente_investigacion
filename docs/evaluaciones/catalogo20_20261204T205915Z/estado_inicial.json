@@ -1,0 +1,13 @@
+{
+  "inicio_utc": "2026-12-04T20:59:15.494392+00:00",
+  "catalogo": "cumulos-prototipo",
+  "archivos_catalogo_sha256": {
+    "papers\\fernandez_trincado_2022_tonantzintla_2.md": "dfa4df3917ef36902ec38635ef41a07e31b17df94eff3c973f2575df36b1abf1",
+    "papers\\geisler_2025_capos.md": "0440267909f99bf84576641c4589143e074cd48a4629a0a6f3c54c514a8a3043",
+    "papers\\haro_moya_2026_vvv_cl001.md": "26edff534ac4b99bad506dd8cbe025158a39654babbba46320b0f6ac6bc34f59",
+    "tablas\\observaciones.md": "15bec7ae964e4e0b2742127de5857d9387b60162ab37e7d82cf334e0aea3d504"
+  },
+  "codigo_rag_sha256": "d00b9a0d56920aaca5fc94e45d751f086c6ed3832dfb1f4c3612708c6ec74843",
+  "interfaz": "http://127.0.0.1:8091",
+  "ajustes_durante_ronda": false
+}

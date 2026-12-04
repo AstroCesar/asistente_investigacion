@@ -1,0 +1,24 @@
+{
+  "id": "R05",
+  "pregunta": "Usando únicamente observaciones.md, ¿qué valores figuran para HP_1 en R_Per y R_Apo, y en el campo Delta_R que acompaña a cada uno?",
+  "criterio": "En la sección Propiedades orbitales y campo adicional, recupera R_Per [kpc] 28 = 0.72, Delta_R [kpc] 29 = 0.13, R_Apo [kpc] 30 = 1.67 y Delta_R [kpc] 31 = 0.11. Mantiene el emparejamiento de cada Delta_R con su columna orbital. No los sustituye por Rsun = 7, el Delta_R de distancia = 0.14 o R_GC = 1.26 de otra sección. Puede identificar la referencia de la fila BV21(21.07.2025), pero no necesita interpretarla ni inventar una definición adicional para Delta_R.",
+  "fuentes": [
+    "tablas/observaciones.md"
+  ],
+  "revision": "pendiente",
+  "estado": 200,
+  "cuerpo": {
+    "evidencias": [
+      {
+        "fuente": "observaciones.md",
+        "fragmento": 1,
+        "extracto": "## Identificación\n| Cluster Name | C1vsC2 | Other Names |\n| --- | --- | --- |\n| HP_1 | C1 |  |\n\n## Edad y metalicidad\n| Cluster Name | Age [Gyr] | err Age | Reference for Metallicity | Metallicity [Fe/H] | err Met |\n| --- | --- | --- | --- | --- | --- |\n| HP_1 |  |  | CAPOS | -1.23 | 0.07 |\n\n## Clasificación y parámetros adicionales\n| Cluster Name | CAPOS VIII_class | Origin BV2021 | Origin Ha96 | rt [Ms/pc3][Ms/pc3] (19) |\n| --- | --- | --- | --- | --- |\n| HP_1 | B_CVIII | B | B | 18.56 |\n\n## Coordenadas\n| Cluster Name | Ref Coords | RA [degree] 2 | DEC [degree] 3 | l [degree] 4 | b [degree] 5 |\n| --- | --- | --- | --- | --- | --- |\n| HP_1 | BV21(21.07.2025) | 262.771667 | -29.981667 | 357.425 | 2.115 |\n\n## Distancias y velocidad radial\n| Cluster Name | Rsun [kpc] 6 | Delta_R [kpc] 7 | R_GC [kpc] 8 | RV [km/s] | ERV [km/s] 10 |\n| --- | --- | --- | --- | --- | --- |\n| HP_1 | 7 | 0.14 | 1.26 | 39.76 | 1.22 |\n\n## Movimientos propios\n| Cluster Name | mualpha [mas/yr] 11 | Del_mu [mas/yr] 12 | mu_delta [mas/yr] 13 | Del_mu [mas/yr] 14 | corr -- 15 |\n| --- | --- | --- | --- | --- | --- |\n| HP_1 | 2.5 | 0.028 | -10.049 | 0.027 | 0.17 |\n\n## Posiciones cartesianas\n| Cluster Name | X [kpc] 16 | Delta_X [kpc] 17 | Y [kpc] 18 | Delta_Y [kpc] 19 | Z [kpc] 20 | Delta_Z [kpc] 21 |\n| --- | --- | --- | --- | --- | --- | --- |\n| HP_1 | 1.19 | 0.14 | -0.31 | 0.01 | 0.26 | 0.01 |\n\n## Velocidades espaciales\n| Cluster Name | U [km/s] 22 | Delta_U [km/s] 23 | V [km/s] 24 | Delta_V [km/s] 25 | W [km/s] 26 | Delta_W [km/s] 27 |\n| --- | --- | --- | --- | --- | --- | --- |\n| HP_1 | -49.6 | 1.22 | 16.99 | 0.89 | -243.09 | 0.91 |\n\n## Propiedades orbitales y campo adicional\n| Cluster Name | Ref Orbital Properties | R_Per [kpc] 28 | Delta_R [kpc] 29 | R_Apo [kpc] 30 | Delta_R [kpc] 31 | Column 44 |\n| --- | --- | --- | --- | --- | --- | --- |\n| HP_1 | BV21(21.07.2025) | 0.72 | 0.13 | 1.67 | 0.11 |  |"
+      }
+    ],
+    "respuesta": "Para HP_1, los valores que figuran son R_Per = 0.72 kpc con su campo Delta_R = 0.13 kpc, y R_Apo = 1.67 kpc con su campo Delta_R = 0.11 kpc.",
+    "fuentes": [
+      "observaciones.md"
+    ]
+  },
+  "segundos": 15.66
+}

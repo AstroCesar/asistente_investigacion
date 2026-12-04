@@ -1,0 +1,15 @@
+*
+!requirements.txt
+!requirements-rag.txt
+!requirements-rag.txt
+!servicio/
+!servicio/**
+.git
+.venv
+.venv-viejo
+__pycache__
+*.pyc
+.env
+**/.env*
+tests
+docs

@@ -1,0 +1,34 @@
+"""Prueba temporal usada al repetir la iteración descartada.
+
+Antes del cambio: falla la nueva redacción, pasa el control de la hora.
+Con la regla amplia: pasa la nueva redacción, falla el control de la hora.
+El archivo ejecutable se retiró al descartar la regla para no dejar pytest rojo.
+"""
+
+import pytest
+
+from servicio import logica
+
+
+@pytest.fixture(autouse=True)
+def sesion_a2():
+    logica._documentos.clear()
+    logica._identificadores.clear()
+    logica._documentos["sesion.md"] = (
+        "| Toma | Filtro | Nota |\n|---|---|---|\n| A2 | rojo | prueba |"
+    )
+    yield
+    logica._documentos.clear()
+    logica._identificadores.clear()
+
+
+def test_otra_redaccion_del_filtro_a2_conserva_la_fuente():
+    respuesta, fuentes = logica.responder("¿Qué filtro se usó en la toma A2?")
+    assert "rojo" in respuesta
+    assert fuentes == ["sesion.md"]
+
+
+def test_mencionar_a2_no_inventa_la_hora():
+    assert logica.responder("¿A qué hora se hizo la toma A2?") == (
+        logica.SIN_CONTEXTO, []
+    )

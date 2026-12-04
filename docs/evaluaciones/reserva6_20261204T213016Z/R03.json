@@ -1,0 +1,24 @@
+{
+  "id": "R03",
+  "pregunta": "¿Qué radios de núcleo y de marea y qué concentración obtiene el ajuste de King para VVV-CL001 en Haro Moya 2026, y por qué los autores consideran ese ajuste solo indicativo?",
+  "criterio": "Usa la sección 4.1: r_c = 0.94 minutos de arco, r_t = 3.48 minutos de arco y c = 0.57. Explica la reserva de los autores: un perfil de King puede ser inadecuado para un cúmulo pequeño situado en las regiones internas de la Galaxia, con un entorno gravitatorio complejo y posibles desviaciones del perfil a radios intermedios. Conserva el carácter tentativo o no plenamente fiable del ajuste; no presenta los parámetros como determinaciones estructurales definitivas.",
+  "fuentes": [
+    "papers/haro_moya_2026_vvv_cl001.md"
+  ],
+  "revision": "pendiente",
+  "estado": 200,
+  "cuerpo": {
+    "evidencias": [
+      {
+        "fuente": "haro_moya_2026_vvv_cl001.md",
+        "fragmento": 2,
+        "extracto": "n the north-western direction. The results are shown in the lower panel of Fig. [4](https://arxiv.org/html/2511.13161v1#S3.F4), where the vertical bars indicate the Poissonian errors of stellar counts. In the Figure we also show a tentative fit of the data with a [King (1962)](https://arxiv.org/html/2511.13161v1#bib.bib13) profile, which returns $r_{c}=0\\aas@@fstack{\\prime}94$ and $r_{t}=3\\aas@@fstack{\\prime}48$ for the core and tidal radius, respectively. These results suggest that VVV-CL001 is a small ($r_{t}=7.6$ pc at a distance of 7.5 kpc) and sparse (concentration parameter $c=0.57$) object, very similar to the smallest Galactic GCs such as Whiting 1 ([Carraro et al., 2007](https://arxiv.org/html/2511.13161v1#bib.bib16), c=0.55,), FSR1735 ([Carballo-Bello et al., 2016](https://arxiv.org/html/2511.13161v1#bib.bib15), c=0.56,), and Palomar 10 ([Kaisler et al., 1997](https://arxiv.org/html/2511.13161v1#bib.bib14), c=0.58,). However, we consider this result only indicative and not fully reliable because a King profile should be inappropriate to describe a small cluster embedded in the gravitationally complex inner Galactic regions. Deviations from the King profile should be expected, in particular at intermediate radii between the innermost and the external regions, which tend to push the fit profile to higher $r_{t}$ and $r_{c}$ and lower $c$, as previously observed in similar situations ([Moni Bidin et al., 2011](https://arxiv.org/html/2511.13161v1#bib.bib17); [Carballo-Bello et al., 2016](https://arxiv.org/html/2511.13161v1#bib.bib15), e.g.,).\n\n### 4.2 Proper motions\n\nar situations ([Moni Bidin et al., 2011](https://arxiv.org/html/2511.13161v1#bib.bib17); [Carballo-Bello et al., 2016](https://arxiv.org/html/2511.13161v1#bib.bib15), e.g.,).\n\n### 4.2 Proper motions\n\nFig. [5](https://arxiv.org/html/2511.13161v1#S3.F5) shows the PMs of all the Gaia-VVV sources within 5$\\arcmin$ from the cluster center. Two main populations can be identified, with approximately elliptical distributions around the points $(\\mu_{\\alpha}^{*},\\mu_{\\delta})\\approx(-3.5,-6.0)\\penalty\\ \\mathrm{mas\\penalty\\ yr^{-1}}$ and $\\approx(-0.5,-2.0)\\penalty\\ \\mathrm{mas\\penalty\\ yr^{-1}}$. An inspection of the CMD reveals that the first population is clearly more distant and redder, and it lacks a noticeable group of young blue stars. These characteristics identify it as the bulge main stellar population. The second group, on the other hand, is rich in blue main-sequence stars, corresponding to the foreground disk.\n\n<span id=\"S4.SS2.p2.1\"></span>\n\nIn the same Figure, we also show the proper motions of the spectroscopic targets, coded with the same colors as Fig. [4](https://arxiv.org/html/2511.13161v1#S3.F4). The stars identified as cluster members (red dots) clearly reveal the cluster. However, the small cluster is embedded in a crowded area, and its proper motion is not too different from the field. As a consequence, no overdensity of stars can be identified at this position in the general PM catalog, even if restricted to stars within 1$\\arcmin$ from the center. We therefore cleaned the diagram from the field contamination, with a statistical algorithm similar to that empl"
+      }
+    ],
+    "respuesta": "El ajuste de King para VVV-CL001 obtiene un radio de núcleo de $r_{c}=0\\arcmin\\!.94$, un radio de marea de $r_{t}=3\\arcmin\\!.48$ y un parámetro de concentración de $c=0.57$. Los autores consideran este resultado solo indicativo y no totalmente fiable porque un perfil de King resulta inadecuado para describir un cúmulo pequeño embebido en regiones galácticas internas gravitacionalmente complejas, lo que genera desviaciones (especialmente en los radios intermedios) que tienden a incrementar el perfil de ajuste hacia valores mayores de $r_{t}$ y $r_{c}$ y menores de $c$.",
+    "fuentes": [
+      "haro_moya_2026_vvv_cl001.md"
+    ]
+  },
+  "segundos": 5.9
+}

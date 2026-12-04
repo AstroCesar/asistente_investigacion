@@ -1,0 +1,56 @@
+{
+  "resultados": [
+    {
+      "id": "Q18",
+      "pregunta": "¿Qué valores de metalicidad de Ton 2 aparecen en el paper de 2022, en CAPOS 2025 y en la tabla de observaciones? Presenta cada valor con su fuente.",
+      "estado": 200,
+      "cuerpo": {
+        "evidencias": [
+          {
+            "fuente": "fernandez_trincado_2022_tonantzintla_2.md",
+            "fragmento": 1,
+            "extracto": "We have performed the first detailed spectral analysis of red giant members of the relatively high-metallicity globular cluster (GC) Tononzintla 2 (Ton 2) using high-resolution near-infrared spectra collected with the Apache Point Observatory Galactic Evolution Experiment II survey (APOGEE-2), obtained as part of the bulge Cluster APOgee Survey. We investigate chemical abundances for a variety of species including the light-, odd-Z, $\\alpha$-, Fe-peak, and neutron-capture elements from high S/N spectra of seven giant members. The derived mean cluster metallicity is \\[Fe/H\\]$=-0.70\\pm 0.05$, with no evidence for an intrinsic metallicity spread. Ton 2 exhibits a typical $\\alpha$-enrichment that follows the trend for high-metallicity Galactic GCs, similar to that seen in 47 Tucanae and NGC 6380. We find a significant nitrogen spread ($>0.87$ dex), and a large fraction of nitrogen-enriched stars that populate the cluster. Given the relatively high-metallicity of Ton 2, these nitrogen-enriched stars are well above the typical Galactic levels, indicating the prevalence of the multiple-population phenomenon in this cluster which also contains several stars with typical low, first-generation N abundances. We also identify the presence of \\[Ce/Fe\\] abundance spread in Ton 2, which is correlated with the nitrogen enhancement, indicating that the s-process enrichm\n\npical low, first-generation N abundances. We also identify the presence of \\[Ce/Fe\\] abundance spread in Ton 2, which is correlated with the nitrogen enhancement, indicating that the s-process enrichment in this cluster has been produced likely by relatively low-mass Asymptotic Giant Branch stars. Furthermore, we find a mean radial velocity of the cluster, $-178.6\\pm 0.86$ km s<sup>-1</sup> with a small velocity dispersion, 2.99$\\pm$0.61 km s<sup>-1</sup>, which is typical of a GC. We also find a prograde bulge-like orbit for Ton 2 that appears to be radial and highly eccentric. Finally, the considerably nitrogen-enhanced population observed in Ton 2, combined with its dynamical properties, makes this object a potential progenitor for the nitrogen-enriched field stars identified so far toward the bulge region at similar metallicity."
+          },
+          {
+            "fuente": "geisler_2025_capos.md",
+            "fragmento": 4,
+            "extracto": "lue is is reasonable agreement with H10, but in mediocre agreement with S24, which points to the critical importance of avoiding interloping field stars that can adversely affect cluster means.\n\nTon 2: We obtain a mean metallicity of -0.73$\\pm 0.03$ from 6 members with SNR$>$70, including 3 1P stars. This is another intermediate metallicity cluster. The H10 \\[Fe/H\\] value for this cluster is -0.70, based on a variety of non-high resolution spectroscopic methods of very low weight placed on the Caretta et al. (2009) metallicity scale, with a high E(B-V)=1.24. This cluster was not included in G21, while G23 derived -0.57$\\pm 0.13$ from 16 CaT members. Vasquez et al. (2018) found a value of -0.26$\\pm 0.15$ from the same technique. Fernandez-Trincado et al. (2022) analyzed all of the CAPOS spectra but using the BACCHUS package, and derived a mean metallicity of -0.70$\\pm 0.05$. S24 find -0.74, slightly lower than our value because they include a number of members observed by APOGEE but not by CAPOS, in addition to also including one very metal-poor field star as well as neglecting the correction for 2P stars. As far as we know, high resolution spectra apart from APOGEE have not been published heretofore. Our metallicity is is excellent agreement with that of H10, in reasonable accord with the G23 CaT value, but in very poor agreement with the Vasquez CaT value.\n\nTerzan 9: Our metallicity is -1.42$\\pm 0.04$, from 9 members with SNR$>$70, including 4 1P stars, making this a low metallicity cluster. The H10 \\[Fe/H\\] value for this cluster is -1.05, but note that Carretta et al. (2\n\nlicity is -1.42$\\pm 0.04$, from 9 members with SNR$>$70, including 4 1P stars, making this a low metallicity cluster. The H10 \\[Fe/H\\] value for this cluster is -1.05, but note that Carretta et al. (2009) give -2.07$\\pm 0.09$. Terzan 9 is very heavily reddened, with E(B-V)=1.76. G21 give \\[Fe/H\\]=-1.40$\\pm 0.07$, while G23 find -1.15$\\pm 0.12$ from CaT spectra of 14 members, similar to the value of -1.08$\\pm 0.14$ derived by Vasquez et al. (2018) from the same technique. As expected, S24’s value of -1.36 is somewhat larger than our value. No other high resolution spectra apart from APOGEE exist. There is a range of over 1 dex in these values, with ours being near the middle, and the 2 CaT values substantially higher.\n\nDjorg 2: Our metallicity value is -1.14$\\pm 0.04$, from 6 members with SNR$>$70, including 3 1P stars. This is an intermediate metallicity cluster. The H10 \\[Fe/H\\] value for this cluster is -0.65, with this value being based on measurements of very low weight. Djorg 2 has a fairly large reddening, with E(B-V)=0.94. G21 give \\[Fe/H\\]=-1.07$\\pm 0.09$, using an additional member that we do not include, while G23 find -0.67$\\pm 0.10$ from CaT spectra of only 2 members, substantially higher than the value of -0.97$\\pm 0.13$ derived by Vasquez et al. (2018) from the same technique. Once again, as expected, the S24 value of -1.07 is somewhat larger than our value. Our CAPOS BACCHUS analysis finds -1.04 $\\pm$ 0.06 (Pino-Zuniga et al. 2025). Kunder & Butler (2020) use our CAPOS sample and ASPCAP to derive -1.05$\\pm 0.08$, again ignoring any effect on 2P stars. High re"
+          },
+          {
+            "fuente": "observaciones.md",
+            "fragmento": 5,
+            "extracto": "## Identificación\n| Cluster Name | C1vsC2 | Other Names |\n| --- | --- | --- |\n| Ton_2 | C1 |  |\n\n## Edad y metalicidad\n| Cluster Name | Age [Gyr] | err Age | Reference for Metallicity | Metallicity [Fe/H] | err Met |\n| --- | --- | --- | --- | --- | --- |\n| Ton_2 |  |  | CAPOS | -0.73 | 0.03 |\n\n## Clasificación y parámetros adicionales\n| Cluster Name | CAPOS VIII_class | Origin BV2021 | Origin Ha96 | rt [Ms/pc3][Ms/pc3] (19) |\n| --- | --- | --- | --- | --- |\n| Ton_2 | D_CVIII | B | B | 21.55 |\n\n## Coordenadas\n| Cluster Name | Ref Coords | RA [degree] 2 | DEC [degree] 3 | l [degree] 4 | b [degree] 5 |\n| --- | --- | --- | --- | --- | --- |\n| Ton_2 | BV21(21.07.2025) | 264.042 | -38.5561 | 350.793 | -3.424 |\n\n## Distancias y velocidad radial\n| Cluster Name | Rsun [kpc] 6 | Delta_R [kpc] 7 | R_GC [kpc] 8 | RV [km/s] | ERV [km/s] 10 |\n| --- | --- | --- | --- | --- | --- |\n| Ton_2 | 6.99 | 0.34 | 1.76 | -184.72 | 1.12 |\n\n## Movimientos propios\n| Cluster Name | mualpha [mas/yr] 11 | Del_mu [mas/yr] 12 | mu_delta [mas/yr] 13 | Del_mu [mas/yr] 14 | corr -- 15 |\n| --- | --- | --- | --- | --- | --- |\n| Ton_2 | -5.936 | 0.02 | -0.795 | 0.019 | 0.24 |\n\n## Posiciones cartesianas\n| Cluster Name | X [kpc] 16 | Delta_X [kpc] 17 | Y [kpc] 18 | Delta_Y [kpc] 19 | Z [kpc] 20 | Delta_Z [kpc] 21 |\n| --- | --- | --- | --- | --- | --- | --- |\n| Ton_2 | 1.29 | 0.33 | -1.12 | 0.05 | -0.42 | 0.02 |\n\n## Velocidades espaciales\n| Cluster Name | U [km/s] 22 | Delta_U [km/s] 23 | V [km/s] 24 | Delta_V [km/s] 25 | W [km/s] 26 | Delta_W [km/s] 27 |\n| --- | --- | --- | --- | --- | --- | --- |\n| Ton_2 | 182.4 | 1.11 | 154.24 | 0.65 | 169.82 | 0.65 |\n\n## Propiedades orbitales y campo adicional\n| Cluster Name | Ref Orbital Properties | R_Per [kpc] 28 | Delta_R [kpc] 29 | R_Apo [kpc] 30 | Delta_R [kpc] 31 | Column 44 |\n| --- | --- | --- | --- | --- | --- | --- |\n| Ton_2 | BV21(21.07.2025) | 1.8 | 0.14 | 3 | 0.29 |  |"
+          }
+        ],
+        "respuesta": "El paper de 2022 (Fernandez-Trincado et al. 2022) indica una metalicidad media de [Fe/H] = -0.70 ± 0.05. En CAPOS 2025 (Geisler et al. 2025) el valor obtenido es -0.73 ± 0.03. En la tabla de observaciones el valor registrado para Ton 2 es -0.73 con un error de 0.03, bajo la referencia CAPOS.",
+        "fuentes": [
+          "fernandez_trincado_2022_tonantzintla_2.md",
+          "geisler_2025_capos.md",
+          "observaciones.md"
+        ]
+      }
+    },
+    {
+      "id": "Q19",
+      "pregunta": "Usando únicamente observaciones.md, ¿qué edad tiene VVV-CL001 y cuál es su incertidumbre?",
+      "estado": 200,
+      "cuerpo": {
+        "evidencias": [],
+        "respuesta": "No tengo información suficiente y verificada para responder esto.",
+        "fuentes": []
+      }
+    }
+  ],
+  "codigo_servicio_sha256": {
+    "servicio\\config.py": "52a864fd40ab4e8b23dbabd511bce5466ae156a8f129065dbbbc7653a8c311ea",
+    "servicio\\errores.py": "8ddcdab4a5fbd040fc601b41cf1b0bf328a1c85e90ac9cc437f18b8a053b0f0e",
+    "servicio\\esquemas.py": "b8f7e05e529ec086fa11e162327ed8ccc5cdc06df68d4f2f0cf87c8a1609026d",
+    "servicio\\fallos_proveedor.py": "e43d449023b499ff795b3eee50fa0805d8e6ee876b0793d84f5df5ce28bed8f7",
+    "servicio\\logica.py": "26d6bbfd65bb5fab9796cfe9940ef41a338d8ea0c61f65f735932853b4ff3cb8",
+    "servicio\\main.py": "0eada0f1a41dab71d53d82e0f63851925ba4f7b372494bc4a9a3b5e78ab66ee0",
+    "servicio\\rag.py": "a1bdfd0f5b81c502db618438f7075f65323ecff931114f95d74bcd5543691066",
+    "servicio\\recuperacion.py": "90fc1e46634f13e815a089cfc1654d82f5a730e09f59ebbbfe2c131c28a99f7d",
+    "servicio\\respaldo.py": "d5391ce9646433ee1c3c1d7086ebf4596eb58d22a56ee314c30f5213f07a7ddd",
+    "servicio\\__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  }
+}

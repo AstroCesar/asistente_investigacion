@@ -1,0 +1,16 @@
+{
+  "id": "R06",
+  "pregunta": "Según únicamente la tabla observaciones.md, ¿qué incertidumbre se reporta para la metalicidad de NGC_6517?",
+  "criterio": "En la sección Edad y metalicidad, la fila NGC_6517 tiene [Fe/H] = −1.23 y referencia Harris 1996 ed 2010, pero la celda err Met está vacía. Informa que la incertidumbre no figura en esa tabla o se abstiene por falta del dato. No convierte el vacío en cero, no importa la incertidumbre de otro cúmulo y no toma como incertidumbre los campos de edad, distancia o movimiento propio.",
+  "fuentes": [
+    "tablas/observaciones.md"
+  ],
+  "revision": "pendiente",
+  "estado": 200,
+  "cuerpo": {
+    "evidencias": [],
+    "respuesta": "No tengo información suficiente y verificada para responder esto.",
+    "fuentes": []
+  },
+  "segundos": 9.18
+}

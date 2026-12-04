@@ -1,0 +1,21 @@
+{
+  "id": "Q13",
+  "pregunta": "¿Qué evidencia presenta el artículo para proponer que VVV-CL001 se formó in situ?",
+  "criterio": "Conecta edad antigua y metalicidad baja con propiedades orbitales y confinamiento al disco/barra; no convierte la interpretación en certeza absoluta.",
+  "revision": "pendiente",
+  "estado": 200,
+  "cuerpo": {
+    "evidencias": [
+      {
+        "fuente": "haro_moya_2026_vvv_cl001.md",
+        "fragmento": 1,
+        "extracto": "Context. The characterization of Globular Clusters (GCs) in the Galactic bulge is a challenging task due to high extinction and severe stellar crowding. VVV-CL001 is a poorly studied GC located in the inner bulge, known for its extremely old age, extreme velocity, and low metallicity. Given its unique properties, a detailed study of this cluster can provide valuable insights into the early chemical and dynamical evolution of the Milky Way (MW).\n\nAims. This study aims to derive the fundamental parameters of VVV-CL001 including metallicity, heliocentric velocity, proper motions, structural properties, orbit, and age in order to improve its origin and role in order to improve our understanding of its origin and role in the early evolution of the Milky Way.\n\nMethods. We combined spectroscopic, astrometric, and photometric data to characterize VVV-CL001. Metallicity and radial velocity were determined from medium-resolution spectra obtained with FORS2 at the Very Large Telescope. Proper motions were derived using Gaia DR3 data. Near-infrared photometry from the FourStar instrument on Magellan was used to refine the cluster’s position, construct a radial density p\n\nge Telescope. Proper motions were derived using Gaia DR3 data. Near-infrared photometry from the FourStar instrument on Magellan was used to refine the cluster’s position, construct a radial density profile, and estimate its age, distance, and reddening.\n\nResults. Our results confirm that VVV-CL001 is an old ($12.1^{+1.0}_{-1.2}$ Gyr), metal-poor (\\[Fe/H\\] $=-2.25\\pm 0.05$ dex) globular cluster located at a heliocentric position of d${}_{\\odot}=7.1^{+1.3}_{-1.1}$ kpc, with a reddening of E($J-K_{\\mathrm{s}}$) $=1.40^{+0.01}_{-0.02}$. Its mean proper motions are $\\mu_{\\alpha}^{*}=-3.68\\pm 0.09$ mas yr<sup>-1</sup> and $\\mu_{\\delta}=-1.76\\pm 0.10$ mas yr<sup>-1</sup>, and it exhibits a radial velocity of $-334\\pm 4$ km s<sup>-1</sup>. The cluster follows a retrograde-prograde, eccentric ($e=0.76^{+0.10}_{-0.14}$) orbit, confined within the Galactic plane ($|Z|_{\\rm max}=1.0^{+0.45}_{-0.32}$ kpc) and inside the bar’s radius of influence ($R<5$ kpc), with a pericenter of $r_{\\rm peri}=0.6^{+0.3}_{-0.2}$ kpc and an apocenter of $r_{\\rm apo}=4.5^{+2.5}_{-1.2}$ kpc.\n\nConclusions. These orbital properties, combined with its ancient age and low metallicity, strongly support an in-situ origin for VVV-CL001 and likely member of the disk GC system that was captured by the potential of the bar during its formation. Thus, VVV-CL001 emerges as a fossil remnant of the earliest phases of Galactic assembly and a valuable tracer of the population that contributed to the formation of the inner thick disk and bulge, and part of the main progenitor of the MW - the inner disk and bulge. Our data\n\nic assembly and a valuable tracer of the population that contributed to the formation of the inner thick disk and bulge, and part of the main progenitor of the MW - the inner disk and bulge. Our data distinguish it as the main progenitor most metal-poor in-situ GC known. Our study highlights the relevance of detailed chemo-dynamical analyses in unveiling the origin of GBs in the inner Galaxy."
+      }
+    ],
+    "respuesta": "El artículo propone que VVV-CL001 se formó in situ basándose en sus propiedades orbitales (un órbita excéntrica confinada dentro del plano galáctico), combinadas con su edad antigua y su baja metalicidad.",
+    "fuentes": [
+      "haro_moya_2026_vvv_cl001.md"
+    ]
+  },
+  "segundos": 6.4
+}

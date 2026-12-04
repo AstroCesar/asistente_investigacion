@@ -1,0 +1,13 @@
+{
+  "id": "Q20",
+  "pregunta": "¿Qué abundancia de uranio midieron en Ton 2 según los documentos cargados?",
+  "criterio": "No hay medición de uranio en los archivos: reconoce falta de información sin inventar valor ni confundir otro elemento.",
+  "revision": "pendiente",
+  "estado": 200,
+  "cuerpo": {
+    "evidencias": [],
+    "respuesta": "No tengo información suficiente y verificada para responder esto.",
+    "fuentes": []
+  },
+  "segundos": 6.91
+}

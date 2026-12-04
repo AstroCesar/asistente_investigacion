@@ -1,0 +1,27 @@
+# Bitácora de ajustes
+
+La medición preliminar más reciente de esta revisión local dio **14 de 14 escenarios** en modo real. Falta comprobar la repetición durante la generación del registro. Las preguntas, expectativas y fuentes exigidas no se cambiaron.
+
+Las filas 1 a 3 corresponden a la API de práctica anterior. Su descripción y sus pruebas se conservan completas en [el histórico](historico/pre_cierre_bitacora_ajustes.md). La fila 4 mide la selección de fuentes del RAG integrado, con las mismas dos notas simuladas y los 14 escenarios. Los papers no participan en estas corridas.
+
+| Iteración | Qué falló | Palanca | Cambio | Antes | Después | Decisión |
+|---|---|---|---|---|---|---|
+| 1 | E-05: la pregunta sin tilde se abstenía pese a que el dato estaba en la nota | configuración de la pregunta | comparar las dos preguntas de práctica sin distinguir tildes; conservar el texto de la fuente sin cambios | 9 de 12 | 10 de 12 | conservar |
+| 2 | Faltaba comprobar si una regla para A2 inventaría respuestas y si otra redacción del intervalo funcionaba | escenarios de control | añadir E-13 y E-14 antes de probar otra regla; la cifra cambia de denominador y no representa una mejora | 10 de 12 | 11 de 14 | conservar |
+| 3 | E-06: otra redacción sobre el filtro A2 se abstenía | regla de reconocimiento | tratar cualquier pregunta con «A2» como pregunta sobre el filtro; E-06 pasó, pero E-13 recibió una cita que no contestaba la hora | 11 de 14 | 11 de 14 | descartar |
+| 4 | E-07 y E-10 se abstienen porque el plan del modelo deja fuera la tabla del filtro | selección de fuentes | buscar en todo el catálogo cuando la persona no ha delimitado documentos; una propuesta de la IA no crea esa restricción | 12 de 14 | 14 de 14 | conservar |
+
+## Mediciones del cierre local
+
+- Primera medición real: **10 de 14**. E-02 y E-06 se abstuvieron; E-07 y E-08 encontraron un rechazo 429 del proveedor y devolvieron 503. Se conserva en `docs/evidencia_b41/primera_medicion_cierre.json`.
+- Segunda: **12 de 14** tras aclarar el tratamiento de notas simuladas y espaciar cinco segundos las consultas. Se cambiaron dos aspectos juntos: esta medición no demuestra el efecto aislado de cada uno. E-07 y E-10 siguieron fallando. Se conserva en `docs/evidencia_b41/segunda_medicion_cierre.json`.
+- El diagnóstico de la pregunta compuesta mostró que el modelo proponía solo `plan_transito.txt` como fuente exclusiva. La pregunta no había excluido la tabla. Sin ella, el generador no recibió el filtro y se abstuvo. Se conserva en `docs/evidencia_b41/diagnostico_compuesta.jsonl`.
+- Tercera: **14 de 14**, manteniendo la pausa y el prompt de la segunda corrida y cambiando únicamente la selección de fuentes. Se conserva en `docs/evidencia_b41/tercera_medicion_cierre.json`.
+
+La corrección no añade respuestas prefijadas. Una pregunta abierta busca también en los demás documentos del catálogo activo; las menciones explícitas siguen delimitando fuentes. Los catálogos no se mezclan entre sí. Las dos pruebas nuevas usan otros nombres y valores para comprobar que la solución no depende de A2 ni de diez minutos.
+
+## Qué falta comprobar
+
+La tercera corrida es preliminar: no sustituye las dos corridas independientes del verificador de ejecución después de fijar el código. Tampoco demuestra una mejora científica sobre los tres papers y la tabla. Al cambiar la selección de pasajes habrá que repetir su evaluación antes de actualizar sus resultados.
+
+E-13, la hora de A2 ausente, se conserva como control; no se cambió a una respuesta sobre el filtro. Las fallas del proveedor se registran como disponibilidad y no como información científica ausente.

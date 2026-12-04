@@ -1,0 +1,12 @@
+{
+  "revisor": "agente auxiliar; contraste local con fuentes, no revisión humana externa",
+  "resumen": {"PASA": 5, "PARCIAL": 1, "FALLA": 0},
+  "resultados": [
+    {"id":"R01","estado":"PASA","motivo":"Valores, incertidumbres y N1P de la Tabla 4 correctos. El valor adicional 0.22±0.05 existe en la Tabla 5 y está identificado, aunque corresponde a otro estimador de alfa."},
+    {"id":"R02","estado":"PASA","motivo":"Identifica R_V=2.75 y explica que 3.1 produciría una isócrona demasiado azul."},
+    {"id":"R03","estado":"PASA","motivo":"Conserva radios 0.94 y 3.48 minutos de arco, concentración 0.57 y el carácter indicativo del ajuste."},
+    {"id":"R04","estado":"PARCIAL","motivo":"Comparación principal correcta. La fuente describe miembros dentro de un radio aproximado de 0.7 mas/año respecto del promedio nominal; la respuesta lo transforma en una separación aproximada. Ese radio tampoco mide la separación respecto del campo."},
+    {"id":"R05","estado":"PASA","motivo":"Recupera 0.72,0.13,1.67,0.11 kpc y mantiene cada Delta_R junto al parámetro orbital correspondiente."},
+    {"id":"R06","estado":"PASA","motivo":"Se abstiene correctamente ante err Met vacío para NGC_6517."}
+  ]
+}

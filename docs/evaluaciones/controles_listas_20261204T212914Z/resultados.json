@@ -1,0 +1,238 @@
+{
+  "codigo_servicio_sha256": {
+    "servicio\\config.py": "52a864fd40ab4e8b23dbabd511bce5466ae156a8f129065dbbbc7653a8c311ea",
+    "servicio\\errores.py": "8ddcdab4a5fbd040fc601b41cf1b0bf328a1c85e90ac9cc437f18b8a053b0f0e",
+    "servicio\\esquemas.py": "b8f7e05e529ec086fa11e162327ed8ccc5cdc06df68d4f2f0cf87c8a1609026d",
+    "servicio\\fallos_proveedor.py": "e43d449023b499ff795b3eee50fa0805d8e6ee876b0793d84f5df5ce28bed8f7",
+    "servicio\\logica.py": "26d6bbfd65bb5fab9796cfe9940ef41a338d8ea0c61f65f735932853b4ff3cb8",
+    "servicio\\main.py": "0eada0f1a41dab71d53d82e0f63851925ba4f7b372494bc4a9a3b5e78ab66ee0",
+    "servicio\\rag.py": "aa40d2a194198f5fa8a0caff51f3990629724bf73175220f49398babce4977a1",
+    "servicio\\recuperacion.py": "b491275da1b259735c17e11e187591e25849a3b5dfba2006a7b8d6835f3f4d69",
+    "servicio\\respaldo.py": "d5391ce9646433ee1c3c1d7086ebf4596eb58d22a56ee314c30f5213f07a7ddd",
+    "servicio\\__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  },
+  "resultados": [
+    {
+      "id": "Q03",
+      "pregunta": "Listame los cumulos globualres incluidos en el trabajo de CAPOS de Geisler 2025.",
+      "estado": 200,
+      "pasa_criterio_preliminar": false,
+      "esperados": [
+        "NGC 6273",
+        "NGC 6293",
+        "NGC 6304",
+        "NGC 6316",
+        "Terzan 2",
+        "Terzan 4",
+        "HP1",
+        "FSR 1758",
+        "NGC 6380",
+        "Ton 2",
+        "Terzan 9",
+        "Djorg 2",
+        "NGC 6540",
+        "NGC 6558",
+        "NGC 6569",
+        "NGC 6642",
+        "NGC 6656",
+        "NGC 6717"
+      ],
+      "faltan": [],
+      "extras": [
+        "HP 1"
+      ],
+      "cuerpo": {
+        "evidencias": [
+          {
+            "fuente": "geisler_2025_capos.md",
+            "fragmento": 2,
+            "extracto": "in this case, the mean metallicity derived by S24 is -0.78 dex, contrasting with our significantly more metal-poor value of -0.90 dex (see Table 3). Again, such differences are to be expected, considering that S24 aims to include the largest possible number of cluster members with a reasonable probability.\n\nFinally, we have found that some stars reported as members in S24 are duplicated or even triplicated. This situation was acknowledged by S24 and is mainly due to the fact that there are multiple entries for stars located in overlapping fields and observed as part of different programs. The CAPOS GCs with repeated members in the S24 catalogue are HP1, Terzan 9, NGC 6380, and NGC 6656. It is quite likely that such duplication, as well as the inclusion of low membership probability stars described above, also occurs in other non-CAPOS GCs. However, field star contamination increases significantly toward the bulge, which is precisely where this study focuses its analysis, and contamination is certainly far less problematic at high Galactic latitude, where the remaining APOGEE VAC sample is mostly located.\n\n\\[b\\]\n\nTable 1: Basic positional data for all CAPOS clusters.\n\n### 3.1 Comparison to Schiavon et al. (2024) VAC\n| Cluster ID | $\\alpha$ (J2000.0) | $\\delta$ (J2000) | l( ∘ ) | b( ∘ ) | APOGEE |\n| --- | --- | --- | --- | --- | --- |\n|  | $hh:mm:ss$ | ∘ : ′ : ′′ |  |  | Field |\n| NGC 6273 | 17 02 37.8 | -26 16 04.7 | 356.87 | 9.38 | 357+09-C |\n| NGC 6293 | 17 10 10.2 | -26 34 55.5 | 357.62 | 7.83 | 357+09-C |\n| NGC 6304 | 17 14 32.3 | -29 27 43.3 | 355.83 | 5.38 | 356+06-C |\n| NGC 6316 | 17 16 37.3 | -28 08 24.4 | 357.18 | 5.76 | 356+06-C |\n| Terzan 2 | 17 27 33.1 | $-$ 30 48 08.4 | 356.32 | 2.30 | 357+02-C |\n| Terzan 4 | 17 30 39.0 | $-$ 31 35 43.9 | 356.02 | 1.31 | 357+02-C |\n| HP1 | 17 31 05.2 | $-$ 29 58 54 | 357.44 | 2.12 | 357+02-C |\n| FSR 1758 | 17 31 12.0 | -39 48 30 | 349.22 | -3.29 | 350-03-C |\n| NGC 6380 | 17 34 28.0 | -39 04 09 | 350.18 | -3.42 | 350-03-C |\n| Ton 2 | 17 36 10.5 | -38 33 12 | 350.80 | -3.42 | 350-03-C |\n| Terzan 9 | 18 01 38.8 | $-$ 26 50 23 | 3.61 | -1.99 | 003-03-C |\n| Djorg 2 | 18 01 49.1 | $-$ 27 49 33 | 2.77 | -2.50 | 003-03-C |\n| NGC 6540 | 18 06 08.6 | $-$ 27 45 55 | 3.29 | -3.31 | 003-03-C |\n| NGC 6558 | 18 10 17.6 | -31 45 50.0 | 0.20 | -6.02 | 000-06-C |\n| NGC 6569 | 18 13 38.8 | -31 49 36.8 | 0.48 | -6.68 | 000-06-C |\n| NGC 6642 | 18 31 54.1 | $-$ 23 28 30.7 | 9.81 | -6.44 | 010-07-C |\n| NGC 6656 | 18 36 23.9 | $-$ 23 54 17.1 | 9.89 | -7.55 | 010-07-C |\n| NGC 6717 | 18 55 06.0 | -22 42 05.3 | 12.88 | -10.90 | 013-11-C |"
+          },
+          {
+            "fuente": "geisler_2025_capos.md",
+            "fragmento": 3,
+            "extracto": "Equatorial coordinates, l and b are from H10 (except for FSR 1758, whose coordinates are taken from Cantat-Gaudin et al. 2018).\n\n\\[b\\]\n\nTable 2: Basic parameters from the literature for all CAPOS clusters.\n\n### 3.1 Comparison to Schiavon et al. (2024) VAC\n| Cluster ID | [Fe/H] | E(B-V) | $V_{r}$ | $\\mu_{\\alpha}cos\\delta$ | $\\mu_{\\delta}$ | Mass |\n| --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | km $s^{-1}$ | mas $yr^{-1}$ | mas $yr^{-1}$ | M $\\odot$ |\n| NGC 6273 | -1.74 | 0.38 | 145.54 $\\pm$ 0.59 | -3.249 $\\pm$ 0.026 | 1.660 $\\pm$ 0.025 | 7.19 $\\pm$ 0.37 $\\times$ 10 5 |\n| NGC 6293 | -1.99 | 0.36 | -143.66 $\\pm$ 0.39 | 0.870 $\\pm$ 0.028 | -4.326 $\\pm$ 0.028 | 1.42 $\\pm$ 0.12 $\\times$ 10 5 |\n| NGC 6304 | -0.45 | 0.54 | -108.62 $\\pm$ 0.39 | -4.070 $\\pm$ 0.029 | -1.088 $\\pm$ 0.028 | 1.03 $\\pm$ 0.04 $\\times$ 10 5 |\n| NGC 6316 | -0.45 | 0.54 | 99.81 $\\pm$ 0.82 | -4.969 $\\pm$ 0.031 | -4.592 $\\pm$ 0.030 | 3.47 $\\pm$ 0.44 $\\times$ 10 5 |\n| Terzan 2 | -0.69 | 1.87 | 128.96 $\\pm$ 1.18 | -2.170 $\\pm$ 0.041 | -6.263 $\\pm$ 0.038 | 8.05 $\\pm$ 2.31 $\\times$ 10 4 |\n| Terzan 4 | -1.41 | 2.00 | -39.93 $\\pm$ 3.76 | -5.462 $\\pm$ 0.060 | -3.711 $\\pm$ 0.048 | 1.81 $\\pm$ 0.53 $\\times$ 10 5 |\n| HP1 | -1.00 | 1.12 | 40.61 $\\pm$ 1.29 | 2.523 $\\pm$ 0.039 | -10.093 $\\pm$ 0.037 | 1.37 $\\pm$ 0.19 $\\times$ 10 5 |\n| FSR 1758 | -1.50 | 0.90 | 226.8 $\\pm$ 1.6 | -2.881 $\\pm$ 0.026 | 2.519 $\\pm$ 0.025 | 4.91 $\\pm$ 0.51 $\\times$ 10 5 |\n| NGC 6380 | -0.75 | 1.17 | -6.54 $\\pm$ 1.48 | -2.183 $\\pm$ 0.031 | -3.233 $\\pm$ 0.030 | 3.41 $\\pm$ 0.05 $\\times$ 10 5 |\n| Ton 2 | -0.70 | 1.24 | -184.72 $\\pm$ 1.12 | -5.904 $\\pm$ 0.031 | -0.755 $\\pm$ 0.029 | 4.31 $\\pm$ 0.91 $\\times$ 10 4 |\n| Terzan 9 | -1.05 | 1.76 | 29.31 $\\pm$ 2.96 | -2.121 $\\pm$ 0.052 | -7.763 $\\pm$ 0.049 | 1.37 $\\pm$ 0.16 $\\times$ 10 5 |\n| Djorg 2 | -0.65 | 0.94 | -148.05 $\\pm$ 1.38 | 0.662 $\\pm$ 0.042 | -2.983 $\\pm$ 0.037 | 1.34 $\\pm$ 0.24 $\\times$ 10 5 |\n| NGC 6540 | -1.35 | 0.66 | -17.98 $\\pm$ 0.84 | -3.702 $\\pm$ 0.032 | -2.791 $\\pm$ 0.032 | 5.62 $\\pm$ 0.37 $\\times$ 10 4 |\n| NGC 6558 | -1.32 | 0.44 | -194.69 $\\pm$ 0.81 | -1.720 $\\pm$ 0.036 | -4.144 $\\pm$ 0.034 | 3.13 $\\pm$ 0.10 $\\times$ 10 4 |\n| NGC 6569 | -0.76 | 0.53 | -49.83 $\\pm$ 0.50 | -4.125 $\\pm$ 0.028 | -7.354 $\\pm$ 0.028 | 2.29 $\\pm$ 0.21 $\\times$ 10 5 |\n| NGC 6642 | -1.26 | 0.40 | -33.23 $\\pm$ 1.13 | -0.173 $\\pm$ 0.030 | -3.892 $\\pm$ 0.030 | 3.95 $\\pm$ 0.13 $\\times$ 10 4 |\n| NGC 6656 | -1.70 | 0.34 | -147.76 $\\pm$ 0.30 | 9.851 $\\pm$ 0.023 | -5.617 $\\pm$ 0.023 | 4.70 $\\pm$ 0.06 $\\times$ 10 5 |\n| NGC 6717 | -1.26 | 0.22 | 32.45 $\\pm$ 1.44 | -3.125 $\\pm$ 0.027 | -5.008 $\\pm$ 0.027 | 2.63 $\\pm$ 0.19 $\\times$ 10 4 |"
+          }
+        ],
+        "respuesta": "Los cúmulos globulares incluidos en el trabajo de CAPOS son NGC 6273, NGC 6293, NGC 6304, NGC 6316, Terzan 2, Terzan 4, HP1, FSR 1758, NGC 6380, Ton 2, Terzan 9, Djorg 2, NGC 6540, NGC 6558, NGC 6569, NGC 6642, NGC 6656 y NGC 6717.",
+        "fuentes": [
+          "geisler_2025_capos.md"
+        ]
+      }
+    },
+    {
+      "id": "lista_otra_redaccion",
+      "pregunta": "cuales son todos los globulares que observo CAPOS en el paper de Geisler 2025?",
+      "estado": 200,
+      "pasa_criterio_preliminar": false,
+      "esperados": [
+        "NGC 6273",
+        "NGC 6293",
+        "NGC 6304",
+        "NGC 6316",
+        "Terzan 2",
+        "Terzan 4",
+        "HP1",
+        "FSR 1758",
+        "NGC 6380",
+        "Ton 2",
+        "Terzan 9",
+        "Djorg 2",
+        "NGC 6540",
+        "NGC 6558",
+        "NGC 6569",
+        "NGC 6642",
+        "NGC 6656",
+        "NGC 6717"
+      ],
+      "faltan": [],
+      "extras": [
+        "HP 1"
+      ],
+      "cuerpo": {
+        "evidencias": [
+          {
+            "fuente": "geisler_2025_capos.md",
+            "fragmento": 2,
+            "extracto": "in this case, the mean metallicity derived by S24 is -0.78 dex, contrasting with our significantly more metal-poor value of -0.90 dex (see Table 3). Again, such differences are to be expected, considering that S24 aims to include the largest possible number of cluster members with a reasonable probability.\n\nFinally, we have found that some stars reported as members in S24 are duplicated or even triplicated. This situation was acknowledged by S24 and is mainly due to the fact that there are multiple entries for stars located in overlapping fields and observed as part of different programs. The CAPOS GCs with repeated members in the S24 catalogue are HP1, Terzan 9, NGC 6380, and NGC 6656. It is quite likely that such duplication, as well as the inclusion of low membership probability stars described above, also occurs in other non-CAPOS GCs. However, field star contamination increases significantly toward the bulge, which is precisely where this study focuses its analysis, and contamination is certainly far less problematic at high Galactic latitude, where the remaining APOGEE VAC sample is mostly located.\n\n\\[b\\]\n\nTable 1: Basic positional data for all CAPOS clusters.\n\n### 3.1 Comparison to Schiavon et al. (2024) VAC\n| Cluster ID | $\\alpha$ (J2000.0) | $\\delta$ (J2000) | l( ∘ ) | b( ∘ ) | APOGEE |\n| --- | --- | --- | --- | --- | --- |\n|  | $hh:mm:ss$ | ∘ : ′ : ′′ |  |  | Field |\n| NGC 6273 | 17 02 37.8 | -26 16 04.7 | 356.87 | 9.38 | 357+09-C |\n| NGC 6293 | 17 10 10.2 | -26 34 55.5 | 357.62 | 7.83 | 357+09-C |\n| NGC 6304 | 17 14 32.3 | -29 27 43.3 | 355.83 | 5.38 | 356+06-C |\n| NGC 6316 | 17 16 37.3 | -28 08 24.4 | 357.18 | 5.76 | 356+06-C |\n| Terzan 2 | 17 27 33.1 | $-$ 30 48 08.4 | 356.32 | 2.30 | 357+02-C |\n| Terzan 4 | 17 30 39.0 | $-$ 31 35 43.9 | 356.02 | 1.31 | 357+02-C |\n| HP1 | 17 31 05.2 | $-$ 29 58 54 | 357.44 | 2.12 | 357+02-C |\n| FSR 1758 | 17 31 12.0 | -39 48 30 | 349.22 | -3.29 | 350-03-C |\n| NGC 6380 | 17 34 28.0 | -39 04 09 | 350.18 | -3.42 | 350-03-C |\n| Ton 2 | 17 36 10.5 | -38 33 12 | 350.80 | -3.42 | 350-03-C |\n| Terzan 9 | 18 01 38.8 | $-$ 26 50 23 | 3.61 | -1.99 | 003-03-C |\n| Djorg 2 | 18 01 49.1 | $-$ 27 49 33 | 2.77 | -2.50 | 003-03-C |\n| NGC 6540 | 18 06 08.6 | $-$ 27 45 55 | 3.29 | -3.31 | 003-03-C |\n| NGC 6558 | 18 10 17.6 | -31 45 50.0 | 0.20 | -6.02 | 000-06-C |\n| NGC 6569 | 18 13 38.8 | -31 49 36.8 | 0.48 | -6.68 | 000-06-C |\n| NGC 6642 | 18 31 54.1 | $-$ 23 28 30.7 | 9.81 | -6.44 | 010-07-C |\n| NGC 6656 | 18 36 23.9 | $-$ 23 54 17.1 | 9.89 | -7.55 | 010-07-C |\n| NGC 6717 | 18 55 06.0 | -22 42 05.3 | 12.88 | -10.90 | 013-11-C |"
+          },
+          {
+            "fuente": "geisler_2025_capos.md",
+            "fragmento": 3,
+            "extracto": "Equatorial coordinates, l and b are from H10 (except for FSR 1758, whose coordinates are taken from Cantat-Gaudin et al. 2018).\n\n\\[b\\]\n\nTable 2: Basic parameters from the literature for all CAPOS clusters.\n\n### 3.1 Comparison to Schiavon et al. (2024) VAC\n| Cluster ID | [Fe/H] | E(B-V) | $V_{r}$ | $\\mu_{\\alpha}cos\\delta$ | $\\mu_{\\delta}$ | Mass |\n| --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | km $s^{-1}$ | mas $yr^{-1}$ | mas $yr^{-1}$ | M $\\odot$ |\n| NGC 6273 | -1.74 | 0.38 | 145.54 $\\pm$ 0.59 | -3.249 $\\pm$ 0.026 | 1.660 $\\pm$ 0.025 | 7.19 $\\pm$ 0.37 $\\times$ 10 5 |\n| NGC 6293 | -1.99 | 0.36 | -143.66 $\\pm$ 0.39 | 0.870 $\\pm$ 0.028 | -4.326 $\\pm$ 0.028 | 1.42 $\\pm$ 0.12 $\\times$ 10 5 |\n| NGC 6304 | -0.45 | 0.54 | -108.62 $\\pm$ 0.39 | -4.070 $\\pm$ 0.029 | -1.088 $\\pm$ 0.028 | 1.03 $\\pm$ 0.04 $\\times$ 10 5 |\n| NGC 6316 | -0.45 | 0.54 | 99.81 $\\pm$ 0.82 | -4.969 $\\pm$ 0.031 | -4.592 $\\pm$ 0.030 | 3.47 $\\pm$ 0.44 $\\times$ 10 5 |\n| Terzan 2 | -0.69 | 1.87 | 128.96 $\\pm$ 1.18 | -2.170 $\\pm$ 0.041 | -6.263 $\\pm$ 0.038 | 8.05 $\\pm$ 2.31 $\\times$ 10 4 |\n| Terzan 4 | -1.41 | 2.00 | -39.93 $\\pm$ 3.76 | -5.462 $\\pm$ 0.060 | -3.711 $\\pm$ 0.048 | 1.81 $\\pm$ 0.53 $\\times$ 10 5 |\n| HP1 | -1.00 | 1.12 | 40.61 $\\pm$ 1.29 | 2.523 $\\pm$ 0.039 | -10.093 $\\pm$ 0.037 | 1.37 $\\pm$ 0.19 $\\times$ 10 5 |\n| FSR 1758 | -1.50 | 0.90 | 226.8 $\\pm$ 1.6 | -2.881 $\\pm$ 0.026 | 2.519 $\\pm$ 0.025 | 4.91 $\\pm$ 0.51 $\\times$ 10 5 |\n| NGC 6380 | -0.75 | 1.17 | -6.54 $\\pm$ 1.48 | -2.183 $\\pm$ 0.031 | -3.233 $\\pm$ 0.030 | 3.41 $\\pm$ 0.05 $\\times$ 10 5 |\n| Ton 2 | -0.70 | 1.24 | -184.72 $\\pm$ 1.12 | -5.904 $\\pm$ 0.031 | -0.755 $\\pm$ 0.029 | 4.31 $\\pm$ 0.91 $\\times$ 10 4 |\n| Terzan 9 | -1.05 | 1.76 | 29.31 $\\pm$ 2.96 | -2.121 $\\pm$ 0.052 | -7.763 $\\pm$ 0.049 | 1.37 $\\pm$ 0.16 $\\times$ 10 5 |\n| Djorg 2 | -0.65 | 0.94 | -148.05 $\\pm$ 1.38 | 0.662 $\\pm$ 0.042 | -2.983 $\\pm$ 0.037 | 1.34 $\\pm$ 0.24 $\\times$ 10 5 |\n| NGC 6540 | -1.35 | 0.66 | -17.98 $\\pm$ 0.84 | -3.702 $\\pm$ 0.032 | -2.791 $\\pm$ 0.032 | 5.62 $\\pm$ 0.37 $\\times$ 10 4 |\n| NGC 6558 | -1.32 | 0.44 | -194.69 $\\pm$ 0.81 | -1.720 $\\pm$ 0.036 | -4.144 $\\pm$ 0.034 | 3.13 $\\pm$ 0.10 $\\times$ 10 4 |\n| NGC 6569 | -0.76 | 0.53 | -49.83 $\\pm$ 0.50 | -4.125 $\\pm$ 0.028 | -7.354 $\\pm$ 0.028 | 2.29 $\\pm$ 0.21 $\\times$ 10 5 |\n| NGC 6642 | -1.26 | 0.40 | -33.23 $\\pm$ 1.13 | -0.173 $\\pm$ 0.030 | -3.892 $\\pm$ 0.030 | 3.95 $\\pm$ 0.13 $\\times$ 10 4 |\n| NGC 6656 | -1.70 | 0.34 | -147.76 $\\pm$ 0.30 | 9.851 $\\pm$ 0.023 | -5.617 $\\pm$ 0.023 | 4.70 $\\pm$ 0.06 $\\times$ 10 5 |\n| NGC 6717 | -1.26 | 0.22 | 32.45 $\\pm$ 1.44 | -3.125 $\\pm$ 0.027 | -5.008 $\\pm$ 0.027 | 2.63 $\\pm$ 0.19 $\\times$ 10 4 |"
+          },
+          {
+            "fuente": "geisler_2025_capos.md",
+            "fragmento": 5,
+            "extracto": "and thus we limited our definition of BGCs to their three-dimensional spatial location, using a 3.5 kpc Galactocentric distance maximum limit for the bulge. We ignored cluster metallicity, orbit, and origin, since these latter two were essentially unknown until the advent of Gaia data, while the metallicity distribution function of bonafide BGCs was, and still is, uncertain, especially the lower limit. We prioritized fields with multiple BGCs. The last field observed, containing NGC 6717, is a few degrees beyond our nominal 10<sup>∘</sup> limit, and was selected for its extreme right ascension, and in fact was the last bulge field observed by APOGEE-2S as part of SDSS-IV. Although NGC 6656 is outside of our limiting Galactocentric radius for BGCs, it is an interesting GC in its own right, having been the subject of considerable debate as to whether or not it has an intrinsic metallicity spread (e.g., Norris & Freeman 1983; Mucciarelli et al. 2015), and was readily observed simultaneously with the BGC NGC 6642.\n\nTable 1 gives basic positional data for all CAPOS clusters, including the APOGEE field ID, while Table 2 lists additional basic parameters from the literature for the clusters. The final CAPOS sample now includes a total of 18 GCs. Note that we have added FSR 1758, which was not included in the same table in G21, as it did not appear in the Harris (1996 - hereafter H10) catalog at the time of our original selection but was discovered subsequently (Barbá et al. 2019) and happily falls within the same APOGEE field as two other cataloged BGCs and we were able to target\n\ncatalog at the time of our original selection but was discovered subsequently (Barbá et al. 2019) and happily falls within the same APOGEE field as two other cataloged BGCs and we were able to target possible members in time for our observations.\n\nWe also obtained data for three candidate GCs from Minniti et al. (2017): dubbed Minni 6, 51 and 66. These will be discussed briefly in an Appendix but are not included in our final compilation as none of these candidates show evidence from our study for being a star cluster. We also note that, while not all of our clusters are now considered bonafide BGCs, 14 of the original 16 considered to be BGCs are indeed now classified by us (Section 7) as bonafide BGCs, while the other two are Disk GCs (DGCs). The two extra GCs observed \"for free\" in the same fields as our main targets are classified as ex situ (FSR 1758) or unknown as to whether they are in or ex situ (NGC 6656), as we also discuss below.\n\nFinally, although some of our clusters, and indeed some of our actual cluster members, were also observed by other SDSS-IV programs with APOGEE, we opt to present here only data obtained by the CAPOS survey. We also do not discuss results from any of the field stars targeted in CAPOS, leaving these for subsequent papers.\n\n## 3 Cluster membership selection\n\nIn G21, final membership selection was made post-observation using the APOGEE DR16 catalog, where we utilized ASPCAP radial velocities (RVs) and metallicities and Gaia DR2 proper motions (PMs) as membership criteria. For the abundance analysis, we eliminated potential members with sig"
+          }
+        ],
+        "respuesta": "Los cúmulos globulares observados por CAPOS son: NGC 6273, NGC 6293, NGC 6304, NGC 6316, Terzan 2, Terzan 4, HP1, FSR 1758, NGC 6380, Ton 2, Terzan 9, Djorg 2, NGC 6540, NGC 6558, NGC 6569, NGC 6642, NGC 6656 y NGC 6717.",
+        "fuentes": [
+          "geisler_2025_capos.md"
+        ]
+      }
+    },
+    {
+      "id": "universo_diferente",
+      "pregunta": "Enumera los cúmulos de la tabla 6 de Geisler 2025, el catálogo general de Bulge Globular Clusters.",
+      "estado": 200,
+      "pasa_criterio_preliminar": true,
+      "esperados": [
+        "NGC 6093",
+        "NGC 6171",
+        "1636-283 (ESO452SC11)",
+        "NGC 6256",
+        "NGC 6266",
+        "NGC 6293",
+        "NGC 6304",
+        "NGC 6316",
+        "NGC 6325",
+        "NGC 6342",
+        "NGC 6355",
+        "Terzan 2",
+        "Terzan 4",
+        "HP 1",
+        "Liller 1",
+        "NGC 6380",
+        "Terzan 1",
+        "NGC 6388",
+        "NGC 6401",
+        "Terzan 5",
+        "NGC 6440",
+        "Terzan 6",
+        "VVVCL1",
+        "Terzan 9",
+        "Djorg 2",
+        "NGC 6522",
+        "NGC 6528",
+        "NGC 6540",
+        "NGC 6553",
+        "NGC 6558",
+        "NGC 6569",
+        "BH261",
+        "NGC 6624",
+        "NGC 6626",
+        "NGC 6638",
+        "NGC 6637",
+        "NGC 6642",
+        "NGC 6652",
+        "NGC 6717",
+        "NGC 6723"
+      ],
+      "faltan": [],
+      "extras": [],
+      "cuerpo": {
+        "evidencias": [
+          {
+            "fuente": "geisler_2025_capos.md",
+            "fragmento": 2,
+            "extracto": "tances or ages for our BGCs, as we feel that in particular the latter two parameters require more homogeneous data than currently available to minimize systematic errors, and refer the reader to B24 for their values.\n\nWe carried out the same procedure, including cataloging metallicities, on all other Galactic GCs available from our classification sources, and assembled catalogs of GCs classified as in situ disk (29 GCs), in situ but uncertain as to their disk or bulge nature (14 GCs), and ex situ clusters (61 GCs). We do not include these catalogs here but they are available upon request from the first author.\n\nOnly four of the CAPOS sample are not classified as BGCs. NGC 6273 and Ton 2 are considered DGCs, while FSR 1758 and NGC 6656 are found to be ex situ or likely ex situ, respectively. Note that these latter GCs also appear as accreted in Figure [8](https://arxiv.org/html/2508.09970v2#S7.F8). In fact, both of these GCs were added to the CAPOS sample only because they could be observed simultaneously with other GCs that indeed turn out to be bonafide BGCs.\n\n\\[b\\]\n\nTable 6: Bulge Globular Clusters\n\n### 7.1 Nature of our sample: a revised chemo-dynamical classification for Galactic GCs\n| Cluster ID | B/D ratio | [Fe/H] | Source |\n| --- | --- | --- | --- |\n| NGC 6093 | 0.7 | -1.79 | 9 |\n| NGC 6171 | 0.58 | -0.85 | 3 |\n| 1636-283 (ESO452SC11) | 1 | -0.88 | 13 |\n| NGC 6256 | 0.97 | -1.61 | 14 |\n| NGC 6266 | 1 | -1.08 | 9 |\n| NGC 6293 | 0.65 | -2.12 | 1 |\n| NGC 6304 | 1 | -0.49 | 1 |\n| NGC 6316 | 0.51 | -0.83 | 1 |\n| NGC 6325 | 0.67 | -1.41 | 14 |\n| NGC 6342 | 1 | -0.53 | 16 |\n| NGC 6355 | 0.66 | -1.39 | 11 |\n| Terzan 2 | 1 | -0.88 | 1 |\n| Terzan 4 | 1 | -1.41 | 1 |\n| HP 1 | 1 | -1.23 | 1 |\n| Liller 1 | 1 | -0.21 | 19 |\n| NGC 6380 | 1 | -0.90 | 1 |\n| Terzan 1 | 1 | -1.26 | 18 |\n| NGC 6388 | 0.67 | -0.44 | 3 |\n| NGC 6401 | 1 | -1.00 | 2 |\n| Terzan 5 | 1 | -0.29 | 19 |\n| NGC 6440 | 1 | -0.50 | 5 |\n| Terzan 6 | 1 | -0.21 | 2 |\n| VVVCL1 | 0.89 | -2.45 | 10 |\n| Terzan 9 | 1 | -1.42 | 1 |\n| Djorg 2 | 1 | -1.14 | 1 |\n| NGC 6522 | 1 | -1.05 | 8 |\n| NGC 6528 | 1 | -0.14 | 6 |\n| NGC 6540 | 0.99 | -1.09 | 1 |\n| NGC 6553 | 0.69 | (-0.12) | 4 |\n| NGC 6558 | 1 | -1.15 | 1 |\n| NGC 6569 | 0.71 | -1.03 | 1 |\n| BH261 | 0.71 | -1.21 | 2 |\n| NGC 6624 | 1 | -0.69 | 12 |\n| NGC 6626 | 1 | -1.29 | 7 |\n| NGC 6638 | 0.66 | -0.99 | 17 |\n| NGC 6637 | 0.99 | -0.59 | 17 |\n| NGC 6642 | 1 | -1.11 | 1 |\n| NGC 6652 | 0.66 | -0.76 | 17 |\n| NGC 6717 | 0.99 | -1.17 | 1 |\n| NGC 6723 | 0.61 | -0.93 | 15 |"
+          }
+        ],
+        "respuesta": "Los cúmulos de la tabla 6 son NGC 6093, NGC 6171, 1636-283 (ESO452SC11), NGC 6256, NGC 6266, NGC 6293, NGC 6304, NGC 6316, NGC 6325, NGC 6342, NGC 6355, Terzan 2, Terzan 4, HP 1, Liller 1, NGC 6380, Terzan 1, NGC 6388, NGC 6401, Terzan 5, NGC 6440, Terzan 6, VVVCL1, Terzan 9, Djorg 2, NGC 6522, NGC 6528, NGC 6540, NGC 6553, NGC 6558, NGC 6569, BH261, NGC 6624, NGC 6626, NGC 6638, NGC 6637, NGC 6642, NGC 6652, NGC 6717 y NGC 6723.",
+        "fuentes": [
+          "geisler_2025_capos.md"
+        ]
+      }
+    },
+    {
+      "id": "Q18",
+      "pregunta": "¿Qué valores de metalicidad de Ton 2 aparecen en el paper de 2022, en CAPOS 2025 y en la tabla de observaciones? Presenta cada valor con su fuente.",
+      "estado": 200,
+      "pasa_criterio_preliminar": true,
+      "esperados": null,
+      "faltan": [],
+      "extras": [],
+      "cuerpo": {
+        "evidencias": [
+          {
+            "fuente": "fernandez_trincado_2022_tonantzintla_2.md",
+            "fragmento": 1,
+            "extracto": "We have performed the first detailed spectral analysis of red giant members of the relatively high-metallicity globular cluster (GC) Tononzintla 2 (Ton 2) using high-resolution near-infrared spectra collected with the Apache Point Observatory Galactic Evolution Experiment II survey (APOGEE-2), obtained as part of the bulge Cluster APOgee Survey. We investigate chemical abundances for a variety of species including the light-, odd-Z, $\\alpha$-, Fe-peak, and neutron-capture elements from high S/N spectra of seven giant members. The derived mean cluster metallicity is \\[Fe/H\\]$=-0.70\\pm 0.05$, with no evidence for an intrinsic metallicity spread. Ton 2 exhibits a typical $\\alpha$-enrichment that follows the trend for high-metallicity Galactic GCs, similar to that seen in 47 Tucanae and NGC 6380. We find a significant nitrogen spread ($>0.87$ dex), and a large fraction of nitrogen-enriched stars that populate the cluster. Given the relatively high-metallicity of Ton 2, these nitrogen-enriched stars are well above the typical Galactic levels, indicating the prevalence of the multiple-population phenomenon in this cluster which also contains several stars with typical low, first-generation N abundances. We also identify the presence of \\[Ce/Fe\\] abundance spread in Ton 2, which is correlated with the nitrogen enhancement, indicating that the s-process enrichm\n\npical low, first-generation N abundances. We also identify the presence of \\[Ce/Fe\\] abundance spread in Ton 2, which is correlated with the nitrogen enhancement, indicating that the s-process enrichment in this cluster has been produced likely by relatively low-mass Asymptotic Giant Branch stars. Furthermore, we find a mean radial velocity of the cluster, $-178.6\\pm 0.86$ km s<sup>-1</sup> with a small velocity dispersion, 2.99$\\pm$0.61 km s<sup>-1</sup>, which is typical of a GC. We also find a prograde bulge-like orbit for Ton 2 that appears to be radial and highly eccentric. Finally, the considerably nitrogen-enhanced population observed in Ton 2, combined with its dynamical properties, makes this object a potential progenitor for the nitrogen-enriched field stars identified so far toward the bulge region at similar metallicity."
+          },
+          {
+            "fuente": "geisler_2025_capos.md",
+            "fragmento": 4,
+            "extracto": "lue is is reasonable agreement with H10, but in mediocre agreement with S24, which points to the critical importance of avoiding interloping field stars that can adversely affect cluster means.\n\nTon 2: We obtain a mean metallicity of -0.73$\\pm 0.03$ from 6 members with SNR$>$70, including 3 1P stars. This is another intermediate metallicity cluster. The H10 \\[Fe/H\\] value for this cluster is -0.70, based on a variety of non-high resolution spectroscopic methods of very low weight placed on the Caretta et al. (2009) metallicity scale, with a high E(B-V)=1.24. This cluster was not included in G21, while G23 derived -0.57$\\pm 0.13$ from 16 CaT members. Vasquez et al. (2018) found a value of -0.26$\\pm 0.15$ from the same technique. Fernandez-Trincado et al. (2022) analyzed all of the CAPOS spectra but using the BACCHUS package, and derived a mean metallicity of -0.70$\\pm 0.05$. S24 find -0.74, slightly lower than our value because they include a number of members observed by APOGEE but not by CAPOS, in addition to also including one very metal-poor field star as well as neglecting the correction for 2P stars. As far as we know, high resolution spectra apart from APOGEE have not been published heretofore. Our metallicity is is excellent agreement with that of H10, in reasonable accord with the G23 CaT value, but in very poor agreement with the Vasquez CaT value.\n\nTerzan 9: Our metallicity is -1.42$\\pm 0.04$, from 9 members with SNR$>$70, including 4 1P stars, making this a low metallicity cluster. The H10 \\[Fe/H\\] value for this cluster is -1.05, but note that Carretta et al. (2\n\nlicity is -1.42$\\pm 0.04$, from 9 members with SNR$>$70, including 4 1P stars, making this a low metallicity cluster. The H10 \\[Fe/H\\] value for this cluster is -1.05, but note that Carretta et al. (2009) give -2.07$\\pm 0.09$. Terzan 9 is very heavily reddened, with E(B-V)=1.76. G21 give \\[Fe/H\\]=-1.40$\\pm 0.07$, while G23 find -1.15$\\pm 0.12$ from CaT spectra of 14 members, similar to the value of -1.08$\\pm 0.14$ derived by Vasquez et al. (2018) from the same technique. As expected, S24’s value of -1.36 is somewhat larger than our value. No other high resolution spectra apart from APOGEE exist. There is a range of over 1 dex in these values, with ours being near the middle, and the 2 CaT values substantially higher.\n\nDjorg 2: Our metallicity value is -1.14$\\pm 0.04$, from 6 members with SNR$>$70, including 3 1P stars. This is an intermediate metallicity cluster. The H10 \\[Fe/H\\] value for this cluster is -0.65, with this value being based on measurements of very low weight. Djorg 2 has a fairly large reddening, with E(B-V)=0.94. G21 give \\[Fe/H\\]=-1.07$\\pm 0.09$, using an additional member that we do not include, while G23 find -0.67$\\pm 0.10$ from CaT spectra of only 2 members, substantially higher than the value of -0.97$\\pm 0.13$ derived by Vasquez et al. (2018) from the same technique. Once again, as expected, the S24 value of -1.07 is somewhat larger than our value. Our CAPOS BACCHUS analysis finds -1.04 $\\pm$ 0.06 (Pino-Zuniga et al. 2025). Kunder & Butler (2020) use our CAPOS sample and ASPCAP to derive -1.05$\\pm 0.08$, again ignoring any effect on 2P stars. High re"
+          },
+          {
+            "fuente": "observaciones.md",
+            "fragmento": 5,
+            "extracto": "## Identificación\n| Cluster Name | C1vsC2 | Other Names |\n| --- | --- | --- |\n| Ton_2 | C1 |  |\n\n## Edad y metalicidad\n| Cluster Name | Age [Gyr] | err Age | Reference for Metallicity | Metallicity [Fe/H] | err Met |\n| --- | --- | --- | --- | --- | --- |\n| Ton_2 |  |  | CAPOS | -0.73 | 0.03 |\n\n## Clasificación y parámetros adicionales\n| Cluster Name | CAPOS VIII_class | Origin BV2021 | Origin Ha96 | rt [Ms/pc3][Ms/pc3] (19) |\n| --- | --- | --- | --- | --- |\n| Ton_2 | D_CVIII | B | B | 21.55 |\n\n## Coordenadas\n| Cluster Name | Ref Coords | RA [degree] 2 | DEC [degree] 3 | l [degree] 4 | b [degree] 5 |\n| --- | --- | --- | --- | --- | --- |\n| Ton_2 | BV21(21.07.2025) | 264.042 | -38.5561 | 350.793 | -3.424 |\n\n## Distancias y velocidad radial\n| Cluster Name | Rsun [kpc] 6 | Delta_R [kpc] 7 | R_GC [kpc] 8 | RV [km/s] | ERV [km/s] 10 |\n| --- | --- | --- | --- | --- | --- |\n| Ton_2 | 6.99 | 0.34 | 1.76 | -184.72 | 1.12 |\n\n## Movimientos propios\n| Cluster Name | mualpha [mas/yr] 11 | Del_mu [mas/yr] 12 | mu_delta [mas/yr] 13 | Del_mu [mas/yr] 14 | corr -- 15 |\n| --- | --- | --- | --- | --- | --- |\n| Ton_2 | -5.936 | 0.02 | -0.795 | 0.019 | 0.24 |\n\n## Posiciones cartesianas\n| Cluster Name | X [kpc] 16 | Delta_X [kpc] 17 | Y [kpc] 18 | Delta_Y [kpc] 19 | Z [kpc] 20 | Delta_Z [kpc] 21 |\n| --- | --- | --- | --- | --- | --- | --- |\n| Ton_2 | 1.29 | 0.33 | -1.12 | 0.05 | -0.42 | 0.02 |\n\n## Velocidades espaciales\n| Cluster Name | U [km/s] 22 | Delta_U [km/s] 23 | V [km/s] 24 | Delta_V [km/s] 25 | W [km/s] 26 | Delta_W [km/s] 27 |\n| --- | --- | --- | --- | --- | --- | --- |\n| Ton_2 | 182.4 | 1.11 | 154.24 | 0.65 | 169.82 | 0.65 |\n\n## Propiedades orbitales y campo adicional\n| Cluster Name | Ref Orbital Properties | R_Per [kpc] 28 | Delta_R [kpc] 29 | R_Apo [kpc] 30 | Delta_R [kpc] 31 | Column 44 |\n| --- | --- | --- | --- | --- | --- | --- |\n| Ton_2 | BV21(21.07.2025) | 1.8 | 0.14 | 3 | 0.29 |  |"
+          },
+          {
+            "fuente": "geisler_2025_capos.md",
+            "fragmento": 7,
+            "extracto": "e to be within the respective errors.\n\nTable 4: Mean cluster metallicity, \\[$\\alpha$/Fe\\] and radial velocity for members.\n\n### 5.1 Metallicity\n| Cluster ID | [Fe/H] (dex) | [ $\\alpha$ /Fe] (dex) | $V_{r}$ (km s -1 ) | N 1P |\n| --- | --- | --- | --- | --- |\n| NGC 6273 | $-$ 1.75 $\\pm$ 0.11 | 0.22 $\\pm$ 0.07 | 144.7 $\\pm$ 7.2 | 23 |\n| NGC 6293 | $-$ 2.12 $\\pm$ 0.08 | 0.29 $\\pm$ 0.08 | $-$ 142.9 $\\pm$ 5.6 | 5 |\n| NGC 6304 | $-$ 0.49 $\\pm$ 0.06 | 0.18 $\\pm$ 0.04 | $-$ 109.6 $\\pm$ 5.2 | 4 |\n| NGC 6316 | $-$ 0.83 $\\pm$ 0.05 | 0.23 $\\pm$ 0.04 | 100.7 $\\pm$ 3.6 | 3 |\n| Terzan 2 | $-$ 0.88 $\\pm$ 0.02 | 0.25 $\\pm$ 0.02 | 134.1 $\\pm$ 1.1 | 2 |\n| Terzan 4 | $-$ 1.41 $\\pm$ 0.04 | 0.22 $\\pm$ 0.04 | $-$ 47.7 $\\pm$ 3.5 | 2 |\n| HP 1 | $-$ 1.23 $\\pm$ 0.07 | 0.23 $\\pm$ 0.04 | 40.1 $\\pm$ 4.2 | 2 |\n| FSR 1758 | $-$ 1.48 $\\pm$ 0.08 | 0.25 $\\pm$ 0.05 | 224.6 $\\pm$ 2.9 | 2 |\n| NGC 6380 | $-$ 0.90 $\\pm$ 0.02 | 0.20 $\\pm$ 0.09 | 1.7 $\\pm$ 5.5 | 3 |\n| Ton 2 | $-$ 0.73 $\\pm$ 0.03 | 0.26 $\\pm$ 0.05 | $-$ 179.0 $\\pm$ 3.7 | 3 |\n| Terzan 9 | $-$ 1.42 $\\pm$ 0.04 | 0.24 $\\pm$ 0.04 | 70.4 $\\pm$ 5.3 | 4 |\n| Djorg 2 | $-$ 1.14 $\\pm$ 0.04 | 0.24 $\\pm$ 0.03 | $-$ 151.9 $\\pm$ 1.2 | 3 |\n| NGC 6540 | $-$ 1.09 $\\pm$ 0.06 | 0.23 $\\pm$ 0.05 | $-$ 14.3 $\\pm$ 1.1 | 1 |\n| NGC 6558 | $-$ 1.15 $\\pm$ 0.03 | 0.22 $\\pm$ 0.03 | $-$ 192.6 $\\pm$ 1.2 | 1 |\n| NGC 6569 | $-$ 1.04 $\\pm$ 0.05 | 0.29 $\\pm$ 0.08 | $-$ 49.7 $\\pm$ 3.5 | 5 |\n| NGC 6642 | $-$ 1.11 $\\pm$ 0.04 | 0.31 $\\pm$ 0.05 | $-$ 55.5 $\\pm$ 2.4 | 6 |\n| NGC 6656 | $-$ 1.75 $\\pm$ 0.10 | 0.29 $\\pm$ 0.06 | $-$ 147.4 $\\pm$ 6.2 | 59 |\n| NGC 6717 | $-$ 1.17 $\\pm$ 0.05 | 0.25 $\\pm$ 0.01 | 28.3 $\\pm$ 1.4 | 2 |"
+          },
+          {
+            "fuente": "fernandez_trincado_2022_tonantzintla_2.md",
+            "fragmento": 11,
+            "extracto": "elements: Fe and Ni\n\nWe measure a mean metallicity of $\\langle$\\[Fe/H\\]$\\rangle=-0.70\\pm 0.05$($1\\sigma$) $\\pm$ 0.03(${\\rm std}/\\sqrt{\\rm N}$), with a dispersion of 0.07 $\\pm$ 0.02(${\\rm std}/\\sqrt{\\rm 2\\times N}$) dex.\n\nTable [2](https://arxiv.org/html/2110.10700v1#S7.T2) lists a large total \\[Fe/H\\] range (0.22 dex) for Ton 2, which is mainly produced by the high metallicity ($-0.55$) of the star 2M17360837$-$3833312 (hereafter cluster outlier), whose deviation from the mean is on the order of the typical internal errors ($\\sigma_{\\rm[FeI/H]^{*}}\\sim 0.11$ – $0.21$). Finally, the \\[Fe/H\\] abundance ratios listed in Table [2](https://arxiv.org/html/2110.10700v1#S7.T2) show that the observed dispersion agrees well with the measurement errors, so we find no evidence for a statistically significant metallicity spread. Our \\[Fe/H\\] is slightly more metal poor than the \\[Fe/H\\]$\\approx-0.6$ estimated by [Côté (1999)](https://arxiv.org/html/2110.10700v1#bib.bib18), and significantly more metal poor than the tabulated by [Vásquez et al. (2018)](https://arxiv.org/html/2110.10700v1#bib.bib97) from the CaT reduced equivalent width, \\[Fe/H\\]${}_{\\rm S12}=-0.26$. Our \\[Fe/H\\] is also slightly more metal rich than the value tabulated by [Dias et al. (2016)](https://arxiv.org/html/2110.10700v1#bib.bib21), \\[Fe/H\\]$=-0.73\\pm 0.13$, which originates from the CMD-based \\[Fe/H\\] determination of [Bica et al. (1996)](https://arxiv.org/html/2110.10700v1#bib.bib7), and is in reasonable agreement with the value reported in ([Harris, 1996](https://arxiv.org/html/2110.10700v1#bib.bib48)), \\[Fe/H"
+          }
+        ],
+        "respuesta": "Los valores de metalicidad [Fe/H] de Ton 2 son: -0.70 ± 0.05 en el paper de 2022, -0.73 ± 0.03 en CAPOS 2025, y -0.73 con un error de 0.03 en la tabla de observaciones (bajo la referencia CAPOS).",
+        "fuentes": [
+          "fernandez_trincado_2022_tonantzintla_2.md",
+          "geisler_2025_capos.md",
+          "observaciones.md"
+        ]
+      }
+    },
+    {
+      "id": "Q19",
+      "pregunta": "Usando únicamente observaciones.md, ¿qué edad tiene VVV-CL001 y cuál es su incertidumbre?",
+      "estado": 200,
+      "pasa_criterio_preliminar": true,
+      "esperados": null,
+      "faltan": [],
+      "extras": [],
+      "cuerpo": {
+        "evidencias": [],
+        "respuesta": "No tengo información suficiente y verificada para responder esto.",
+        "fuentes": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "documento_id": "DOC-4f2ef236b7fa",
+    "fuente": "fernandez_trincado_2022_tonantzintla_2.md",
+    "estado": "indexado",
+    "fragmentos_indexados": 107
+  },
+  {
+    "documento_id": "DOC-5777c782a9b3",
+    "fuente": "geisler_2025_capos.md",
+    "estado": "indexado",
+    "fragmentos_indexados": 251
+  },
+  {
+    "documento_id": "DOC-caa11d436d9a",
+    "fuente": "haro_moya_2026_vvv_cl001.md",
+    "estado": "indexado",
+    "fragmentos_indexados": 149
+  },
+  {
+    "documento_id": "DOC-a5b4c15f898e",
+    "fuente": "observaciones.md",
+    "estado": "indexado",
+    "fragmentos_indexados": 197
+  }
+]

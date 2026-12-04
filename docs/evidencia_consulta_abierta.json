@@ -1,0 +1,11 @@
+{
+  "pregunta": "Que metalicidades se reportan para Tonantzintla 2 y VVV-CL001 en los articulos cargados?",
+  "estado": 200,
+  "cuerpo": {
+    "respuesta": "Para Tonantzintla 2, se reporta una metalicidad media de [Fe/H] = -0.70 ± 0.05 y valores en la literatura que van desde -0.73 hasta -0.26 (además de otras referencias con -0.6 y -0.7). Para VVV-CL001, se reportan metalicidades de [Fe/H] = -2.45 ± 0.24, [Fe/H] = -2.04 ± 0.02 y [Fe/H] = -2.25 ± 0.05 dex.",
+    "fuentes": [
+      "fernandez_trincado_2022_tonantzintla_2.md",
+      "haro_moya_2026_vvv_cl001.md"
+    ]
+  }
+}

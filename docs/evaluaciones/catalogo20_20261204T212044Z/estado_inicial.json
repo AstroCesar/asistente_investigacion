@@ -1,0 +1,25 @@
+{
+  "inicio_utc": "2026-12-04T21:20:44.099240+00:00",
+  "catalogo": "cumulos-prototipo",
+  "archivos_catalogo_sha256": {
+    "papers\\fernandez_trincado_2022_tonantzintla_2.md": "dfa4df3917ef36902ec38635ef41a07e31b17df94eff3c973f2575df36b1abf1",
+    "papers\\geisler_2025_capos.md": "0440267909f99bf84576641c4589143e074cd48a4629a0a6f3c54c514a8a3043",
+    "papers\\haro_moya_2026_vvv_cl001.md": "26edff534ac4b99bad506dd8cbe025158a39654babbba46320b0f6ac6bc34f59",
+    "tablas\\observaciones.md": "15bec7ae964e4e0b2742127de5857d9387b60162ab37e7d82cf334e0aea3d504"
+  },
+  "codigo_rag_sha256": "a1bdfd0f5b81c502db618438f7075f65323ecff931114f95d74bcd5543691066",
+  "codigo_servicio_sha256": {
+    "servicio\\__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "servicio\\config.py": "52a864fd40ab4e8b23dbabd511bce5466ae156a8f129065dbbbc7653a8c311ea",
+    "servicio\\errores.py": "8ddcdab4a5fbd040fc601b41cf1b0bf328a1c85e90ac9cc437f18b8a053b0f0e",
+    "servicio\\esquemas.py": "b8f7e05e529ec086fa11e162327ed8ccc5cdc06df68d4f2f0cf87c8a1609026d",
+    "servicio\\fallos_proveedor.py": "e43d449023b499ff795b3eee50fa0805d8e6ee876b0793d84f5df5ce28bed8f7",
+    "servicio\\logica.py": "26d6bbfd65bb5fab9796cfe9940ef41a338d8ea0c61f65f735932853b4ff3cb8",
+    "servicio\\main.py": "0eada0f1a41dab71d53d82e0f63851925ba4f7b372494bc4a9a3b5e78ab66ee0",
+    "servicio\\rag.py": "a1bdfd0f5b81c502db618438f7075f65323ecff931114f95d74bcd5543691066",
+    "servicio\\recuperacion.py": "bfe7d7130d0794acf942912d150389a1ce5395bd55d761b2184172f202cf2eca",
+    "servicio\\respaldo.py": "d5391ce9646433ee1c3c1d7086ebf4596eb58d22a56ee314c30f5213f07a7ddd"
+  },
+  "interfaz": "http://127.0.0.1:8091",
+  "ajustes_durante_ronda": false
+}

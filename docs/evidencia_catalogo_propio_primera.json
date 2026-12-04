@@ -1,0 +1,54 @@
+[
+  {
+    "id": "metal_ton2_paper",
+    "pregunta": "Segun Fernandez Trincado 2022, que metalicidad media tiene Tonantzintla 2?",
+    "pasa": false,
+    "estado": 200,
+    "cuerpo": {
+      "respuesta": "No tengo información suficiente y verificada para responder esto.",
+      "fuentes": []
+    }
+  },
+  {
+    "id": "vvv_cl001",
+    "pregunta": "que metalicidad encuentra Haro Moya 2026 para VVV-CL001?",
+    "pasa": false,
+    "estado": 200,
+    "cuerpo": {
+      "respuesta": "No tengo información suficiente y verificada para responder esto.",
+      "fuentes": []
+    }
+  },
+  {
+    "id": "capos",
+    "pregunta": "Cuantos cumulos presenta Geisler 2025 en los resultados finales de CAPOS?",
+    "pasa": false,
+    "estado": 200,
+    "cuerpo": {
+      "respuesta": "No tengo información suficiente y verificada para responder esto.",
+      "fuentes": []
+    }
+  },
+  {
+    "id": "tabla_ton2",
+    "pregunta": "En la tabla observaciones, que metalicidad y error estan registrados para Ton_2?",
+    "pasa": true,
+    "estado": 200,
+    "cuerpo": {
+      "respuesta": "En la tabla de observaciones (observaciones.md), la metalicidad registrada para Ton_2 es -0.73 con un error de 0.03.",
+      "fuentes": [
+        "observaciones.md"
+      ]
+    }
+  },
+  {
+    "id": "fuera_del_catalogo",
+    "pregunta": "Cual es la receta de la tortilla de patatas?",
+    "pasa": true,
+    "estado": 200,
+    "cuerpo": {
+      "respuesta": "No tengo información suficiente y verificada para responder esto.",
+      "fuentes": []
+    }
+  }
+]

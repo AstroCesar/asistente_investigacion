@@ -1,0 +1,21 @@
+{
+  "id": "Q12",
+  "pregunta": "¿Qué edad y distancia obtiene el estudio de VVV-CL001? Incluye las incertidumbres y unidades.",
+  "criterio": "Edad 12.1 +1.0/-1.2 Gyr y distancia heliocéntrica 7.1 +1.3/-1.1 kpc; conserva los errores asimétricos.",
+  "revision": "pendiente",
+  "estado": 200,
+  "cuerpo": {
+    "evidencias": [
+      {
+        "fuente": "haro_moya_2026_vvv_cl001.md",
+        "fragmento": 1,
+        "extracto": "of [28](https://arxiv.org/html/2511.13161v1#bib.bib32) but not with that of [57](https://arxiv.org/html/2511.13161v1#bib.bib31). However, [57](https://arxiv.org/html/2511.13161v1#bib.bib31) note that their reported distance should be considered an upper limit for VVV-CL001, and under this context, our results are consistent. Finally, our age estimate of $12.1^{+1.0}_{-1.2}$ Gyr is consistent with that of [28](https://arxiv.org/html/2511.13161v1#bib.bib32), while [57](https://arxiv.org/html/2511.13161v1#bib.bib31) did not report an age estimate.\n\n<span id=\"S6.p5.1\"></span>\n\nBased on our results,we can explore the possible origin of VVV-CL001. Its low metallicity and age suggest that it formed at a time when the interstellar medium had not yet been significantly enriched by supernova Ia explosions ([Marin-Franch et al., 2009](https://arxiv.org/html/2511.13161v1#bib.bib60); [Lahén et al., 2019](https://arxiv.org/html/2511.13161v1#bib.bib61); [Chiti et al., 2021](https://arxiv.org/html/2511.13161v1#bib.bib83)). However, to confirm this hypothesis, a more detailed spectroscopic analysis of the cluster’s stellar population is required. In this sense, conducting high-resolution near-infrared spectroscopic studies, similar to that of [28](https://arxiv.org/html/2511.13161v1#bib.bib32) but for a larger sample of stars, would be crucial to continue investigating the early formation and evolution processes of this GC and, consequently, help to recover the formation history of the MW.\n\n<span id=\"S6.p6.1\"></span>\n\nWe also calculated the orbital properties of VVV-CL001 with updated Gala\n\nevolution processes of this GC and, consequently, help to recover the formation history of the MW.\n\n<span id=\"S6.p6.1\"></span>\n\nWe also calculated the orbital properties of VVV-CL001 with updated Galactic potentials (see Section [5](https://arxiv.org/html/2511.13161v1#S5)). We find that the cluster has a prograde-retrograde type orbit due to the barred potential ([Tkachenko et al., 2023b](https://arxiv.org/html/2511.13161v1#bib.bib82), see ). The orbits are eccentric ($e\\!=\\!0.76$), traveling between the box/peanut bulge central region ($\\mathrm{r_{peri}}\\!=\\!0.6$ pc) and the flat bar and disk region ($\\mathrm{r_{apo}}\\!=\\!4.5$ kpc). Moreover, the orbit lies confined within $|Z|_{\\rm max}\\sim 1$ kpc from the disk mid-plane, suggesting a connection with this structure.\n\n<span id=\"S6.p7.1\"></span>\n\nThese orbital properties strongly suggest an in-situ origin in the early proto-Galactic disk, before the formation of the bar. It is likely that the cluster was captured by the bar’s gravitational potential in its early stages, being vertically lifted from the galactic midplane through dynamical mechanisms, such as the bar buckling that formed the boxy/peanut bulge, or satellite interactions. Thus, VVV-CL001 would be a fossil remnant from the earliest phases of Galactic assembly and a valuable candidate for being part of the population that gave rise to the inner disk and bulge. It is currently the most metal-poor in-situ GC known with a well-determined metallicity ([Geisler et al., 2025](https://arxiv.org/html/2511.13161v1#bib.bib85)), and further study will help reveal conditions"
+      }
+    ],
+    "respuesta": "El estudio de VVV-CL001 obtiene una edad de 12.1^{+1.0}_{-1.2} Gyr. Con respecto a la distancia, los fragmentos no indican la distancia obtenida por este estudio en particular, aunque mencionan los valores reportados por otros autores (8.22^{+1.84}_{-1.93} kpc y 8.23±0.46 kpc).",
+    "fuentes": [
+      "haro_moya_2026_vvv_cl001.md"
+    ]
+  },
+  "segundos": 10.3
+}

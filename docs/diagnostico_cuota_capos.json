@@ -1,0 +1,26 @@
+{
+  "fecha": "2026-12-03",
+  "pregunta": "cual es el globular cluster mas metal poor del survey capos?",
+  "diagnostico": {
+    "preparacion": "respondio",
+    "paso_fallido": "embeddings de la consulta",
+    "tipo_error": "ClientError",
+    "codigo_proveedor": 429,
+    "estado_proveedor": "RESOURCE_EXHAUSTED",
+    "cuota": "EmbedContentRequestsPerDayPerUserPerProjectPerModel-FreeTier",
+    "valor_cuota_informado": 1000,
+    "espera_informada_segundos": 35370
+  },
+  "correccion": {
+    "mensaje_especifico": true,
+    "sin_reintento_de_embeddings_ante_cuota_diaria": true,
+    "sin_reintentos_429_en_sdk": true,
+    "sin_valores_sensibles_en_logs": true,
+    "pruebas_locales": {"pasan": 174, "omitidas": 3},
+    "imagen_laboratorio_actualizada": true
+  },
+  "pendiente": "Repetir la pregunta cientifica cuando el proveedor restablezca la cuota. No se afirma que esta pregunta haya pasado.",
+  "indice_conservado": true,
+  "respaldo_previo": "../_respaldo_pre_error_cuota_20261203_1a753c07",
+  "commit_push": false
+}

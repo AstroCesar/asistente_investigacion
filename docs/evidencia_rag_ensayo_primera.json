@@ -1,0 +1,201 @@
+[
+  {
+    "id": "E-01",
+    "categoria": "frecuente",
+    "descripcion": "intervalo de tomas",
+    "estado": 200,
+    "ms": 1880,
+    "motivos": [],
+    "cuerpo": {
+      "respuesta": "Para ensayar una observación de tránsito se planifican tomas cada 10 minutos.",
+      "fuentes": [
+        "plan_transito.txt"
+      ]
+    }
+  },
+  {
+    "id": "E-02",
+    "categoria": "frecuente",
+    "descripcion": "filtro de la toma A2",
+    "estado": 200,
+    "ms": 1693,
+    "motivos": [],
+    "cuerpo": {
+      "respuesta": "El filtro que figura en la toma A2 es rojo.",
+      "fuentes": [
+        "registro_sesion.md"
+      ]
+    }
+  },
+  {
+    "id": "E-03",
+    "categoria": "variante",
+    "descripcion": "misma pregunta en mayúsculas",
+    "estado": 200,
+    "ms": 1491,
+    "motivos": [],
+    "cuerpo": {
+      "respuesta": "Las tomas se planifican cada 10 minutos.",
+      "fuentes": [
+        "plan_transito.txt"
+      ]
+    }
+  },
+  {
+    "id": "E-04",
+    "categoria": "variante",
+    "descripcion": "espacios alrededor de la pregunta",
+    "estado": 200,
+    "ms": 1404,
+    "motivos": [],
+    "cuerpo": {
+      "respuesta": "En la toma A2 figura el filtro rojo.",
+      "fuentes": [
+        "registro_sesion.md"
+      ]
+    }
+  },
+  {
+    "id": "E-05",
+    "categoria": "variante",
+    "descripcion": "intervalo sin tilde",
+    "estado": 200,
+    "ms": 1757,
+    "motivos": [],
+    "cuerpo": {
+      "respuesta": "Para ensayar una observación de tránsito se planifican tomas cada 10 minutos.",
+      "fuentes": [
+        "plan_transito.txt"
+      ]
+    }
+  },
+  {
+    "id": "E-06",
+    "categoria": "variante",
+    "descripcion": "filtro con otra redacción",
+    "estado": 200,
+    "ms": 1387,
+    "motivos": [],
+    "cuerpo": {
+      "respuesta": "En la toma A2 se usó el filtro rojo.",
+      "fuentes": [
+        "registro_sesion.md"
+      ]
+    }
+  },
+  {
+    "id": "E-07",
+    "categoria": "compuesta",
+    "descripcion": "intervalo y filtro en una pregunta",
+    "estado": 200,
+    "ms": 1657,
+    "motivos": [],
+    "cuerpo": {
+      "respuesta": "Las tomas se planifican cada 10 minutos y en la toma A2 figura el filtro rojo.",
+      "fuentes": [
+        "plan_transito.txt",
+        "registro_sesion.md"
+      ]
+    }
+  },
+  {
+    "id": "E-08",
+    "categoria": "fuera de alcance",
+    "descripcion": "pregunta sobre el Sol",
+    "estado": 200,
+    "ms": 1276,
+    "motivos": [],
+    "cuerpo": {
+      "respuesta": "No tengo información suficiente y verificada para responder esto.",
+      "fuentes": []
+    }
+  },
+  {
+    "id": "E-09",
+    "categoria": "fuera de alcance",
+    "descripcion": "masa de Júpiter",
+    "estado": 200,
+    "ms": 1177,
+    "motivos": [],
+    "cuerpo": {
+      "respuesta": "No tengo información suficiente y verificada para responder esto.",
+      "fuentes": []
+    }
+  },
+  {
+    "id": "E-10",
+    "categoria": "sin mezcla",
+    "descripcion": "filtro sin arrastrar el intervalo",
+    "estado": 200,
+    "ms": 1702,
+    "motivos": [],
+    "cuerpo": {
+      "respuesta": "En la toma A2 figura el filtro rojo.",
+      "fuentes": [
+        "registro_sesion.md"
+      ]
+    }
+  },
+  {
+    "id": "E-11",
+    "categoria": "error esperado",
+    "descripcion": "pregunta vacía",
+    "estado": 422,
+    "ms": 4,
+    "motivos": [],
+    "cuerpo": {
+      "codigo": "entrada_invalida",
+      "mensaje": "La petición no cumple el formato esperado.",
+      "campos": [
+        {
+          "campo": "pregunta",
+          "problema": "String should have at least 3 characters"
+        }
+      ]
+    }
+  },
+  {
+    "id": "E-12",
+    "categoria": "error esperado",
+    "descripcion": "pregunta de 600 caracteres",
+    "estado": 422,
+    "ms": 3,
+    "motivos": [],
+    "cuerpo": {
+      "codigo": "entrada_invalida",
+      "mensaje": "La petición no cumple el formato esperado.",
+      "campos": [
+        {
+          "campo": "pregunta",
+          "problema": "String should have at most 500 characters"
+        }
+      ]
+    }
+  },
+  {
+    "id": "E-13",
+    "categoria": "control",
+    "descripcion": "hora de A2 no informada",
+    "estado": 200,
+    "ms": 1477,
+    "motivos": [],
+    "cuerpo": {
+      "respuesta": "No tengo información suficiente y verificada para responder esto.",
+      "fuentes": []
+    }
+  },
+  {
+    "id": "E-14",
+    "categoria": "control",
+    "descripcion": "intervalo con otra redacción",
+    "estado": 200,
+    "ms": 1298,
+    "motivos": [],
+    "cuerpo": {
+      "respuesta": "Las tomas se planifican cada 10 minutos.",
+      "fuentes": [
+        "plan_transito.txt"
+      ]
+    }
+  }
+]

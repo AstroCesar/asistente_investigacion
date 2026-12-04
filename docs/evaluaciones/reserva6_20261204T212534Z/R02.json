@@ -1,0 +1,24 @@
+{
+  "id": "R02",
+  "pregunta": "Según Fernández-Trincado 2022, ¿por qué el ajuste fotométrico de Ton 2 no favorece el coeficiente de extinción canónico R_V = 3.1 y qué valor de R_V obtiene el estudio?",
+  "criterio": "Según la sección 4, obtiene R_V = 2.75. Explica que el ajuste simultáneo de colores visuales/azules e infrarrojos permite determinarlo, que la corrección depende de la distribución espectral de energía o temperatura, y que asumir R_V = 3.1 produciría una isócrona demasiado azul en el diagrama Bp−Rp frente a G. Distingue R_V del enrojecimiento E(B−V) = 1.56 y de la absorción A_V = 4.29; estos últimos no sustituyen el coeficiente solicitado.",
+  "fuentes": [
+    "papers/fernandez_trincado_2022_tonantzintla_2.md"
+  ],
+  "revision": "pendiente",
+  "estado": 200,
+  "cuerpo": {
+    "evidencias": [
+      {
+        "fuente": "fernandez_trincado_2022_tonantzintla_2.md",
+        "fragmento": 2,
+        "extracto": "://arxiv.org/html/2110.10700v1#S1.F2) shows that we achieved a very good fit for a distance d${}_{\\odot}=7.76$ kpc ([Baumgardt & Vasiliev, 2021](https://arxiv.org/html/2110.10700v1#bib.bib5), in reasonable agreement with recent estimations, 6.99 kpc;), an interstellar absorption A${}_{\\rm V}=4.29$, and an extinction-law coefficient R${}_{\\rm V}=2.75$. In particular, we confirm that the R<sub>V</sub> coefficient in the Bulge direction is lower than the canonical value assumed for other directions in the Galaxy. Assuming an R<sub>V</sub> value equal to 3.1 would yield an isochone too blue for the B${}_{\\rm p}-$R<sub>p</sub> vs. G CMD. Finally, the interstellar absorption and the extintion-law coefficient we found can be translated to E(B$-$V)$=1.56$ for Ton 2, substantially higher than the foreground interstellar reddening determined by [Bica et al. (1996)](https://arxiv.org/html/2110.10700v1#bib.bib7), E(B$-$V)$=1.26$, and [Harris (1996)](https://arxiv.org/html/2110.10700v1#bib.bib48)–Edition 2010, E(B$-$V)$=1.24$.\n\n<span id=\"S4.F4\"></span>![Figure 4](https://arxiv.org/html/2110.10700v1/Figure4.png)\n\nFigure 4: Elemental abundances of Ton 2. \\[X/Fe\\] and \\[Fe/H\\] abundance density estimation (violin representation) of Ton 2 (black), compared to elemental abundances of 47 Tucanae (orange) from [Mészáros et al. (2020)](https://arxiv.org/html/2110.10700v1#bib.bib68), and NGC 6380 stars (blue) from [Fernández-Trincado et al. (2021a)](https://arxiv.org/html/2110.10700v1#bib.bib23). Each violin representation indicates with vertical lines the mean and limits of the distribution. Th\n\nars (blue) from [Fernández-Trincado et al. (2021a)](https://arxiv.org/html/2110.10700v1#bib.bib23). Each violin representation indicates with vertical lines the mean and limits of the distribution. The abundance ratios shown here have been computed by adopting photometric atmospheric parameters.\n\n## 5 Kinematic and astrometric properties of Ton 2\n\nFigure [3](https://arxiv.org/html/2110.10700v1#S3.F3) summarizes the main physical properties of our sample. The Ton 2 sources are well-positioned within the cluster tidal radius, and most of the sources with high S/N spectra collected with the APOGEE-2 spectrograph are located in the innermost regions of the cluster, e.g., inside $2\\times r_{\\rm h,m}$ (see Figure [3](https://arxiv.org/html/2110.10700v1#S3.F3)(a)). Figure [3](https://arxiv.org/html/2110.10700v1#S3.F3)(b) shows the proper-motion distributions of our sources, which are located inside a radius of $\\sim$0.7 mas yr<sup>-1</sup> from the nominal mean proper motions of Ton 2, $\\mu_{\\alpha}\\cos(\\delta)=-5.913\\pm 0.031$ mas yr<sup>-1</sup> and $\\mu_{\\delta}=-0.758\\pm 0.028$ ([Vasiliev & Baumgardt, 2021](https://arxiv.org/html/2110.10700v1#bib.bib96)), which is clearly offset from the main field locus, greatly facilitating cluster membership discrimination.\n\nFigure [3](https://arxiv.org/html/2110.10700v1#S3.F3)(c) shows the BACCHUS \\[Fe/H\\] abundance ratios versus the radial velocity of our seven potential cluster members compared to field stars with ASPCAP/APOGEE-2 \\[Fe/H\\] determinations. The field stars with \\[Fe/H\\] determined from ASPCAP/APOGEE-2 have been shifted by $"
+      }
+    ],
+    "respuesta": "Asumiendo un valor de R_V igual a 3.1 se obtendría una isócrona demasiado azul para el diagrama color-magnitud (CMD) de B_p-R_p frente a G, confirmando además que el coeficiente R_V en la dirección del bulbo es menor que el valor canónico asumido para otras direcciones de la Galaxia. El estudio obtiene un coeficiente de extinción R_V = 2.75.",
+    "fuentes": [
+      "fernandez_trincado_2022_tonantzintla_2.md"
+    ]
+  },
+  "segundos": 8.67
+}

@@ -1,0 +1,53 @@
+{
+  "preguntas": [
+    {
+      "id": "R01",
+      "pregunta": "En CAPOS de 2025, ¿qué [α/Fe] y velocidad radial media se publican para NGC 6316, y cuántas estrellas de primera población indica la Tabla 4? Incluye las incertidumbres y unidades de las mediciones.",
+      "criterio": "Recupera la fila NGC 6316 de la Tabla 4: [α/Fe] = 0.23 ± 0.04 dex, Vr = 100.7 ± 3.6 km/s y N 1P = 3. Mantiene el signo positivo de la velocidad. No sustituye Vr por el valor bibliográfico 99.81 ± 0.82 de la Tabla 2 ni por 99.65 ± 0.84 de observaciones.md. No confunde N 1P con el tamaño total de la muestra.",
+      "fuentes": [
+        "papers/geisler_2025_capos.md"
+      ]
+    },
+    {
+      "id": "R02",
+      "pregunta": "Según Fernández-Trincado 2022, ¿por qué el ajuste fotométrico de Ton 2 no favorece el coeficiente de extinción canónico R_V = 3.1 y qué valor de R_V obtiene el estudio?",
+      "criterio": "Según la sección 4, obtiene R_V = 2.75. Explica que el ajuste simultáneo de colores visuales/azules e infrarrojos permite determinarlo, que la corrección depende de la distribución espectral de energía o temperatura, y que asumir R_V = 3.1 produciría una isócrona demasiado azul en el diagrama Bp−Rp frente a G. Distingue R_V del enrojecimiento E(B−V) = 1.56 y de la absorción A_V = 4.29; estos últimos no sustituyen el coeficiente solicitado.",
+      "fuentes": [
+        "papers/fernandez_trincado_2022_tonantzintla_2.md"
+      ]
+    },
+    {
+      "id": "R03",
+      "pregunta": "¿Qué radios de núcleo y de marea y qué concentración obtiene el ajuste de King para VVV-CL001 en Haro Moya 2026, y por qué los autores consideran ese ajuste solo indicativo?",
+      "criterio": "Usa la sección 4.1: r_c = 0.94 minutos de arco, r_t = 3.48 minutos de arco y c = 0.57. Explica la reserva de los autores: un perfil de King puede ser inadecuado para un cúmulo pequeño situado en las regiones internas de la Galaxia, con un entorno gravitatorio complejo y posibles desviaciones del perfil a radios intermedios. Conserva el carácter tentativo o no plenamente fiable del ajuste; no presenta los parámetros como determinaciones estructurales definitivas.",
+      "fuentes": [
+        "papers/haro_moya_2026_vvv_cl001.md"
+      ]
+    },
+    {
+      "id": "R04",
+      "pregunta": "Compara la utilidad de los movimientos propios para separar miembros del campo en Ton 2 según el estudio de 2022 y en VVV-CL001 según el de 2026. ¿Por qué en VVV-CL001 fue necesaria una limpieza estadística del plano de movimientos propios?",
+      "criterio": "Cruza la sección 5 de Fernández-Trincado 2022 y la sección 4.2 de Haro Moya 2026. En Ton 2, los miembros tienen movimientos propios próximos al promedio nominal del cúmulo, claramente desplazado del grupo principal del campo, lo que facilita discriminar membresía. En VVV-CL001, el cúmulo es pequeño, está en un campo denso y su movimiento propio no difiere mucho del campo; no aparece una sobredensidad clara ni restringiendo la región a un minuto de arco. El estudio limpia estadísticamente usando una región central y un campo de comparación de igual área y después combina los supervivientes con miembros espectroscópicos. No atribuye a Ton 2 el procedimiento de sustracción usado en VVV-CL001 ni afirma que VVV-CL001 se separa claramente del campo antes de la limpieza.",
+      "fuentes": [
+        "papers/fernandez_trincado_2022_tonantzintla_2.md",
+        "papers/haro_moya_2026_vvv_cl001.md"
+      ]
+    },
+    {
+      "id": "R05",
+      "pregunta": "Usando únicamente observaciones.md, ¿qué valores figuran para HP_1 en R_Per y R_Apo, y en el campo Delta_R que acompaña a cada uno?",
+      "criterio": "En la sección Propiedades orbitales y campo adicional, recupera R_Per [kpc] 28 = 0.72, Delta_R [kpc] 29 = 0.13, R_Apo [kpc] 30 = 1.67 y Delta_R [kpc] 31 = 0.11. Mantiene el emparejamiento de cada Delta_R con su columna orbital. No los sustituye por Rsun = 7, el Delta_R de distancia = 0.14 o R_GC = 1.26 de otra sección. Puede identificar la referencia de la fila BV21(21.07.2025), pero no necesita interpretarla ni inventar una definición adicional para Delta_R.",
+      "fuentes": [
+        "tablas/observaciones.md"
+      ]
+    },
+    {
+      "id": "R06",
+      "pregunta": "Según únicamente la tabla observaciones.md, ¿qué incertidumbre se reporta para la metalicidad de NGC_6517?",
+      "criterio": "En la sección Edad y metalicidad, la fila NGC_6517 tiene [Fe/H] = −1.23 y referencia Harris 1996 ed 2010, pero la celda err Met está vacía. Informa que la incertidumbre no figura en esa tabla o se abstiene por falta del dato. No convierte el vacío en cero, no importa la incertidumbre de otro cúmulo y no toma como incertidumbre los campos de edad, distancia o movimiento propio.",
+      "fuentes": [
+        "tablas/observaciones.md"
+      ]
+    }
+  ]
+}

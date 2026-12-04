@@ -1,0 +1,21 @@
+{
+  "id": "Q04",
+  "pregunta": "¿Cuál es el cúmulo más pobre en metales de CAPOS y qué metalicidad reportan para él? Incluye su incertidumbre.",
+  "criterio": "NGC 6293, [Fe/H]=-2.12 ± 0.08 dex, resultado de CAPOS 2025.",
+  "revision": "pendiente",
+  "estado": 200,
+  "cuerpo": {
+    "evidencias": [
+      {
+        "fuente": "geisler_2025_capos.md",
+        "fragmento": 1,
+        "extracto": "$\\pm 0.022$, but with a large intrinsic spread of 0.16 dex. All values for the mean metallicity are in very good agreement.\n\nNGC 6293: Our metallicity value is -2.12$\\pm 0.08$, from 13 members with SNR$>$70, including 5 1P stars. This is the most metal-poor CAPOS cluster. The H10 \\[Fe/H\\] value for this cluster is -1.99$\\pm 0.14$, based on a variety of non-high resolution spectroscopic methods of high weight placed on the Caretta et al. (2009) metallicity scale, with a reasonably low E(B-V)=0.36. This cluster was not included in G21 or G23. S24 find -2.09, a slightly larger metallicity than ours, as expected. High resolution spectra apart from APOGEE have not been published to our knowledge. All values are in good agreement.\n\nNGC 6304: Our metallicity value is -0.49$\\pm 0.06$, from 12 members with SNR$>$70, including 4 1P stars. This is the most metal-rich CAPOS cluster. The H10 \\[Fe/H\\] value for this cluster is -0.45$\\pm 0.07$, based on a variety of non-high resolution spectroscopic methods of reasonable weight placed on the Caretta et al. (2009) metallicity scale, with an intermediate E(B-V)=0.54. This cluster was not included in G21 or G23. S24 find -0.48, very slightly larger than ours, as expected from the negligible metallicity effect on 2P stars for this very metal-rich GC. A BACCHUS analysis of our data yields -0.45 $\\pm$0.08 (Montecinos et al. in prep.). High resolution spectra apart from APOGEE have not been published to our knowledge. All values are in excellent agreement.\n\nNGC 6316: Our metallicity value is -0.83$\\pm 0.05$, from 6 members with SNR$>$70, includi\n\non spectra apart from APOGEE have not been published to our knowledge. All values are in excellent agreement.\n\nNGC 6316: Our metallicity value is -0.83$\\pm 0.05$, from 6 members with SNR$>$70, including 3 1P stars, making this an intermediate metallicity cluster. The H10 \\[Fe/H\\] value for this cluster is -0.45$\\pm 0.14$, based on a variety of non-high resolution spectroscopic methods of high weight placed on the Caretta et al. (2009) metallicity scale, with an intermediate E(B-V)=0.54. This cluster was not included in G21 or G23. S24 find -0.77, slightly larger than our value, as expected. A BACCHUS analysis of our data yields $-0.87\\pm 0.08$ (Frelijj et al. 2025). High resolution spectra apart from APOGEE have not been published to our knowledge. Our value is 0.38 dex lower than the H10 value, pointing to the difficulty of obtaining accurate metallicities for such GCs.\n\nTerzan 2: We find a mean metallicity value of -0.88$\\pm 0.02$, from only 3 members with SNR$>$70 (ASPCAP does not provide abundances for 1 star), including 2 1P stars. This is another intermediate metallicity cluster. The H10 \\[Fe/H\\] value for this cluster is -0.69, based on low resolution near-IR spectra. Terzan 2 is very heavily reddened, with E(B-V)=1.87. G21 give \\[Fe/H\\]=-0.85$\\pm 0.04$, while G23 find -0.54$\\pm 0.10$ from CaT spectra of 8 members, similar to the value of -0.42$\\pm 0.18$ derived by Vasquez et al. (2018) from the same technique. S24 find -0.86, slightly larger than our value, as expected. Our CAPOS BACCHUS study yields -0.84 $\\pm$ 0.04 (Uribe et al. 2025), which includes the 4th membe"
+      }
+    ],
+    "respuesta": "El cúmulo más pobre en metales de CAPOS es el NGC 6293, con una metalicidad reportada de -2.12±0.08.",
+    "fuentes": [
+      "geisler_2025_capos.md"
+    ]
+  },
+  "segundos": 8.17
+}

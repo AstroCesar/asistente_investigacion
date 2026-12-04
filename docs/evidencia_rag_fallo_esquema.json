@@ -1,0 +1,230 @@
+[
+  {
+    "id": "E-01",
+    "categoria": "frecuente",
+    "descripcion": "intervalo de tomas",
+    "estado": 503,
+    "ms": 514,
+    "motivos": [
+      "HTTP 503; esperado 200",
+      "falta respuesta de texto",
+      "fuentes no es una lista de textos"
+    ],
+    "cuerpo": {
+      "codigo": "modelo_no_disponible",
+      "mensaje": "El modo solicitado no está disponible: no se pudo consultar el catálogo; revisa conexión y cuota."
+    }
+  },
+  {
+    "id": "E-02",
+    "categoria": "frecuente",
+    "descripcion": "filtro de la toma A2",
+    "estado": 503,
+    "ms": 885,
+    "motivos": [
+      "HTTP 503; esperado 200",
+      "falta respuesta de texto",
+      "fuentes no es una lista de textos"
+    ],
+    "cuerpo": {
+      "codigo": "modelo_no_disponible",
+      "mensaje": "El modo solicitado no está disponible: no se pudo consultar el catálogo; revisa conexión y cuota."
+    }
+  },
+  {
+    "id": "E-03",
+    "categoria": "variante",
+    "descripcion": "misma pregunta en mayúsculas",
+    "estado": 503,
+    "ms": 722,
+    "motivos": [
+      "HTTP 503; esperado 200",
+      "falta respuesta de texto",
+      "fuentes no es una lista de textos"
+    ],
+    "cuerpo": {
+      "codigo": "modelo_no_disponible",
+      "mensaje": "El modo solicitado no está disponible: no se pudo consultar el catálogo; revisa conexión y cuota."
+    }
+  },
+  {
+    "id": "E-04",
+    "categoria": "variante",
+    "descripcion": "espacios alrededor de la pregunta",
+    "estado": 503,
+    "ms": 482,
+    "motivos": [
+      "HTTP 503; esperado 200",
+      "falta respuesta de texto",
+      "fuentes no es una lista de textos"
+    ],
+    "cuerpo": {
+      "codigo": "modelo_no_disponible",
+      "mensaje": "El modo solicitado no está disponible: no se pudo consultar el catálogo; revisa conexión y cuota."
+    }
+  },
+  {
+    "id": "E-05",
+    "categoria": "variante",
+    "descripcion": "intervalo sin tilde",
+    "estado": 503,
+    "ms": 862,
+    "motivos": [
+      "HTTP 503; esperado 200",
+      "falta respuesta de texto",
+      "fuentes no es una lista de textos"
+    ],
+    "cuerpo": {
+      "codigo": "modelo_no_disponible",
+      "mensaje": "El modo solicitado no está disponible: no se pudo consultar el catálogo; revisa conexión y cuota."
+    }
+  },
+  {
+    "id": "E-06",
+    "categoria": "variante",
+    "descripcion": "filtro con otra redacción",
+    "estado": 503,
+    "ms": 584,
+    "motivos": [
+      "HTTP 503; esperado 200",
+      "falta respuesta de texto",
+      "fuentes no es una lista de textos"
+    ],
+    "cuerpo": {
+      "codigo": "modelo_no_disponible",
+      "mensaje": "El modo solicitado no está disponible: no se pudo consultar el catálogo; revisa conexión y cuota."
+    }
+  },
+  {
+    "id": "E-07",
+    "categoria": "compuesta",
+    "descripcion": "intervalo y filtro en una pregunta",
+    "estado": 503,
+    "ms": 772,
+    "motivos": [
+      "HTTP 503; esperado 200",
+      "falta respuesta de texto",
+      "fuentes no es una lista de textos"
+    ],
+    "cuerpo": {
+      "codigo": "modelo_no_disponible",
+      "mensaje": "El modo solicitado no está disponible: no se pudo consultar el catálogo; revisa conexión y cuota."
+    }
+  },
+  {
+    "id": "E-08",
+    "categoria": "fuera de alcance",
+    "descripcion": "pregunta sobre el Sol",
+    "estado": 503,
+    "ms": 868,
+    "motivos": [
+      "HTTP 503; esperado 200",
+      "falta respuesta de texto",
+      "fuentes no es una lista de textos"
+    ],
+    "cuerpo": {
+      "codigo": "modelo_no_disponible",
+      "mensaje": "El modo solicitado no está disponible: no se pudo consultar el catálogo; revisa conexión y cuota."
+    }
+  },
+  {
+    "id": "E-09",
+    "categoria": "fuera de alcance",
+    "descripcion": "masa de Júpiter",
+    "estado": 503,
+    "ms": 857,
+    "motivos": [
+      "HTTP 503; esperado 200",
+      "falta respuesta de texto",
+      "fuentes no es una lista de textos"
+    ],
+    "cuerpo": {
+      "codigo": "modelo_no_disponible",
+      "mensaje": "El modo solicitado no está disponible: no se pudo consultar el catálogo; revisa conexión y cuota."
+    }
+  },
+  {
+    "id": "E-10",
+    "categoria": "sin mezcla",
+    "descripcion": "filtro sin arrastrar el intervalo",
+    "estado": 503,
+    "ms": 561,
+    "motivos": [
+      "HTTP 503; esperado 200",
+      "falta respuesta de texto",
+      "fuentes no es una lista de textos"
+    ],
+    "cuerpo": {
+      "codigo": "modelo_no_disponible",
+      "mensaje": "El modo solicitado no está disponible: no se pudo consultar el catálogo; revisa conexión y cuota."
+    }
+  },
+  {
+    "id": "E-11",
+    "categoria": "error esperado",
+    "descripcion": "pregunta vacía",
+    "estado": 422,
+    "ms": 4,
+    "motivos": [],
+    "cuerpo": {
+      "codigo": "entrada_invalida",
+      "mensaje": "La petición no cumple el formato esperado.",
+      "campos": [
+        {
+          "campo": "pregunta",
+          "problema": "String should have at least 3 characters"
+        }
+      ]
+    }
+  },
+  {
+    "id": "E-12",
+    "categoria": "error esperado",
+    "descripcion": "pregunta de 600 caracteres",
+    "estado": 422,
+    "ms": 3,
+    "motivos": [],
+    "cuerpo": {
+      "codigo": "entrada_invalida",
+      "mensaje": "La petición no cumple el formato esperado.",
+      "campos": [
+        {
+          "campo": "pregunta",
+          "problema": "String should have at most 500 characters"
+        }
+      ]
+    }
+  },
+  {
+    "id": "E-13",
+    "categoria": "control",
+    "descripcion": "hora de A2 no informada",
+    "estado": 503,
+    "ms": 690,
+    "motivos": [
+      "HTTP 503; esperado 200",
+      "falta respuesta de texto",
+      "fuentes no es una lista de textos"
+    ],
+    "cuerpo": {
+      "codigo": "modelo_no_disponible",
+      "mensaje": "El modo solicitado no está disponible: no se pudo consultar el catálogo; revisa conexión y cuota."
+    }
+  },
+  {
+    "id": "E-14",
+    "categoria": "control",
+    "descripcion": "intervalo con otra redacción",
+    "estado": 503,
+    "ms": 709,
+    "motivos": [
+      "HTTP 503; esperado 200",
+      "falta respuesta de texto",
+      "fuentes no es una lista de textos"
+    ],
+    "cuerpo": {
+      "codigo": "modelo_no_disponible",
+      "mensaje": "El modo solicitado no está disponible: no se pudo consultar el catálogo; revisa conexión y cuota."
+    }
+  }
+]

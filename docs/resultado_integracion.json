@@ -1,0 +1,65 @@
+{
+  "original_sin_cambios": true,
+  "archivos_comprobados": 207,
+  "catalogo_propio": {
+    "cumplidos": 6,
+    "total": 6
+  },
+  "ensayo_final": {
+    "cumplidos": 14,
+    "total": 14,
+    "pendientes": []
+  },
+  "indice_respaldado": true,
+  "commit_push": false,
+  "e07_corregido": true,
+  "mejora_busqueda": {
+    "fecha": "2026-12-04",
+    "informe": "mejora_busqueda_20261204.md",
+    "busqueda_lexical_y_semantica": true,
+    "fuentes_repartidas": true,
+    "tablas_por_universo": true,
+    "consolidado_originales": {"PASA": 18, "PARCIAL": 2, "FALLA": 0},
+    "nota_consolidado": "Ultima comprobacion por caso; no una unica corrida de20en version final",
+    "preguntas_adicionales": {"PASA": 5, "PARCIAL": 1, "FALLA": 0},
+    "pruebas_locales": 193,
+    "omitidas": 3,
+    "sin_reindexacion": true,
+    "pendientes": ["Q16 interpretacion sesgo ASPCAP", "Q17 unidades y Delta_R", "R04 radio de seleccion frente a separacion", "fronteras de tablas identicas sin leyenda"]
+  },
+  "evaluacion_busqueda20": {
+    "fecha": "2026-12-04",
+    "ruta": "evaluaciones/catalogo20_20261204T205915Z",
+    "ejecutadas": 20,
+    "http_200": 20,
+    "revision_contenido": {"PASA": 14, "PARCIAL": 5, "FALLA": 1},
+    "revisor": "asistente; pendiente de validacion del autor",
+    "busqueda_modificada_durante_ronda": false
+  },
+  "lista_capos": {
+    "fecha": "2026-12-04",
+    "interpretacion_comprobada": "contenido",
+    "recuperacion_tablas_contiguas": true,
+    "pruebas_locales": 181,
+    "omitidas": 3,
+    "prueba_componente_modelo_real": {"esperados": 18, "encontrados": 18, "pasa": true},
+    "consulta_completa_desde_interfaz": "controles_finales_lista_correcta_de18_dos_redacciones_y_catalogo_mas_amplio_distinguido"
+  },
+  "cuota_embeddings": {
+    "estado_observado": "disponible_en_prueba_inicio_20261204",
+    "codigo_proveedor": 429,
+    "aviso_corregido": true,
+    "pregunta_mas_pobre_capos": "HTTP_200_NGC_6293_con_fuente_geisler_2025_capos_desde_interfaz",
+    "pruebas_locales_ultima_revision": 174,
+    "omitidas": 3
+  },
+  "inventario_catalogo": {
+    "primera_corrida": {"cumplidos": 6, "total": 7},
+    "ultima_corrida": {"cumplidos": 7, "total": 7},
+    "pruebas_locales_persistencia_e_inventario": 24,
+    "catalogo_activo": "cumulos-prototipo",
+    "articulos": 3,
+    "tablas": 1,
+    "articulos_serie_capos": 2
+  }
+}

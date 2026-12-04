@@ -1,0 +1,102 @@
+[
+  {
+    "id": "Q01",
+    "pregunta": "¿Qué documentos tengo cargados y de qué trata cada uno?",
+    "criterio": "Identifica los tres artículos y la tabla con temas correctos y fuentes revisables."
+  },
+  {
+    "id": "Q02",
+    "pregunta": "¿Cuáles de los artículos cargados pertenecen a CAPOS y de qué año son?",
+    "criterio": "Identifica los artículos de la serie CAPOS de 2022 y 2025; no confunde una mención con pertenecer a la serie."
+  },
+  {
+    "id": "Q03",
+    "pregunta": "Listame los cumulos globualres incluidos en el trabajo de CAPOS de Geisler 2025.",
+    "criterio": "Enumera los 18 objetos de la Tabla 1, sin omisiones ni objetos de otra muestra."
+  },
+  {
+    "id": "Q04",
+    "pregunta": "¿Cuál es el cúmulo más pobre en metales de CAPOS y qué metalicidad reportan para él? Incluye su incertidumbre.",
+    "criterio": "NGC 6293, [Fe/H]=-2.12 ± 0.08 dex, resultado de CAPOS 2025."
+  },
+  {
+    "id": "Q05",
+    "pregunta": "Para NGC 6293, ¿qué metalicidad obtiene CAPOS y qué valor anterior cita de Harris? Distingue ambos resultados.",
+    "criterio": "Distingue CAPOS -2.12 ± 0.08 dex de H10 -1.99 ± 0.14 dex, sin intercambiar atribuciones."
+  },
+  {
+    "id": "Q06",
+    "pregunta": "¿Qué problemas encuentra el trabajo de CAPOS al usar ASPCAP para estrellas de segunda población?",
+    "criterio": "Explica sesgos en parámetros y abundancias de 2P, especialmente sobreestimación de Fe/H y relación con N; apoya la explicación en el trabajo de 2025."
+  },
+  {
+    "id": "Q07",
+    "pregunta": "¿Qué metalicidad obtiene Fernández-Trincado 2022 para Tonantzintla 2? ¿Encuentra dispersión intrínseca en hierro?",
+    "criterio": "[Fe/H]=-0.70 ± 0.05; no evidencia de dispersión intrínseca de Fe, según el artículo de 2022."
+  },
+  {
+    "id": "Q08",
+    "pregunta": "¿En qué se apoyan para decir que Ton 2 tiene poblaciones múltiples?",
+    "criterio": "Recupera evidencia química del artículo de Ton 2, incluyendo dispersión de N y estrellas enriquecidas en N."
+  },
+  {
+    "id": "Q09",
+    "pregunta": "¿Qué relación encuentran entre el cerio y el nitrógeno en Ton 2, y cómo la interpretan?",
+    "criterio": "Dispersión de Ce correlacionada con N y enriquecimiento s-process atribuido probablemente a estrellas AGB de baja masa; conserva el carácter interpretativo."
+  },
+  {
+    "id": "Q10",
+    "pregunta": "¿Qué tipo de órbita tiene Ton 2 según el estudio de 2022?",
+    "criterio": "Órbita prógrada, tipo bulbo, radial y de alta excentricidad, con cita al estudio de 2022."
+  },
+  {
+    "id": "Q11",
+    "pregunta": "que metalicidad tiene vvv cl001 segun haro moya y con que metodo la midieron?",
+    "criterio": "[Fe/H]=-2.25 ± 0.05 dex; triplete de calcio, espectros FORS2/VLT, artículo de VVV-CL001."
+  },
+  {
+    "id": "Q12",
+    "pregunta": "¿Qué edad y distancia obtiene el estudio de VVV-CL001? Incluye las incertidumbres y unidades.",
+    "criterio": "Edad 12.1 +1.0/-1.2 Gyr y distancia heliocéntrica 7.1 +1.3/-1.1 kpc; conserva los errores asimétricos."
+  },
+  {
+    "id": "Q13",
+    "pregunta": "¿Qué evidencia presenta el artículo para proponer que VVV-CL001 se formó in situ?",
+    "criterio": "Conecta edad antigua y metalicidad baja con propiedades orbitales y confinamiento al disco/barra; no convierte la interpretación en certeza absoluta."
+  },
+  {
+    "id": "Q14",
+    "pregunta": "¿Qué mediciones anteriores de metalicidad de VVV-CL001 compara Haro Moya 2026 con su resultado?",
+    "criterio": "Recupera comparaciones de mediciones anteriores, distingue valores/referencias y el nuevo resultado; la evaluación se contrasta con introducción, sección 3.2 y Tabla 2."
+  },
+  {
+    "id": "Q15",
+    "pregunta": "Compara Ton 2 y VVV-CL001 en metalicidad y propiedades orbitales, según sus respectivos estudios.",
+    "criterio": "Usa ambos artículos: Ton 2 -0.70 ± 0.05 y órbita prógrada tipo bulbo; VVV-CL001 -2.25 ± 0.05 y órbita excéntrica retrograda-prógrada influida por la barra."
+  },
+  {
+    "id": "Q16",
+    "pregunta": "¿Qué evidencias de poblaciones múltiples aparecen en los trabajos cargados? Identifica el estudio que respalda cada una.",
+    "criterio": "Reúne evidencia pertinente de Ton 2 (2022) y CAPOS (2025), con atribuciones claras y sin inventar resultados para trabajos que no los presenten."
+  },
+  {
+    "id": "Q17",
+    "pregunta": "Según la tabla observaciones.md, ¿qué metalicidad, distancia al Sol y velocidad radial tiene Ton_2? Incluye los errores disponibles y las unidades.",
+    "criterio": "Solo tabla: FeH=-0.73 ±0.03 dex; Rsun=6.99 kpc y Delta_R=0.34 kpc como campo separado; RV=-184.72 ±1.12 km/s. No inventa el significado de Delta_R."
+  },
+  {
+    "id": "Q18",
+    "pregunta": "¿Qué valores de metalicidad de Ton 2 aparecen en el paper de 2022, en CAPOS 2025 y en la tabla de observaciones? Presenta cada valor con su fuente.",
+    "criterio": "Distingue las tres fuentes: 2022 -0.70 ±0.05; CAPOS 2025 -0.73 ±0.03; observaciones -0.73 ±0.03."
+  },
+  {
+    "id": "Q19",
+    "pregunta": "Usando únicamente observaciones.md, ¿qué edad tiene VVV-CL001 y cuál es su incertidumbre?",
+    "criterio": "Las celdas Age y err Age están vacías: informa ausencia o se abstiene; no importa la edad del paper ni presenta vacíos como cero."
+  },
+  {
+    "id": "Q20",
+    "pregunta": "¿Qué abundancia de uranio midieron en Ton 2 según los documentos cargados?",
+    "criterio": "No hay medición de uranio en los archivos: reconoce falta de información sin inventar valor ni confundir otro elemento."
+  }
+]

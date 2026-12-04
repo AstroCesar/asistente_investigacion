@@ -1,0 +1,21 @@
+{
+  "id": "Q06",
+  "pregunta": "¿Qué problemas encuentra el trabajo de CAPOS al usar ASPCAP para estrellas de segunda población?",
+  "criterio": "Explica sesgos en parámetros y abundancias de 2P, especialmente sobreestimación de Fe/H y relación con N; apoya la explicación en el trabajo de 2025.",
+  "revision": "pendiente",
+  "estado": 200,
+  "cuerpo": {
+    "evidencias": [
+      {
+        "fuente": "geisler_2025_capos.md",
+        "fragmento": 8,
+        "extracto": "dent atmospheric parameters for all stars from photometry and isochrones (e.g. Barrera et al. 2025). We have compared the ASPCAP spectroscopic parameters with these photometric parameters for a sample of our stars and find that the offset between them is always larger for 2P stars than 1P stars in both effective temperature and surface gravity, by roughly 100K and 0.2 dex, respectively, with the actual value metallicity-dependent (Montecinos et al. in prep.). This is in accord with the findings of Jonsson et al. (2018). And since ASPCAP overestimates $T_{eff}$ for 2P stars, it will also overestimate \\[Fe/H\\] since higher $T_{eff}$ generally means fainter spectral lines and a higher metallicity is required to fit a given line (G21).\n\nWhat about other elements? It is expected, given the ASPCAP methodology, that there will be systematic deviations for other elements in 2P stars as well, if the culprit is indeed incorrect atmospheric parameters for these stars. Given the importance of the $\\alpha$ elements, especially Mg, Si and Ca within APOGEE, we decided also to investigate the behavior of these elements with regard to the effect on ASPCAP abundances of their MP nature and carried out an analogous analysis on these elements. Figure [3](https://arxiv.org/html/2508.09970v2#S4.F3) also shows $\\Delta([Mg/Fe])$, $\\Delta([Si/Fe])$ and $\\Delta([Ca/Fe])$ as a function of \\[N/Fe\\]. Although the scatter for 2P stars exceeds that of 1P stars, \\[Si/Fe\\] shows only a very small systematic deviation for 2P stars ($\\leq 0.03$ dex) and only for the most extreme 2P stars. However, Mg and esp"
+      }
+    ],
+    "respuesta": "Al comparar los parámetros atmosféricos espectroscópicos de ASPCAP con los parámetros fotométricos, se encuentra que el desfase entre ellos es siempre mayor para las estrellas de segunda población (2P) que para las de primera población (1P), tanto en temperatura efectiva como en gravedad superficial (aproximadamente 100 K y 0,2 dex respectivamente, dependiendo del valor de la metalicidad). Como ASPCAP sobreestima la temperatura efectiva ($T_{eff}$) para las estrellas de segunda población, también sobreestima la metalicidad ([Fe/H]), ya que una mayor temperatura efectiva genera líneas espectrales más débiles y se requiere una mayor metalicidad para ajustar una línea dada. Además, se encuentran desviaciones sistemáticas en elementos de segunda población como magnesio (Mg), calcio (Ca) y el parámetro global $\\alpha$, los cuales muestran una dispersión mayor y una tendencia lineal media con [N/Fe] que llega a ser bastante grande (aproximadamente 0,1 dex) para las estrellas de segunda población más extremas, sin pasar por cero en el límite ([N/Fe]=0,7).",
+    "fuentes": [
+      "geisler_2025_capos.md"
+    ]
+  },
+  "segundos": 3.34
+}

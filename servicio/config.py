@@ -1,0 +1,33 @@
+"""Configuración que la API consulta cuando la necesita."""
+
+import os
+
+
+class ConfiguracionIncompleta(RuntimeError):
+    """Falta una variable necesaria para usar el modelo."""
+
+
+def entorno() -> str:
+    return os.getenv("ENTORNO", "desarrollo")
+
+
+def modelo_pedido() -> str:
+    """Modo solicitado para las consultas de esta API."""
+    return os.getenv("MODELO", "simulado").strip().lower()
+
+
+def respaldo_permitido() -> bool:
+    """El reemplazo del modelo real requiere permiso explícito."""
+    return os.getenv("PERMITIR_RESPALDO", "0") == "1"
+
+
+def modelo_configurado() -> bool:
+    return bool(os.getenv("API_KEY", "").strip())
+
+
+def clave_modelo() -> str:
+    """Entrega la clave al componente que la necesite, nunca al importar."""
+    clave = os.getenv("API_KEY", "").strip()
+    if not clave:
+        raise ConfiguracionIncompleta("Falta API_KEY en el entorno del servicio.")
+    return clave

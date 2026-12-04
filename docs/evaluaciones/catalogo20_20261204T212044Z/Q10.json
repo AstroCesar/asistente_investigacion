@@ -1,0 +1,21 @@
+{
+  "id": "Q10",
+  "pregunta": "¿Qué tipo de órbita tiene Ton 2 según el estudio de 2022?",
+  "criterio": "Órbita prógrada, tipo bulbo, radial y de alta excentricidad, con cita al estudio de 2022.",
+  "revision": "pendiente",
+  "estado": 200,
+  "cuerpo": {
+    "evidencias": [
+      {
+        "fuente": "fernandez_trincado_2022_tonantzintla_2.md",
+        "fragmento": 4,
+        "extracto": ".10700v1#bib.bib88); [Fernández-Trincado et al., 2019b](https://arxiv.org/html/2110.10700v1#bib.bib30); [Fernández-Trincado et al., 2019a](https://arxiv.org/html/2110.10700v1#bib.bib29); [Fernández-Trincado et al., 2020d](https://arxiv.org/html/2110.10700v1#bib.bib31); [Fernández-Trincado et al., 2020c](https://arxiv.org/html/2110.10700v1#bib.bib28), e.g.,).\n\n-   •\n\n    We find that Ton 2 is likely as massive as $\\sim 1.15^{1.33}_{0.98}\\times$10<sup>5</sup> M<sub>⊙</sub> and likely more massive in the past, having experienced significant mass loss from early epochs as a result of the strong tidal field in the inner Galaxy. Thus, Ton 2 could be one of the potential progenitors for the chemically unusual stars identified in the inner Galactic region at similar metallicity ([Fernández-Trincado et al., 2017](https://arxiv.org/html/2110.10700v1#bib.bib36); [Fernández-Trincado et al., 2019b](https://arxiv.org/html/2110.10700v1#bib.bib30); [Fernández-Trincado et al., 2019a](https://arxiv.org/html/2110.10700v1#bib.bib29); [Fernández-Trincado et al., 2020d](https://arxiv.org/html/2110.10700v1#bib.bib31); [Fernández-Trincado et al., 2020c](https://arxiv.org/html/2110.10700v1#bib.bib28), see, e.g.,).\n\n-   •\n\n    Ton 2 lies in a bulge-like (r${}_{\\rm apo}\\lesssim 3.97$), prograde, high-eccentricity ($\\sim 0.67$), and radial orbit (r${}_{\\rm peri}\\lesssim 0.74$ kpc), with relatively low vertical excursions from the Galactic plane (Z${}_{\\rm max}\\lesssim 2.16$ kpc). We find that it is a high-metallicity cluster that does not live in the disk, as previously thought ([Pérez-Villegas et al.\n\ntical excursions from the Galactic plane (Z${}_{\\rm max}\\lesssim 2.16$ kpc). We find that it is a high-metallicity cluster that does not live in the disk, as previously thought ([Pérez-Villegas et al., 2020](https://arxiv.org/html/2110.10700v1#bib.bib78)) but, rather, in the bulge region. We have caught Ton 2 near the pericentre of its orbit (R${}_{\\rm gal}\\sim$1.29 kpc).\n\n## Acknowledgements.\n\nThe authors are grateful for the enlightening feedback from an anonymous referee. We warmly thank Holger Baumgardt for providing his more recent numerical N-body modeling of the line-of-sight velocity dispersion of Ton 2. D.G. gratefully acknowledges support from the Chilean Centro de Excelencia en Astrofísica y Tecnologías Afines (CATA) BASAL grant AFB-170002. D.G. also acknowledges financial support from the Dirección de Investigación y Desarrollo de la Universidad de La Serena through the Programa de Incentivo a la Investigación de Académicos (PIA-DIDULS). D.G. and D.M. gratefully acknowledge support from the Chilean Centro de Excelencia en Astrofísica y Tecnologías Afines (CATA) BASAL grant AFB-170002. T.C.B. acknowledges partial support for this work from grant PHY 14-30152: Physics Frontier Center / JINA Center for the Evolution of the Elements (JINA-CEE), awarded by the US National Science Foundation. B.B. acknowledges grants from FAPESP, CNPq and CAPES - Financial code 001. E.R.G. acknowledges support from ANID PhD scholarship No. 21210330. C.M. thanks the support provided by FONDECYT Postdoctorado No.3210144.  \nThis work has made use of data from the European Space Agency (E"
+      }
+    ],
+    "respuesta": "Según el estudio de 2022, Ton 2 se encuentra en una órbita de tipo prograda, similar al bulbo, de gran excentricidad, radial y con excursiones verticales relativamente bajas respecto al plano galáctico.",
+    "fuentes": [
+      "fernandez_trincado_2022_tonantzintla_2.md"
+    ]
+  },
+  "segundos": 8.06
+}

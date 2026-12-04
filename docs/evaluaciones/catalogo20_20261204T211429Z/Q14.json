@@ -1,0 +1,26 @@
+{
+  "id": "Q14",
+  "pregunta": "¿Qué mediciones anteriores de metalicidad de VVV-CL001 compara Haro Moya 2026 con su resultado?",
+  "criterio": "Recupera comparaciones de mediciones anteriores, distingue valores/referencias y el nuevo resultado; la evaluación se contrasta con introducción, sección 3.2 y Tabla 2.",
+  "revision": "pendiente",
+  "estado": 200,
+  "cuerpo": {
+    "evidencias": [
+      {
+        "fuente": "haro_moya_2026_vvv_cl001.md",
+        "fragmento": 1,
+        "extracto": "esponding to the [84](https://arxiv.org/html/2511.13161v1#bib.bib4) and [26](https://arxiv.org/html/2511.13161v1#bib.bib12) calibrations maintain good agreement with the values given by the [83](https://arxiv.org/html/2511.13161v1#bib.bib25) calibration.\n\n<span id=\"S3.SS2.p7.1\"></span>\n\nOur sample has some stars in common with previous spectroscopic works. In particular, 5 cluster member stars in our sample have been previously observed with MUSE ([57](https://arxiv.org/html/2511.13161v1#bib.bib31)) and 2 with APOGEE ([28](https://arxiv.org/html/2511.13161v1#bib.bib32)). Table [2](https://arxiv.org/html/2511.13161v1#S3.T2) includes a comparison between the metallicity values obtained by the different works. As can be seen, the metallicity values derived in this work show a very good agreement with those derived by [28](https://arxiv.org/html/2511.13161v1#bib.bib32) for the 2 stars in common. However, the values from [57](https://arxiv.org/html/2511.13161v1#bib.bib31) present a mean offset of 0.27 dex with respect to our determinations.\n\n<span id=\"S3.F5\"></span>![Figure 5](https://arxiv.org/html/2511.13161v1/fig4.png)\n\nFigure 5: PM plane for cluster VVV-CL001. Gray points stand for stars from the Gaia DR3 catalogue and large colored points represent our spectroscopic targets. Color code is the same as in Fig. [3](https://arxiv.org/html/2511.13161v1#S3.F3) .\n\n<span id=\"S3.T1\"></span>\n\nTable 1: Measured Values for Member Stars\n\npan>\n\nTable 1: Measured Values for Member Stars"
+      },
+      {
+        "fuente": "haro_moya_2026_vvv_cl001.md",
+        "fragmento": 4,
+        "extracto": "first GC discovered with the VVV survey ([Minniti et al., 2011](https://arxiv.org/html/2511.13161v1#bib.bib11)). Located in the Galactic bulge at coordinates $l=5.27^{\\circ}$, $b=0.78^{\\circ}$, it is projected very close to UKS1, a previously known GC, leading to speculation that both clusters might belong to the same system. [Fernández-Trincado et al. (2021, hereafter FT21)](https://arxiv.org/html/2511.13161v1#bib.bib32) , using APOGEE (Apache Point Observatory Galactic Evolution Experiment) high-resolution H-band spectra of two potential member stars and photometry from the VVV survey and 2MASS, determined that VVV-CL001 is located at a distance of $8.22^{+1.84}_{-1.93}$ kpc from the Sun, with an age of $11.9^{+3.12}_{-4.05}$ Gyr, a high radial velocity of $\\sim-325$ km/s, and an extremely low metallicity of $[\\mathrm{Fe}/\\mathrm{H}]=-2.45\\pm 0.24$. They also derived an orbit, finding that it is halo-like and highly eccentric. [Olivares Carvajal et al. (2022, hereafter OC22)](https://arxiv.org/html/2511.13161v1#bib.bib31) , analyzing much lower-resolution optical and near-IR spectroscopic data from MUSE (Multi Unit Spectroscopic Explorer) for 55 stars in the field of the cluster and using photometry from VVV and VVVX, obtained similar values for the distance of $8.23\\pm 0.46$ kpc and radial velocity of $-324.9\\pm 0.8$ km/s but a substantially higher, but still very low, metallicity of $[\\mathrm{Fe}/\\mathrm{H}]=-2.04\\pm 0.02$. They also concluded it is basically confined to the bulge. These discrepancies in metallicity and orbit of the cluster highlight the need for more e"
+      }
+    ],
+    "respuesta": "Haro Moya 2026 compara sus resultados con las mediciones previas de metalicidad de dos trabajos espectroscópicos anteriores: APOGEE (Fernández-Trincado et al. 2021, FT21), que determinó una metalicidad de [Fe/H] = -2.45 ± 0.24 para 2 estrellas, y MUSE (Olivares Carvajal et al. 2022, OC22), que obtuvo una metalicidad de [Fe/H] = -2.04 ± 0.02 para 55 estrellas en el campo del cúmulo (de las cuales 5 son compartidas en la muestra).",
+    "fuentes": [
+      "haro_moya_2026_vvv_cl001.md"
+    ]
+  },
+  "segundos": 3.19
+}

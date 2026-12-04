@@ -1,0 +1,39 @@
+{
+  "id": "Q01",
+  "pregunta": "¿Qué documentos tengo cargados y de qué trata cada uno?",
+  "criterio": "Identifica los tres artículos y la tabla con temas correctos y fuentes revisables.",
+  "revision": "pendiente",
+  "estado": 200,
+  "cuerpo": {
+    "evidencias": [
+      {
+        "fuente": "fernandez_trincado_2022_tonantzintla_2.md",
+        "fragmento": 1,
+        "extracto": "Título: CAPOS: The bulge Cluster APOgee Survey III. Spectroscopic Tomography of Tonantzintla 2\nAño: 2022\nDOI: 10.1051/0004-6361/202141742\nAutores: ['José G. Fernández-Trincado', 'Sandro Villanova', 'Doug Geisler', 'Beatriz Barbuy', 'Dante Minniti', 'Timothy C. Beers', 'Szabolcs Mészáros', 'Baitian Tang', 'Roger E. Cohen', 'Cristian Moni Bidin', 'Elisa R. Garro', 'Ian Baeza', 'Cesar Muñoz']"
+      },
+      {
+        "fuente": "geisler_2025_capos.md",
+        "fragmento": 2,
+        "extracto": "Título: CAPOS: The bulge Cluster APOgee Survey VIII. Final ASPCAP results for all clusters\nAño: 2025\nDOI: 10.1051/0004-6361/202554923\nAutores: ['Doug Geisler', 'Cesar Muñoz', 'Sandro Villanova', 'Roger E. Cohen', 'Dante Minniti', 'Antonela Monachesi', 'Steven R. Majewski', 'Andrea Kunder', 'Beatriz Barbuy', 'Katia Cunha', 'Verne Smith', 'Carolina Montecinos', 'Wisthon Haro Moya', 'Nicolas Barrera', 'Matias Blaña']"
+      },
+      {
+        "fuente": "haro_moya_2026_vvv_cl001.md",
+        "fragmento": 3,
+        "extracto": "Título: Infrared photometry and Calcium triplet spectroscopy of the most metal-poor in-situ globular cluster VVV-CL001\nAño: 2026\nDOI: 10.1051/0004-6361/202556324\nAutores: ['W. Haro Moya', 'C. Moni Bidin', 'M.C. Parisi', 'D. Geisler', 'M. Blaña', 'S. Villanova', 'F. Mauro', 'A.-N. Chené', 'R. E. Cohen', 'S. Ramírez Alegría', 'R. Contreras Ramos', 'M. Zoccali', 'C. Muñoz', 'B. Dias']"
+      },
+      {
+        "fuente": "observaciones.md",
+        "fragmento": 4,
+        "extracto": "Título: Catálogo de cúmulos globulares\nAño: \nDOI: \nAutores: None"
+      }
+    ],
+    "respuesta": "En el catálogo cargado hay 4 documentos.\n- CAPOS: The bulge Cluster APOgee Survey III. Spectroscopic Tomography of Tonantzintla 2 (2022).\n- CAPOS: The bulge Cluster APOgee Survey VIII. Final ASPCAP results for all clusters (2025).\n- Infrared photometry and Calcium triplet spectroscopy of the most metal-poor in-situ globular cluster VVV-CL001 (2026).\n- Catálogo de cúmulos globulares (sin año).\nEl conteo corresponde a los archivos cargados, no a toda la literatura publicada.",
+    "fuentes": [
+      "fernandez_trincado_2022_tonantzintla_2.md",
+      "geisler_2025_capos.md",
+      "haro_moya_2026_vvv_cl001.md",
+      "observaciones.md"
+    ]
+  },
+  "segundos": 3.95
+}

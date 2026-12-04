@@ -1,0 +1,128 @@
+"""Rutas HTTP para cargar documentos y consultar el catálogo activo."""
+
+import os
+from typing import Annotated
+
+from fastapi import FastAPI, File, HTTPException, Path, UploadFile
+from fastapi.responses import JSONResponse
+
+from servicio import config, logica, respaldo
+from servicio.errores import registrar
+from servicio.fallos_proveedor import motivo_fallo
+from servicio.esquemas import Consulta, DocumentoCargado, ErrorRespuesta, Respuesta, Salud
+
+
+app = FastAPI(
+    title="Asistente de investigación",
+    version="0.2.0",
+    description=(
+        "Prototipo RAG: en modo real indexa TXT y Markdown en Chroma, "
+        "recupera pasajes del catálogo activo y consulta Gemini con citas. "
+        "Los modos simulado y respaldo conservan las preguntas de práctica."
+    ),
+)
+registrar(app)
+
+
+ERROR_400 = {"model": ErrorRespuesta, "description": "Archivo inválido."}
+ERROR_404 = {"model": ErrorRespuesta, "description": "El documento no existe."}
+ERROR_422 = {"model": ErrorRespuesta, "description": "Entrada inválida."}
+
+
+@app.get(
+    "/salud", response_model=Salud, response_model_exclude_none=True, tags=["sistema"], summary="Comprobar el servicio",
+    responses={503: {"description": "El modo real solicitado no está disponible."}},
+)
+def salud():
+    try:
+        activo = respaldo.elegir_modelo().nombre
+    except respaldo.ModeloNoDisponible as error:
+        return JSONResponse(
+            status_code=503,
+            content={
+                "estado": "error", "modelo_activo": "ninguno", "motivo": str(error),
+                "entorno": config.entorno(),
+                "modelo": "configurado" if config.modelo_configurado() else "sin clave",
+            },
+        )
+    return Salud(
+        estado="ok",
+        modelo_activo=activo,
+        catalogo=os.getenv("RAG_CATALOGO", "ensayo") if activo == "real" else None,
+        entorno=config.entorno(),
+        modelo="configurado" if config.modelo_configurado() else "sin clave",
+    )
+
+
+@app.post(
+    "/documentos",
+    response_model=DocumentoCargado,
+    status_code=201,
+    tags=["documentos"],
+    summary="Cargar un documento de texto",
+    responses={400: ERROR_400, 422: ERROR_422},
+)
+def cargar_documento(
+    archivo: UploadFile = File(description="Archivo TXT o Markdown preparado por la persona.")
+):
+    """Indexa el texto en modo real; en práctica conserva la carga temporal."""
+    activo = respaldo.elegir_modelo()
+    if activo.nombre == "real":
+        from servicio.rag import catalogo
+        try:
+            datos = catalogo().guardar(archivo.filename, archivo.file.read())
+        except logica.DocumentoInvalido:
+            raise
+        except Exception as error:
+            raise respaldo.ModeloNoDisponible("no se pudo indexar el archivo; revisa conexión y cuota") from error
+        return DocumentoCargado(**datos)
+    return DocumentoCargado(**logica.guardar_documento(archivo.filename, archivo.file.read()))
+
+
+@app.get(
+    "/documentos/{documento_id}",
+    response_model=DocumentoCargado,
+    tags=["documentos"],
+    summary="Ver un documento cargado",
+    responses={404: ERROR_404, 422: ERROR_422},
+)
+def ver_documento(
+    documento_id: Annotated[
+        str,
+        Path(
+            pattern=r"^DOC-[0-9a-f]{12}$",
+            description="Identificador entregado al cargar el archivo.",
+            examples=["DOC-a1b2c3d4e5f6"],
+        ),
+    ],
+):
+    """Devuelve los datos de la carga, sin mostrar el texto del archivo."""
+    if respaldo.elegir_modelo().nombre == "real":
+        from servicio.rag import catalogo
+        documento = catalogo().obtener(documento_id)
+    else:
+        documento = logica.obtener_documento(documento_id)
+    if documento is None:
+        raise HTTPException(status_code=404, detail=f"No encuentro el documento {documento_id}.")
+    return DocumentoCargado(**documento)
+
+
+@app.post(
+    "/consultas",
+    response_model=Respuesta,
+    response_model_exclude_none=True,
+    tags=["consultas"],
+    summary="Consultar los archivos cargados",
+    responses={422: ERROR_422, 503: {"model": ErrorRespuesta, "description": "Modo real no disponible."}},
+)
+def consultar(consulta: Consulta):
+    """Consulta los pasajes del catálogo o las reglas de práctica según el modo activo."""
+    activo = respaldo.elegir_modelo()
+    if activo.nombre == "real":
+        from servicio.rag import catalogo
+        try:
+            return Respuesta(**catalogo().consultar(consulta.pregunta))
+        except Exception as error:
+            raise respaldo.ModeloNoDisponible(motivo_fallo(error)) from error
+    texto, fuentes = activo.responder(consulta.pregunta)
+    return Respuesta(respuesta=texto, fuentes=fuentes)

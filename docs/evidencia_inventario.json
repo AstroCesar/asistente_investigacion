@@ -1,0 +1,171 @@
+[
+  {
+    "id": "capos",
+    "pregunta": "cauntos papers hay en el rag del survey CAPOS?",
+    "pasa": true,
+    "estado": 200,
+    "cuerpo": {
+      "evidencias": [
+        {
+          "fuente": "fernandez_trincado_2022_tonantzintla_2.md",
+          "fragmento": 1,
+          "extracto": "Título: CAPOS: The bulge Cluster APOgee Survey III. Spectroscopic Tomography of Tonantzintla 2\nAño: 2022\nDOI: 10.1051/0004-6361/202141742\nAutores: ['José G. Fernández-Trincado', 'Sandro Villanova', 'Doug Geisler', 'Beatriz Barbuy', 'Dante Minniti', 'Timothy C. Beers', 'Szabolcs Mészáros', 'Baitian Tang', 'Roger E. Cohen', 'Cristian Moni Bidin', 'Elisa R. Garro', 'Ian Baeza', 'Cesar Muñoz']"
+        },
+        {
+          "fuente": "geisler_2025_capos.md",
+          "fragmento": 2,
+          "extracto": "Título: CAPOS: The bulge Cluster APOgee Survey VIII. Final ASPCAP results for all clusters\nAño: 2025\nDOI: 10.1051/0004-6361/202554923\nAutores: ['Doug Geisler', 'Cesar Muñoz', 'Sandro Villanova', 'Roger E. Cohen', 'Dante Minniti', 'Antonela Monachesi', 'Steven R. Majewski', 'Andrea Kunder', 'Beatriz Barbuy', 'Katia Cunha', 'Verne Smith', 'Carolina Montecinos', 'Wisthon Haro Moya', 'Nicolas Barrera', 'Matias Blaña']"
+        }
+      ],
+      "respuesta": "En el catálogo cargado hay 2 artículos que coinciden con «CAPOS» por título, año o archivo.\n- CAPOS: The bulge Cluster APOgee Survey III. Spectroscopic Tomography of Tonantzintla 2 (2022).\n- CAPOS: The bulge Cluster APOgee Survey VIII. Final ASPCAP results for all clusters (2025).\nEl conteo corresponde a los archivos cargados, no a toda la literatura publicada.",
+      "fuentes": [
+        "fernandez_trincado_2022_tonantzintla_2.md",
+        "geisler_2025_capos.md"
+      ]
+    }
+  },
+  {
+    "id": "todos_papers",
+    "pregunta": "Cuantos papers tengo cargados?",
+    "pasa": true,
+    "estado": 200,
+    "cuerpo": {
+      "evidencias": [
+        {
+          "fuente": "fernandez_trincado_2022_tonantzintla_2.md",
+          "fragmento": 1,
+          "extracto": "Título: CAPOS: The bulge Cluster APOgee Survey III. Spectroscopic Tomography of Tonantzintla 2\nAño: 2022\nDOI: 10.1051/0004-6361/202141742\nAutores: ['José G. Fernández-Trincado', 'Sandro Villanova', 'Doug Geisler', 'Beatriz Barbuy', 'Dante Minniti', 'Timothy C. Beers', 'Szabolcs Mészáros', 'Baitian Tang', 'Roger E. Cohen', 'Cristian Moni Bidin', 'Elisa R. Garro', 'Ian Baeza', 'Cesar Muñoz']"
+        },
+        {
+          "fuente": "geisler_2025_capos.md",
+          "fragmento": 2,
+          "extracto": "Título: CAPOS: The bulge Cluster APOgee Survey VIII. Final ASPCAP results for all clusters\nAño: 2025\nDOI: 10.1051/0004-6361/202554923\nAutores: ['Doug Geisler', 'Cesar Muñoz', 'Sandro Villanova', 'Roger E. Cohen', 'Dante Minniti', 'Antonela Monachesi', 'Steven R. Majewski', 'Andrea Kunder', 'Beatriz Barbuy', 'Katia Cunha', 'Verne Smith', 'Carolina Montecinos', 'Wisthon Haro Moya', 'Nicolas Barrera', 'Matias Blaña']"
+        },
+        {
+          "fuente": "haro_moya_2026_vvv_cl001.md",
+          "fragmento": 3,
+          "extracto": "Título: Infrared photometry and Calcium triplet spectroscopy of the most metal-poor in-situ globular cluster VVV-CL001\nAño: 2026\nDOI: 10.1051/0004-6361/202556324\nAutores: ['W. Haro Moya', 'C. Moni Bidin', 'M.C. Parisi', 'D. Geisler', 'M. Blaña', 'S. Villanova', 'F. Mauro', 'A.-N. Chené', 'R. E. Cohen', 'S. Ramírez Alegría', 'R. Contreras Ramos', 'M. Zoccali', 'C. Muñoz', 'B. Dias']"
+        }
+      ],
+      "respuesta": "En el catálogo cargado hay 3 artículos.\n- CAPOS: The bulge Cluster APOgee Survey III. Spectroscopic Tomography of Tonantzintla 2 (2022).\n- CAPOS: The bulge Cluster APOgee Survey VIII. Final ASPCAP results for all clusters (2025).\n- Infrared photometry and Calcium triplet spectroscopy of the most metal-poor in-situ globular cluster VVV-CL001 (2026).\nEl conteo corresponde a los archivos cargados, no a toda la literatura publicada.",
+      "fuentes": [
+        "fernandez_trincado_2022_tonantzintla_2.md",
+        "geisler_2025_capos.md",
+        "haro_moya_2026_vvv_cl001.md"
+      ]
+    }
+  },
+  {
+    "id": "todos_archivos",
+    "pregunta": "Cuantos archivos hay en mi catalogo?",
+    "pasa": true,
+    "estado": 200,
+    "cuerpo": {
+      "evidencias": [
+        {
+          "fuente": "fernandez_trincado_2022_tonantzintla_2.md",
+          "fragmento": 1,
+          "extracto": "Título: CAPOS: The bulge Cluster APOgee Survey III. Spectroscopic Tomography of Tonantzintla 2\nAño: 2022\nDOI: 10.1051/0004-6361/202141742\nAutores: ['José G. Fernández-Trincado', 'Sandro Villanova', 'Doug Geisler', 'Beatriz Barbuy', 'Dante Minniti', 'Timothy C. Beers', 'Szabolcs Mészáros', 'Baitian Tang', 'Roger E. Cohen', 'Cristian Moni Bidin', 'Elisa R. Garro', 'Ian Baeza', 'Cesar Muñoz']"
+        },
+        {
+          "fuente": "geisler_2025_capos.md",
+          "fragmento": 2,
+          "extracto": "Título: CAPOS: The bulge Cluster APOgee Survey VIII. Final ASPCAP results for all clusters\nAño: 2025\nDOI: 10.1051/0004-6361/202554923\nAutores: ['Doug Geisler', 'Cesar Muñoz', 'Sandro Villanova', 'Roger E. Cohen', 'Dante Minniti', 'Antonela Monachesi', 'Steven R. Majewski', 'Andrea Kunder', 'Beatriz Barbuy', 'Katia Cunha', 'Verne Smith', 'Carolina Montecinos', 'Wisthon Haro Moya', 'Nicolas Barrera', 'Matias Blaña']"
+        },
+        {
+          "fuente": "haro_moya_2026_vvv_cl001.md",
+          "fragmento": 3,
+          "extracto": "Título: Infrared photometry and Calcium triplet spectroscopy of the most metal-poor in-situ globular cluster VVV-CL001\nAño: 2026\nDOI: 10.1051/0004-6361/202556324\nAutores: ['W. Haro Moya', 'C. Moni Bidin', 'M.C. Parisi', 'D. Geisler', 'M. Blaña', 'S. Villanova', 'F. Mauro', 'A.-N. Chené', 'R. E. Cohen', 'S. Ramírez Alegría', 'R. Contreras Ramos', 'M. Zoccali', 'C. Muñoz', 'B. Dias']"
+        },
+        {
+          "fuente": "observaciones.md",
+          "fragmento": 4,
+          "extracto": "Título: Catálogo de cúmulos globulares\nAño: \nDOI: \nAutores: None"
+        }
+      ],
+      "respuesta": "En el catálogo cargado hay 4 documentos.\n- CAPOS: The bulge Cluster APOgee Survey III. Spectroscopic Tomography of Tonantzintla 2 (2022).\n- CAPOS: The bulge Cluster APOgee Survey VIII. Final ASPCAP results for all clusters (2025).\n- Infrared photometry and Calcium triplet spectroscopy of the most metal-poor in-situ globular cluster VVV-CL001 (2026).\n- Catálogo de cúmulos globulares (sin año).\nEl conteo corresponde a los archivos cargados, no a toda la literatura publicada.",
+      "fuentes": [
+        "fernandez_trincado_2022_tonantzintla_2.md",
+        "geisler_2025_capos.md",
+        "haro_moya_2026_vvv_cl001.md",
+        "observaciones.md"
+      ]
+    }
+  },
+  {
+    "id": "cantidad_autores",
+    "pregunta": "Cuantos autores tiene el articulo de Geisler 2025?",
+    "pasa": true,
+    "estado": 200,
+    "cuerpo": {
+      "evidencias": [
+        {
+          "fuente": "geisler_2025_capos.md",
+          "fragmento": 1,
+          "extracto": "Título: CAPOS: The bulge Cluster APOgee Survey VIII. Final ASPCAP results for all clusters\nAño: 2025\nDOI: 10.1051/0004-6361/202554923\nAutores: ['Doug Geisler', 'Cesar Muñoz', 'Sandro Villanova', 'Roger E. Cohen', 'Dante Minniti', 'Antonela Monachesi', 'Steven R. Majewski', 'Andrea Kunder', 'Beatriz Barbuy', 'Katia Cunha', 'Verne Smith', 'Carolina Montecinos', 'Wisthon Haro Moya', 'Nicolas Barrera', 'Matias Blaña']"
+        }
+      ],
+      "respuesta": "Según los metadatos de los archivos cargados:\n- CAPOS: The bulge Cluster APOgee Survey VIII. Final ASPCAP results for all clusters (2025): 15 autores.\nEl conteo corresponde a los archivos cargados, no a toda la literatura publicada.",
+      "fuentes": [
+        "geisler_2025_capos.md"
+      ]
+    }
+  },
+  {
+    "id": "nombres_autores",
+    "pregunta": "Quienes son los autores del paper Geisler 2025?",
+    "pasa": true,
+    "estado": 200,
+    "cuerpo": {
+      "evidencias": [
+        {
+          "fuente": "geisler_2025_capos.md",
+          "fragmento": 1,
+          "extracto": "Título: CAPOS: The bulge Cluster APOgee Survey VIII. Final ASPCAP results for all clusters\nAño: 2025\nDOI: 10.1051/0004-6361/202554923\nAutores: ['Doug Geisler', 'Cesar Muñoz', 'Sandro Villanova', 'Roger E. Cohen', 'Dante Minniti', 'Antonela Monachesi', 'Steven R. Majewski', 'Andrea Kunder', 'Beatriz Barbuy', 'Katia Cunha', 'Verne Smith', 'Carolina Montecinos', 'Wisthon Haro Moya', 'Nicolas Barrera', 'Matias Blaña']"
+        }
+      ],
+      "respuesta": "Según los metadatos de los archivos cargados:\n- CAPOS: The bulge Cluster APOgee Survey VIII. Final ASPCAP results for all clusters (2025): Doug Geisler; Cesar Muñoz; Sandro Villanova; Roger E. Cohen; Dante Minniti; Antonela Monachesi; Steven R. Majewski; Andrea Kunder; Beatriz Barbuy; Katia Cunha; Verne Smith; Carolina Montecinos; Wisthon Haro Moya; Nicolas Barrera; Matias Blaña.\nEl conteo corresponde a los archivos cargados, no a toda la literatura publicada.",
+      "fuentes": [
+        "geisler_2025_capos.md"
+      ]
+    }
+  },
+  {
+    "id": "antiguo",
+    "pregunta": "Cual de los articulos cargados es el mas antiguo?",
+    "pasa": true,
+    "estado": 200,
+    "cuerpo": {
+      "evidencias": [
+        {
+          "fuente": "fernandez_trincado_2022_tonantzintla_2.md",
+          "fragmento": 1,
+          "extracto": "{\"documento_id\": \"DOC-4f2ef236b7fa\", \"fuente\": \"fernandez_trincado_2022_tonantzintla_2.md\", \"titulo\": \"CAPOS: The bulge Cluster APOgee Survey III. Spectroscopic Tomography of Tonantzintla 2\", \"anio\": \"2022\", \"doi\": \"10.1051/0004-6361/202141742\", \"autores\": [\"José G. Fernández-Trincado\", \"Sandro Villanova\", \"Doug Geisler\", \"Beatriz Barbuy\", \"Dante Minniti\", \"Timothy C. Beers\", \"Szabolcs Mészáros\", \"Baitian Tang\", \"Roger E. Cohen\", \"Cristian Moni Bidin\", \"Elisa R. Garro\", \"Ian Baeza\", \"Cesar Muñoz\"], \"cantidad_autores\": 13, \"tipo\": \"articulo\"}"
+        }
+      ],
+      "respuesta": "El artículo más antiguo es \"CAPOS: The bulge Cluster APOgee Survey III. Spectroscopic Tomography of Tonantzintla 2\", publicado en 2022.",
+      "fuentes": [
+        "fernandez_trincado_2022_tonantzintla_2.md"
+      ]
+    }
+  },
+  {
+    "id": "cantidad_cientifica",
+    "pregunta": "Cuantos cumulos presenta Geisler 2025 en los resultados finales de CAPOS?",
+    "pasa": true,
+    "estado": 200,
+    "cuerpo": {
+      "evidencias": [
+        {
+          "fuente": "geisler_2025_capos.md",
+          "fragmento": 1,
+          "extracto": ", Italy \n\n Antonela Monachesi Affiliation: Departamento de Astronomía, Facultad de Ciencias, Universidad de La Serena. Av. Raul Bitran 1305, La Serena, Chile \n\n Steven R. Majewski Affiliation: Department of Astronomy, University of Virginia, Charlottesville, VA 22904-4325, USA \n\n Andrea Kunder Affiliation: Saint Martin’s University, 5000 Abbey Way SE, Lacey, WA 98503, USA \n\n Beatriz Barbuy Affiliation: Universidade de São Paulo, IAG, Rua do Matão 1226, Cidade Universitária, São Paulo 05508-900, Brazil \n\n Katia Cunha Affiliation: Steward Observatory, The University of Arizona, 933 North Cherry Avenue, Tucson, AZ 85721-0065, USA Affiliation: Observatório Nacional, Rua General José Cristino, 77, 20921-400 Sao Cristóvao, Rio de Janeiro, RJ, Brazil \n\n Verne Smith Affiliation: National Optical Astronomy Observatory, 950 North Cherry Avenue, Tucson, AZ 85719, USA \n\n Carolina Montecinos Affiliation: Departamento de Astronomía, Facultad de Ciencias, Universidad de La Serena. Av. Raul Bitran 1305, La Serena, Chile \n\n Wisthon Haro Moya Affiliation: Departamento de Astronomía, Facultad de Ciencias, Universidad de La Serena. Av. Raul Bitran 1305, La Serena, Chile \n\n Nicolas Barrera Affiliation: Departamento de Astronomía, Facultad de Ciencias, Universidad de La Serena. Av. Raul Bitran 1305, La Serena, Chile \n\n Matias Blaña Affiliation: Vicerrectoría de Investigación y Postgrado, Universidad de La Serena, La Serena, 170000, Chile\n\n## Abstract\n\nContext. Bulge globular clusters (BGCs) are exceptional tracers of the formation and chemodynamical evolution of this oldest Galactic component. H\n\nde La Serena, La Serena, 170000, Chile\n\n## Abstract\n\nContext. Bulge globular clusters (BGCs) are exceptional tracers of the formation and chemodynamical evolution of this oldest Galactic component. However, until now, observational difficulties have prevented us from taking full advantage of these powerful Galactic archeological tools.\n\nAims. CAPOS, the bulge Cluster APOgee Survey, addresses this key topic by observing a large number of BGCs, most of which have only been poorly studied previously. We aim to obtain accurate mean values for metallicity, \\[$\\alpha$/Fe\\], and radial velocity, as well as abundances for eleven other elements. Here we present final parameters based on ASPCAP for all 18 CAPOS BGCs.\n\nMethods. We use atmospheric parameters, abundances and velocities from ASPCAP in DR17.\n\nResults. First, we carry out a stringent selection of cluster members, finding a total of 303 having spectral SNR&gt;70 and an additional 125 with lower SNR. We reinforced the finding from multiple population studies that stars with high \\[N/Fe\\] abundances show higher \\[Fe/H\\] than their lower \\[N/Fe\\] counterparts. Mg, Ca and global $\\alpha$ abundances show similar trends, while Si is well-behaved. The \\[Fe/H\\] value of these 2nd population stars is corrected to derive the mean metallicity. Mean metallicities are determined to a precision of 0.05 dex, \\[$\\alpha$/Fe\\] to 0.06 dex, and radial velocity to 3.4 km/s. No clusters show strong evidence for internal metallicity variations , including M22. Abundances for eleven other elements using only 1st population stars are calculated.\n\nradial velocity to 3.4 km/s. No clusters show strong evidence for internal metallicity variations , including M22. Abundances for eleven other elements using only 1st population stars are calculated. Our values are generally in good agreement with the literature. We developed a new chemodynamical GC classification scheme, synthesizing several recent studies. We also compile up-to-date metallicities. The BGC metallicity distribution is bimodal, with peaks near \\[Fe/H\\] = -0.45 and -1.1, with the metal-poor peak strongly dominant. The entire in situ sample, including Disk and BGCs, shows the same bimodality, while ex situ GCs are unimodal, with a peak around -1.6. Surprisingly, we find only a small and statistically insignificant difference in the mean \\[Si/Fe\\] of in and ex situ GCs. The 4 GCs with the lowest \\[Si/Fe\\] values are all ex situ, relatively young, and 3 belong to Sagittarius, but no other correlations are evident.\n\n## Key Words.\n\nStars: abundances; Galaxy: bulge; globular clusters: general\n\n## 1 Introduction\n\nUnderstanding galaxy formation and evolution is a key goal of modern astronomy. A critical target is our own Milky Way (MW) Galaxy. To piece together the physical processes involved and how they interacted requires probing witnesses to the ancient epoch of MW formation, which still survive today to bear testimony, and comparing the evidence derived from these witnesses to theoretical simulations. Globular clusters (GCs) fully fulfill the requisite attributes of ideal witnesses. They are bright (with some low-luminosity as well), numerous, inhabit all major"
+        }
+      ],
+      "respuesta": "Geisler 2025 presenta resultados finales de CAPOS para un total de 18 cúmulos.",
+      "fuentes": [
+        "geisler_2025_capos.md"
+      ]
+    }
+  }
+]

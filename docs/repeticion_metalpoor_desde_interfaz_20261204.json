@@ -1,0 +1,8 @@
+{
+  "pregunta": "dime el cumulo goublar de capos mas metla poor?",
+  "estado": 503,
+  "cuerpo": {
+    "codigo": "modelo_no_disponible",
+    "mensaje": "El modo solicitado no está disponible: se agotó la cuota diaria de embeddings; el catálogo sigue guardado. Vuelve a probar cuando se restablezca la cuota."
+  }
+}

@@ -1,0 +1,129 @@
+[
+  {
+    "id": "E-07-repeticion-1",
+    "pregunta": "¿Cada cuánto se planifican las tomas y qué filtro figura en la toma A2?",
+    "pasa": true,
+    "estado": 200,
+    "cuerpo": {
+      "evidencias": [
+        {
+          "fuente": "plan_transito.txt",
+          "fragmento": 1,
+          "extracto": "Nota simulada para probar el prototipo. No describe una observación científica real.\n\nPara ensayar una observación de tránsito se planifican tomas cada 10 minutos. Se anota la hora de cada toma. Esta práctica no confirma la detección de un planeta real."
+        },
+        {
+          "fuente": "registro_sesion.md",
+          "fragmento": 2,
+          "extracto": "# Registro de una sesión de práctica\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A1 | azul | Prueba de enfoque |\n\n# Registro de una sesión de práctica\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A2 | rojo | Cielo despejado |"
+        }
+      ],
+      "respuesta": "Para ensayar una observación de tránsito se planifican tomas cada 10 minutos (Nota simulada para probar el prototipo. No describe una observación científica real). En la toma A2 figura el filtro rojo.",
+      "fuentes": [
+        "plan_transito.txt",
+        "registro_sesion.md"
+      ]
+    }
+  },
+  {
+    "id": "E-07-repeticion-2",
+    "pregunta": "¿Cada cuánto se planifican las tomas y qué filtro figura en la toma A2?",
+    "pasa": true,
+    "estado": 200,
+    "cuerpo": {
+      "evidencias": [
+        {
+          "fuente": "plan_transito.txt",
+          "fragmento": 3,
+          "extracto": "Nota simulada para probar el prototipo. No describe una observación científica real.\n\nPara ensayar una observación de tránsito se planifican tomas cada 10 minutos. Se anota la hora de cada toma. Esta práctica no confirma la detección de un planeta real."
+        },
+        {
+          "fuente": "registro_sesion.md",
+          "fragmento": 1,
+          "extracto": "# Registro de una sesión de práctica\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A1 | azul | Prueba de enfoque |\n\n# Registro de una sesión de práctica\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A2 | rojo | Cielo despejado |"
+        },
+        {
+          "fuente": "registro_sesion.md",
+          "fragmento": 2,
+          "extracto": "# Registro de una sesión de práctica\n\nEsta tabla es inventada para probar la lectura de un archivo Markdown. No contiene mediciones astronómicas reales.\n\n# Registro de una sesión de práctica\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A1 | azul | Prueba de enfoque |\n\n# Registro de una sesión de práctica\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A2 | rojo | Cielo despejado |"
+        }
+      ],
+      "respuesta": "Para ensayar una observación de tránsito se planifican tomas cada 10 minutos (aviso: nota simulada para probar el prototipo. No describe una observación científica real). En la toma A2 figura el filtro rojo (aviso: datos simulados o de práctica; esta advertencia no anula los datos escritos: responde según la nota y declara su alcance de práctica, sin presentarlos como una medición real).",
+      "fuentes": [
+        "plan_transito.txt",
+        "registro_sesion.md"
+      ]
+    }
+  },
+  {
+    "id": "E-07-repeticion-3",
+    "pregunta": "¿Cada cuánto se planifican las tomas y qué filtro figura en la toma A2?",
+    "pasa": true,
+    "estado": 200,
+    "cuerpo": {
+      "evidencias": [
+        {
+          "fuente": "plan_transito.txt",
+          "fragmento": 1,
+          "extracto": "Nota simulada para probar el prototipo. No describe una observación científica real.\n\nPara ensayar una observación de tránsito se planifican tomas cada 10 minutos. Se anota la hora de cada toma. Esta práctica no confirma la detección de un planeta real."
+        },
+        {
+          "fuente": "registro_sesion.md",
+          "fragmento": 2,
+          "extracto": "# Registro de una sesión de práctica\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A1 | azul | Prueba de enfoque |\n\n# Registro de una sesión de práctica\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A2 | rojo | Cielo despejado |"
+        }
+      ],
+      "respuesta": "Para ensayar una observación de tránsito se planifican tomas cada 10 minutos (Nota simulada para probar el prototipo. No describe una observación científica real). El filtro que figura en la toma A2 es rojo.",
+      "fuentes": [
+        "plan_transito.txt",
+        "registro_sesion.md"
+      ]
+    }
+  },
+  {
+    "id": "E-07-otra-redaccion",
+    "pregunta": "¿Cuál es el intervalo entre tomas y qué filtro se usó en A2?",
+    "pasa": true,
+    "estado": 200,
+    "cuerpo": {
+      "evidencias": [
+        {
+          "fuente": "plan_transito.txt",
+          "fragmento": 1,
+          "extracto": "Nota simulada para probar el prototipo. No describe una observación científica real.\n\nPara ensayar una observación de tránsito se planifican tomas cada 10 minutos. Se anota la hora de cada toma. Esta práctica no confirma la detección de un planeta real."
+        },
+        {
+          "fuente": "registro_sesion.md",
+          "fragmento": 2,
+          "extracto": "# Registro de una sesión de práctica\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A1 | azul | Prueba de enfoque |\n\n# Registro de una sesión de práctica\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A2 | rojo | Cielo despejado |"
+        }
+      ],
+      "respuesta": "El intervalo entre tomas es cada 10 minutos y el filtro usado en A2 es rojo. Nota: Nota simulada para probar el prototipo. No describe una observación científica real.",
+      "fuentes": [
+        "plan_transito.txt",
+        "registro_sesion.md"
+      ]
+    }
+  },
+  {
+    "id": "dato-ausente",
+    "pregunta": "¿Cada cuánto se planifican las tomas y a qué hora se hizo A2?",
+    "pasa": true,
+    "estado": 200,
+    "cuerpo": {
+      "evidencias": [],
+      "respuesta": "No tengo información suficiente y verificada para responder esto.",
+      "fuentes": []
+    }
+  },
+  {
+    "id": "fuera-de-alcance",
+    "pregunta": "¿Por qué brilla el Sol?",
+    "pasa": true,
+    "estado": 200,
+    "cuerpo": {
+      "evidencias": [],
+      "respuesta": "No tengo información suficiente y verificada para responder esto.",
+      "fuentes": []
+    }
+  }
+]

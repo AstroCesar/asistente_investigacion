@@ -1,0 +1,131 @@
+{
+  "fecha": "2026-12-04",
+  "tipo": "consolidado_por_ultima_comprobacion; no corrida unica de20sobreultima version",
+  "revisor": "asistente; Q16/Q17 revisadas tambien por agente; pendiente validacion del autor",
+  "resumen": {
+    "PASA": 18,
+    "PARCIAL": 2
+  },
+  "resultados": [
+    {
+      "id": "Q01",
+      "estado": "PASA",
+      "motivo": "Describe los cuatro documentos con su contenido y fuentes.",
+      "evidencia": "catalogo20_20261204T212044Z/Q01.json"
+    },
+    {
+      "id": "Q02",
+      "estado": "PASA",
+      "motivo": "Distingue los dos artículos de la serie CAPOS y sus años, 2022 y 2025.",
+      "evidencia": "catalogo20_20261204T212044Z/Q02.json"
+    },
+    {
+      "id": "Q03",
+      "estado": "PASA",
+      "motivo": "Enumera los 18 objetos de la muestra de CAPOS; también funciona con otra redacción. Control aparte distingue el catálogo general de la Tabla 6.",
+      "evidencia": "controles_listas_20261204T212914Z/resultados.json#Q03"
+    },
+    {
+      "id": "Q04",
+      "estado": "PASA",
+      "motivo": "Identifica NGC 6293 y conserva -2.12 y la incertidumbre 0.08, con la fuente correcta.",
+      "evidencia": "catalogo20_20261204T212044Z/Q04.json"
+    },
+    {
+      "id": "Q05",
+      "estado": "PASA",
+      "motivo": "Distingue el resultado de CAPOS, -2.12±0.08, y el de Harris H10, -1.99±0.14, sin intercambiar sus atribuciones.",
+      "evidencia": "catalogo20_20261204T212044Z/Q05.json"
+    },
+    {
+      "id": "Q06",
+      "estado": "PASA",
+      "motivo": "Explica el sesgo de parámetros atmosféricos, la sobreestimación de Fe/H y los problemas en Mg y Ca para 2P. Los pasajes del artículo respaldan los valores aproximados de temperatura y gravedad.",
+      "evidencia": "catalogo20_20261204T212044Z/Q06.json"
+    },
+    {
+      "id": "Q07",
+      "estado": "PASA",
+      "motivo": "Recupera -0.70±0.05 y la ausencia de evidencia de dispersión intrínseca en hierro para Ton 2, según 2022.",
+      "evidencia": "catalogo20_20261204T212044Z/Q07.json"
+    },
+    {
+      "id": "Q08",
+      "estado": "PASA",
+      "motivo": "Recupera dispersión de N, estrellas enriquecidas y de primera población, y la correlación de Ce con N, respaldadas por el estudio de Ton 2.",
+      "evidencia": "catalogo20_20261204T212044Z/Q08.json"
+    },
+    {
+      "id": "Q09",
+      "estado": "PASA",
+      "motivo": "Explica la correlación de Ce y N y mantiene como probable la interpretación de enriquecimiento por estrellas AGB de baja masa.",
+      "evidencia": "catalogo20_20261204T212044Z/Q09.json"
+    },
+    {
+      "id": "Q10",
+      "estado": "PASA",
+      "motivo": "Describe órbita prógrada, tipo bulbo, radial y de alta excentricidad.",
+      "evidencia": "catalogo20_20261204T212044Z/Q10.json"
+    },
+    {
+      "id": "Q11",
+      "estado": "PASA",
+      "motivo": "Recupera metalicidad e incertidumbre e identifica la técnica del triplete de calcio y FORS2/VLT.",
+      "evidencia": "catalogo20_20261204T212044Z/Q11.json"
+    },
+    {
+      "id": "Q12",
+      "estado": "PASA",
+      "motivo": "Conserva edad 12.1 +1.0/-1.2 Gyr y distancia heliocéntrica 7.1 +1.3/-1.1 kpc, incluidas unidades y asimetría de errores.",
+      "evidencia": "catalogo20_20261204T212044Z/Q12.json"
+    },
+    {
+      "id": "Q13",
+      "estado": "PASA",
+      "motivo": "Relaciona edad, metalicidad y confinamiento orbital con el escenario in situ; lo presenta como interpretación, sin convertirlo en certeza absoluta.",
+      "evidencia": "catalogo20_20261204T212044Z/Q13.json"
+    },
+    {
+      "id": "Q14",
+      "estado": "PASA",
+      "motivo": "Distingue las medidas previas de Fernández-Trincado 2021 (-2.45±0.24) y Olivares Carvajal 2022 (-2.04±0.02), citadas en el artículo de VVV-CL001.",
+      "evidencia": "catalogo20_20261204T212044Z/Q14.json"
+    },
+    {
+      "id": "Q15",
+      "estado": "PASA",
+      "motivo": "Compara metalicidad y órbitas usando los dos estudios. Las cifras orbitales añadidas coinciden con los textos y la Tabla 5 de VVV-CL001.",
+      "evidencia": "catalogo20_20261204T212044Z/Q15.json"
+    },
+    {
+      "id": "Q16",
+      "estado": "PARCIAL",
+      "motivo": "Reúne correctamente dos fuentes y la evidencia química de Ton 2. Al describir CAPOS, usa la mayor Fe/H aparente de las estrellas 2P como evidencia de poblaciones múltiples sin aclarar el sesgo de ASPCAP que explica el artículo. Esa precisión es necesaria para evitar sugerir dispersión intrínseca de hierro.",
+      "evidencia": "catalogo20_20261204T212044Z/Q16.json"
+    },
+    {
+      "id": "Q17",
+      "estado": "PARCIAL",
+      "motivo": "Recupera los valores correctos de Ton_2 en la tabla, pero omite dex pese a solicitar unidades. Presenta Delta_R=0.34 kpc como error de distancia; el Markdown no desarrolla la definición de ese campo y debe confirmarse su significado antes de fijar esa interpretación.",
+      "evidencia": "catalogo20_20261204T212044Z/Q17.json"
+    },
+    {
+      "id": "Q18",
+      "estado": "PASA",
+      "motivo": "Presenta -0.70±0.05, -0.73±0.03 y -0.73 con error0.03 con atribución a los tres archivos.",
+      "evidencia": "controles_listas_20261204T212914Z/resultados.json#Q18"
+    },
+    {
+      "id": "Q19",
+      "estado": "PASA",
+      "motivo": "Se abstiene correctamente: Age y err Age de VVV-CL001 están vacíos en observaciones.md. No importa la edad desde el paper ni convierte un vacío en cero.",
+      "evidencia": "controles_listas_20261204T212914Z/resultados.json#Q19"
+    },
+    {
+      "id": "Q20",
+      "estado": "PASA",
+      "motivo": "Se abstiene sin inventar una abundancia de uranio que los documentos no reportan.",
+      "evidencia": "catalogo20_20261204T212044Z/Q20.json"
+    }
+  ]
+}

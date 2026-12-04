@@ -1,0 +1,4 @@
+{"etapa": "preparar_busqueda", "estado": "inicio"}
+{"etapa": "preparar_busqueda", "salida": {"accion": "contenido", "tema": "", "tipo_documento": "todos", "consultas": ["most metal-poor CAPOS globular cluster", "dime el cumulo goublar de capos mas metla poor?"], "pregunta": ""}}
+{"etapa": "vectores", "estado": "inicio"}
+{"etapa": "vectores", "error": "ClientError", "codigo": 429, "cuota_diaria": true}

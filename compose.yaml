@@ -1,0 +1,33 @@
+name: asistente-investigacion-b41
+
+services:
+  api:
+    build: .
+    image: asistente-investigacion/api:0.5-b41
+    environment:
+      API_KEY: ${API_KEY:-}
+      MODEL_NAME: ${MODEL_NAME:-gemini-3.5-flash-lite}
+      ENTORNO: ${ENTORNO:-desarrollo}
+      MODELO: ${MODELO:-simulado}
+      PERMITIR_RESPALDO: ${PERMITIR_RESPALDO:-0}
+      RAG_HABILITADO: "1"
+      RAG_DIRECTORIO: /datos_rag
+      RAG_CATALOGO: ${RAG_CATALOGO:-ensayo-b41}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - indice_rag:/datos_rag
+
+  interfaz:
+    build: ./interfaz
+    image: asistente-investigacion/interfaz:0.1-b41
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:8080:8000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  indice_rag:

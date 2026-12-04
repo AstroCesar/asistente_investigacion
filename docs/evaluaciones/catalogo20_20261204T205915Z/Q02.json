@@ -1,0 +1,27 @@
+{
+  "id": "Q02",
+  "pregunta": "¿Cuáles de los artículos cargados pertenecen a CAPOS y de qué año son?",
+  "criterio": "Identifica los artículos de la serie CAPOS de 2022 y 2025; no confunde una mención con pertenecer a la serie.",
+  "revision": "pendiente",
+  "estado": 200,
+  "cuerpo": {
+    "evidencias": [
+      {
+        "fuente": "fernandez_trincado_2022_tonantzintla_2.md",
+        "fragmento": 1,
+        "extracto": "{\"documento_id\": \"DOC-4f2ef236b7fa\", \"fuente\": \"fernandez_trincado_2022_tonantzintla_2.md\", \"titulo\": \"CAPOS: The bulge Cluster APOgee Survey III. Spectroscopic Tomography of Tonantzintla 2\", \"anio\": \"2022\", \"doi\": \"10.1051/0004-6361/202141742\", \"autores\": [\"José G. Fernández-Trincado\", \"Sandro Villanova\", \"Doug Geisler\", \"Beatriz Barbuy\", \"Dante Minniti\", \"Timothy C. Beers\", \"Szabolcs Mészáros\", \"Baitian Tang\", \"Roger E. Cohen\", \"Cristian Moni Bidin\", \"Elisa R. Garro\", \"Ian Baeza\", \"Cesar Muñoz\"], \"cantidad_autores\": 13, \"tipo\": \"articulo\"}"
+      },
+      {
+        "fuente": "geisler_2025_capos.md",
+        "fragmento": 2,
+        "extracto": "{\"documento_id\": \"DOC-5777c782a9b3\", \"fuente\": \"geisler_2025_capos.md\", \"titulo\": \"CAPOS: The bulge Cluster APOgee Survey VIII. Final ASPCAP results for all clusters\", \"anio\": \"2025\", \"doi\": \"10.1051/0004-6361/202554923\", \"autores\": [\"Doug Geisler\", \"Cesar Muñoz\", \"Sandro Villanova\", \"Roger E. Cohen\", \"Dante Minniti\", \"Antonela Monachesi\", \"Steven R. Majewski\", \"Andrea Kunder\", \"Beatriz Barbuy\", \"Katia Cunha\", \"Verne Smith\", \"Carolina Montecinos\", \"Wisthon Haro Moya\", \"Nicolas Barrera\", \"Matias Blaña\"], \"cantidad_autores\": 15, \"tipo\": \"articulo\"}"
+      }
+    ],
+    "respuesta": "Los artículos cargados que pertenecen a CAPOS son \"CAPOS: The bulge Cluster APOgee Survey III. Spectroscopic Tomography of Tonantzintla 2\", del año 2022, y \"CAPOS: The bulge Cluster APOgee Survey VIII. Final ASPCAP results for all clusters\", del año 2025.",
+    "fuentes": [
+      "fernandez_trincado_2022_tonantzintla_2.md",
+      "geisler_2025_capos.md"
+    ]
+  },
+  "segundos": 5.2
+}
