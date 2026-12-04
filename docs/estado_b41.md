@@ -1,5 +1,7 @@
 # Estado del Bloque 41 en la revisión local
 
-La tercera medición del RAG integrado dio 14/14 escenarios y las pruebas locales dieron 201 aprobadas y 3 omitidas. Todavía falta generar y comprobar el registro sobre un commit local, con dos corridas independientes.
+La ejecución registrada sobre el commit local `50dc619` cumplió 14/14 escenarios en cada una de dos corridas HTTP independientes. El verificador de ejecución dio 5/5 y la batería aislada dio 201 pruebas aprobadas y 3 omitidas.
 
-El estado detallado está en [la revisión del cierre](revision_cierre_b41.md). La descripción anterior de esta etapa se conserva en [el histórico](historico/pre_cierre_estado_b41.md). No se publicó esta revisión ni se considera hecha la lectura del nuevo registro por un compañero.
+Las notas manuales identifican el RAG y el proveedor reales, las dos fuentes simuladas y el respaldo desactivado. Los detalles están en [el registro](registro_ejecucion.md) y [la revisión del cierre](revision_cierre_b41.md).
+
+La lectura de este nuevo registro por otra persona queda pendiente. También corresponde repetir la evaluación científica antes de promover la nueva selección de fuentes al catálogo de papers. No se publicó esta revisión.

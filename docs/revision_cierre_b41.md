@@ -1,40 +1,50 @@
-# Revisión local del cierre del Bloque 41
+# Revisión local del Bloque 41
 
-Estado: en preparación. No equivale a una entrega aprobada.
+Estado: **comprobaciones técnicas completas en esta copia**. La lectura del nuevo registro por otra persona y la promoción al proyecto principal quedan pendientes. No se publicó nada.
 
-Esta carpeta reúne una copia del proyecto y la integración del laboratorio RAG. El proyecto original y el laboratorio se conservaron. El repositorio de esta revisión se inició sin remoto: no se publicará con estos comandos.
+## Qué se comprobó
 
-## Cambios que se están comprobando
-
-| Cambio | Motivo | Comprobación prevista |
+| Requisito | Resultado real | Evidencia |
 |---|---|---|
-| Dependencias de Chroma y Google en la imagen | El Dockerfile anterior solo instalaba la API de práctica | Construcción y arranque con modo real |
-| Volumen persistente y catálogo de ensayo separado | Los escenarios no deben mezclarse con los papers | Salud, carga y fuentes de los 14 escenarios |
-| Generador compatible con modo real | Antes rechazaba el modo y declaraba carga temporal | Pruebas unitarias y tabla de componentes medida |
-| Notas manuales nuevas | Las anteriores describían otro código y otra ejecución | Relectura después de generar, fuera de AUTO |
-| Bitácora conservada y ampliada con evidencia | No se debe presentar el resultado anterior como si perteneciera al RAG actual | Medición nueva con las expectativas originales |
-| Código guardado antes de registrar | El hash debe identificar la versión realmente ejecutada | REG-3, sin ignorar cambios de código |
+| Recorrido completo y repetible | 14/14 en cada una de dos corridas; EJE 5/5 | `docs/evidencia_b41/medicion_cierre.md` |
+| Código fijado antes de medir | Commit local `50dc619`, sin cambios al comenzar | `docs/registro_ejecucion.md`, REG-3 |
+| Registro generado | Fecha, código, imágenes, componentes y cifras medidos por el script | Zona AUTO del registro |
+| Notas manuales actuales | Tres secciones completadas; la zona automática se conservó intacta | Debajo de AUTO:FIN |
+| Verificador del registro | REG 6/6 | Comprobación local tras escribir las notas |
+| Casos negativos del registro | Pruebas sobre repositorios temporales: plantilla sin completar, código cambiado incluso con commit, cifras alteradas, estado sin confirmar y texto con forma de secreto | `tests/test_verificar_registro.py` |
+| Pruebas locales | 201 aprobadas, 3 omitidas; ninguna fallida | Medición del generador |
+| Dockerfiles | 7/7 en cada servicio | Verificación previa al registro |
+| Secretos | 5/5 para cada imagen y archivos de la copia | Control previo al commit local |
+| Control de entrega anterior | ENT 7/7 | Su verificación cruzada corresponde al despliegue anterior; no acredita la lectura del nuevo registro |
+| Persistencia | Ambos documentos conservaron ID, fuente y fragmentos tras reiniciar la API | `docs/evidencia_b41/persistencia_cierre.md` |
+| Original conservado | 207 archivos coinciden con el respaldo previo | `docs/evidencia_b41/integridad_original.md` |
+| Código de la imagen | Los 10 archivos del servicio coinciden con esta copia | `docs/evidencia_b41/imagen_y_codigo.md` |
 
-Los archivos científicos del catálogo de ejemplo se conservan en `datos/catalogo_ejemplo/`, fuera de la imagen. La corrida de cierre usará las notas de `docs/datos_prueba/`. La revisión científica de esos papers es evidencia adicional y no sustituye a los escenarios del curso.
+## Cambios incorporados en esta copia
 
-No se cambiarán las expectativas de los escenarios ni se editará a mano su zona automática. Los resultados fallidos se conservarán si aparecen. Las revisiones de agentes son apoyo técnico; no se registrarán como una lectura de un compañero humano.
+1. **RAG dentro de la composición.** La imagen instala las dependencias de Google y Chroma y usa un volumen persistente. El catálogo `ensayo-b41` contiene las dos notas del curso. Los papers se conservan aparte, en `datos/catalogo_ejemplo/`; no se mezclaron con este ensayo.
+2. **Selección de fuentes.** El diagnóstico de la pregunta compuesta mostró que el plan del modelo proponía únicamente `plan_transito.txt` como fuente exclusiva. La persona no había excluido la tabla que contiene el filtro. Se corrigió `servicio/recuperacion.py`: sin menciones del usuario que delimiten documentos o años, la propuesta del modelo no reduce el catálogo. Las menciones explícitas conservan su selección. Esto no reúne catálogos separados.
+3. **Pruebas de esa corrección.** Dos pruebas nuevas comprueban una restricción equivocada del plan y una pregunta de dos partes con otros nombres y valores. No se añadieron respuestas especiales para A2 ni para diez minutos.
+4. **Generador del registro.** Reconoce el modo real, declara la carga persistente y distingue datos simulados de componentes reales. Las notas iniciales quedan por completar hasta que se escriben para la ejecución concreta. Las pruebas aisladas no reciben la clave ni el modo real del proceso que registra.
+5. **Medición compartida.** El verificador hace dos corridas HTTP independientes. La primera alimenta también la tabla del registro; la segunda comprueba los criterios y fuentes de nuevo. Esto evita ejecutar una misma batería por cuatro caminos. No hay caché de respuestas ni se exige prosa idéntica a un modelo real.
+6. **Pausa explícita.** Se puede espaciar cada escenario entre 0 y 30 segundos. Esta medición usó cinco. La pausa no cuenta como latencia HTTP ni convierte un rechazo en una respuesta aprobada.
+7. **Documentación.** El README de esta copia describe el modo real, las direcciones y la configuración. Se conservaron el README y los registros anteriores en `docs/historico/`. La guía explica cómo preparar, cargar, comprobar y volver a abrir un catálogo. Se corrigió el comentario del ejemplo de configuración: el modo real sin clave declara un error, mientras que el simulado puede arrancar sin ella.
+8. **Respaldo y separación.** Se trabajó en un repositorio local propio sin remoto. El original y el laboratorio científico se conservaron. Además del respaldo del código, se archivó el volumen del ensayo con la API detenida para evitar copiarlo mientras escribía.
 
-Quedan por ejecutar las comprobaciones, generar el registro y completar esta revisión con las cifras reales. La segunda lectura del registro por otra persona quedará pendiente hasta que exista esa lectura.
+## Mediciones que se conservaron
 
-## Comprobaciones previas al registro
+La primera corrida real dio 10/14 y la segunda 12/14. Sus archivos completos siguen en `docs/evidencia_b41/`. La aclaración sobre notas simuladas y la pausa se probaron juntas; no se atribuye su efecto únicamente al prompt.
 
-Los 199 tests locales pasaron y tres contratos de modo real quedaron omitidos porque las pruebas unitarias no reciben la clave. Los dos Dockerfiles dieron 7/7; el escaneo de archivos, Git e imágenes dio 5/5 por imagen. La comprobación de entrega anterior dio 6/7 durante la preparación: faltaba el archivo de medición que todavía debe generar el registro. No se creó una evidencia ficticia para hacer pasar ese control.
+El diagnóstico posterior localizó la selección incompleta de fuentes. Cambiando esa selección, la tercera corrida dio 14/14. Después se fijó el código y el generador hizo otras dos corridas independientes: ambas dieron 14/14 y el verificador 5/5. La bitácora conserva la preparación anterior al commit; el registro describe la medición posterior.
 
-La primera corrida real del cierre dio 10/14. E-02 y E-06 se abstuvieron; E-07 y E-08 devolvieron 503 durante rechazos 429 del proveedor. Se conservó en `docs/evidencia_b41/primera_medicion_cierre.json`. El diagnóstico posterior encontró el filtro en el contexto y lo respondió correctamente, por lo que esa disponibilidad puntual no reemplaza la corrida fallida.
+Los errores de cuota de una corrida previa se conservaron como disponibilidad del proveedor. En las dos corridas finales no hubo respuestas HTTP 503. Sus resultados completos permiten revisar las respuestas y las fuentes, además de las cifras.
 
-Se aclaró que una nota simulada permite contestar qué figura en ella y se agregó una pausa configurable entre escenarios. Los cambios se miden juntos: no se atribuirá una mejora exclusivamente al prompt sin un ensayo que lo aísle.
+## Límites y siguiente revisión
 
-El verificador conserva dos corridas HTTP independientes y usa la primera también para comprobar los casos y generar la tabla. Esto evita repetirla por otros dos caminos. Las pruebas aisladas verifican que la segunda llamada sea independiente y que el generador rechace una medición ausente o incompatible con el resumen. No se utiliza caché de respuestas para probar repetibilidad.
+La corrida de cierre usa datos inventados del curso y componentes RAG reales. No hubo respaldo activo. Las tres pruebas omitidas son contratos de modo real que no reciben la clave en la batería aislada; el recorrido HTTP sí consultó al proveedor.
 
-## Hallazgo en la selección de fuentes
+Falta que otra persona lea este registro sin ayuda e identifique qué fue real, qué fue simulado y qué no se comprobó. No se registra como realizada esa lectura ni se reemplaza por la verificación anterior del Bloque 38.
 
-La segunda medición dio 12/14. El diagnóstico de la pregunta compuesta mostró que el plan del modelo proponía únicamente `plan_transito.txt` y marcaba la consulta como exclusiva. La persona no había excluido `registro_sesion.md`, que contiene el filtro. El generador recibió solo el intervalo y se abstuvo al faltar la otra parte. El diagnóstico se conserva en `docs/evidencia_b41/diagnostico_compuesta.jsonl`.
+El cambio de selección puede afectar las preguntas científicas, por lo que corresponde repetir la evaluación de los tres papers y la tabla antes de promover esta revisión al trabajo principal. Los resultados anteriores no se presentan como una medición de esta versión. Las estadísticas nuevas sobre tablas, el historial de conversación y el selector visual de catálogos siguen fuera de este cierre.
 
-Se corrigió `servicio/recuperacion.py`: cuando la pregunta no menciona documentos o años que delimiten las fuentes, la propuesta del modelo no reduce el catálogo. Las menciones explícitas siguen usando su selección; los catálogos separados siguen aislados. Esto aumenta los candidatos de una consulta abierta y requiere repetir también la evaluación científica antes de atribuirle una mejora en papers.
-
-Dos pruebas nuevas comprueban una restricción equivocada del plan y que una pregunta de dos partes reciba ambas fuentes, con datos distintos de los escenarios. La batería local dio 201 pruebas aprobadas y 3 omitidas. La tercera corrida HTTP dio 14/14. Se conserva completa en `docs/evidencia_b41/tercera_medicion_cierre.json`; falta comprobar dos corridas independientes al registrar el código fijado.
+No se hizo push, no se configuró un remoto y no se considera presentada una actividad. El siguiente bloque del curso es el 42, con casos válidos, inválidos y de borde.
