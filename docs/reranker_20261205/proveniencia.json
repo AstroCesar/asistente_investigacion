@@ -1,0 +1,27 @@
+{
+  "codigo_base": "48df5b7",
+  "imagen_runtime": "sha256:14cf1085f818e73a95ce79069c6d1a8b128feba9e2660e88490961b2835e26fd",
+  "cpu_limite": 4,
+  "memoria_limite_gib": 2,
+  "red_contenedor": "none",
+  "modelo_sha256_zip": "2c8ae5542f1538e355e9f295d349fc030b5cf7d398c8728c362f0e5129776971",
+  "entradas": {
+    "traza_problema.json": "ff15c3fcf3ee78859e23d5e2b7746be35197a7ede73dc21107af2a18b9061de4",
+    "traza_control.json": "552b4470383204e336e06a55cef9775cabe4132abd9980169e5acf475325e445",
+    "ventanas_documentos.json": "18ad02228592a19c0921370261c1f23a29054e7af31c3e994fe442abd797c468"
+  },
+  "decision": "No integrar: pierde cobertura de evidencia frente al metodo actual.",
+  "codigo_experimento_medicion_ventanas": {
+    "experimentos\\reranker\\comparar.py": "528ac4775aa12e9eb5de80a7668e7446a8f3baeddc69d8fd4c7adc5ef0863097",
+    "experimentos\\reranker\\descargar_modelo.py": "feed084525fb7e7481c8ee92627e7c70c5d0a8ba930692efcc4dde4e300e1e5b",
+    "experimentos\\reranker\\exportar_ventanas.py": "c874df5ef324038c8187f19526b8108d4b6aeb910b846f56630ef577368896f3",
+    "experimentos\\reranker\\casos.json": "87acb669b4a1a154b449dbd51615b7e6397865193991feb54b9dd93fbcf08fa6"
+  },
+  "codigo_experimento": {
+    "experimentos\\reranker\\comparar.py": "e71ea970917095123bad5a8492effed35a87b8b2569eca3651659910548f512c",
+    "experimentos\\reranker\\descargar_modelo.py": "feed084525fb7e7481c8ee92627e7c70c5d0a8ba930692efcc4dde4e300e1e5b",
+    "experimentos\\reranker\\exportar_ventanas.py": "c874df5ef324038c8187f19526b8108d4b6aeb910b846f56630ef577368896f3",
+    "experimentos\\reranker\\casos.json": "87acb669b4a1a154b449dbd51615b7e6397865193991feb54b9dd93fbcf08fa6"
+  },
+  "verificacion_final": "Puntuaciones identicas para los 120 candidatos; relleno obtenido del vocabulario, id 0 y simbolo [PAD]. Verificador de secretos sin cambios, 5/5."
+}

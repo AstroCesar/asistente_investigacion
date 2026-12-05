@@ -1,0 +1,1167 @@
+{
+  "modelo": {
+    "modelo": "ms-marco-MultiBERT-L-12",
+    "sha256_onnx": "ff24c4abf96a982ce24b021bab80d9d8a1c3c2ba6926fb41e372a9be1d8cba9b",
+    "tokenizador": {
+      "vocab_json": 30522,
+      "vocab_modelo": 105879,
+      "reconstruido": true,
+      "mapeo_verificado_con_vocab": true
+    },
+    "carga_ms": 1981,
+    "versiones": {
+      "onnxruntime": "1.32.0",
+      "tokenizers": "0.23.3",
+      "numpy": "2.4.6"
+    }
+  },
+  "casos": [
+    {
+      "id": "pregunta_con_casos_y_limites",
+      "pregunta": "De los cúmulos mencionados en los papers, ¿cuáles tienen evidencia débil o ninguna detección de poblaciones múltiples? Explica por qué y distingue eso de demostrar que no las tienen.",
+      "traza": "9c639083d412444ab355ef264f288fc2",
+      "sha256_traza": "ff15c3fcf3ee78859e23d5e2b7746be35197a7ede73dc21107af2a18b9061de4",
+      "candidatos": 60,
+      "seleccionados": 20,
+      "medida_reranker": {
+        "duracion_ms": 5983,
+        "puntuaciones": [
+          {
+            "id": "DOC-5777c782a9b3:129",
+            "score": 0.34628942608833313,
+            "tokens_originales": 492,
+            "recortado_a_512": false
+          },
+          {
+            "id": "DOC-5777c782a9b3:4",
+            "score": 0.10856732726097107,
+            "tokens_originales": 475,
+            "recortado_a_512": false
+          },
+          {
+            "id": "DOC-5777c782a9b3:5",
+            "score": 0.02889770269393921,
+            "tokens_originales": 494,
+            "recortado_a_512": false
+          },
+          {
+            "id": "DOC-a5b4c15f898e:0",
+            "score": 0.01718497835099697,
+            "tokens_originales": 313,
+            "recortado_a_512": false
+          },
+          {
+            "id": "DOC-5777c782a9b3:231",
+            "score": 0.016111845150589943,
+            "tokens_originales": 619,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-a5b4c15f898e:2",
+            "score": 0.011893700808286667,
+            "tokens_originales": 85,
+            "recortado_a_512": false
+          },
+          {
+            "id": "DOC-5777c782a9b3:102",
+            "score": 0.011457137763500214,
+            "tokens_originales": 496,
+            "recortado_a_512": false
+          },
+          {
+            "id": "DOC-a5b4c15f898e:62",
+            "score": 0.0100863017141819,
+            "tokens_originales": 968,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-a5b4c15f898e:68",
+            "score": 0.009928788989782333,
+            "tokens_originales": 936,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-a5b4c15f898e:107",
+            "score": 0.009039309807121754,
+            "tokens_originales": 932,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-5777c782a9b3:169",
+            "score": 0.00824052281677723,
+            "tokens_originales": 500,
+            "recortado_a_512": false
+          },
+          {
+            "id": "DOC-a5b4c15f898e:48",
+            "score": 0.007942854426801205,
+            "tokens_originales": 968,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-a5b4c15f898e:4",
+            "score": 0.007815467193722725,
+            "tokens_originales": 85,
+            "recortado_a_512": false
+          },
+          {
+            "id": "DOC-a5b4c15f898e:15",
+            "score": 0.007119082845747471,
+            "tokens_originales": 873,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:5",
+            "score": 0.006965685170143843,
+            "tokens_originales": 729,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-a5b4c15f898e:141",
+            "score": 0.006943143904209137,
+            "tokens_originales": 979,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-5777c782a9b3:79",
+            "score": 0.006351623684167862,
+            "tokens_originales": 444,
+            "recortado_a_512": false
+          },
+          {
+            "id": "DOC-a5b4c15f898e:174",
+            "score": 0.006299309898167849,
+            "tokens_originales": 1279,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-a5b4c15f898e:190",
+            "score": 0.005999789573252201,
+            "tokens_originales": 812,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-caa11d436d9a:106",
+            "score": 0.005833046976476908,
+            "tokens_originales": 781,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-5777c782a9b3:59",
+            "score": 0.005831398535519838,
+            "tokens_originales": 157,
+            "recortado_a_512": false
+          },
+          {
+            "id": "DOC-caa11d436d9a:107",
+            "score": 0.004960894584655762,
+            "tokens_originales": 767,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-5777c782a9b3:80",
+            "score": 0.004885558970272541,
+            "tokens_originales": 568,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-5777c782a9b3:247",
+            "score": 0.004424473736435175,
+            "tokens_originales": 759,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-5777c782a9b3:173",
+            "score": 0.004188289400190115,
+            "tokens_originales": 563,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-5777c782a9b3:229",
+            "score": 0.004144318401813507,
+            "tokens_originales": 573,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-5777c782a9b3:84",
+            "score": 0.003982102032750845,
+            "tokens_originales": 537,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-5777c782a9b3:7",
+            "score": 0.003478578059002757,
+            "tokens_originales": 489,
+            "recortado_a_512": false
+          },
+          {
+            "id": "DOC-caa11d436d9a:104",
+            "score": 0.003073481610044837,
+            "tokens_originales": 911,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-5777c782a9b3:249",
+            "score": 0.0029616355895996094,
+            "tokens_originales": 566,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-caa11d436d9a:100",
+            "score": 0.0028398402500897646,
+            "tokens_originales": 744,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-5777c782a9b3:223",
+            "score": 0.0026367022655904293,
+            "tokens_originales": 536,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:106",
+            "score": 0.002595301950350404,
+            "tokens_originales": 261,
+            "recortado_a_512": false
+          },
+          {
+            "id": "DOC-caa11d436d9a:48",
+            "score": 0.002497402485460043,
+            "tokens_originales": 606,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-caa11d436d9a:95",
+            "score": 0.00248150248080492,
+            "tokens_originales": 689,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:6",
+            "score": 0.0024488812778145075,
+            "tokens_originales": 810,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:94",
+            "score": 0.0020787904504686594,
+            "tokens_originales": 672,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:9",
+            "score": 0.0020453077740967274,
+            "tokens_originales": 578,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:7",
+            "score": 0.0018025794997811317,
+            "tokens_originales": 693,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:3",
+            "score": 0.001709385891444981,
+            "tokens_originales": 472,
+            "recortado_a_512": false
+          },
+          {
+            "id": "DOC-5777c782a9b3:13",
+            "score": 0.0017040076199918985,
+            "tokens_originales": 492,
+            "recortado_a_512": false
+          },
+          {
+            "id": "DOC-5777c782a9b3:14",
+            "score": 0.001656592939980328,
+            "tokens_originales": 507,
+            "recortado_a_512": false
+          },
+          {
+            "id": "DOC-caa11d436d9a:135",
+            "score": 0.0016266892198473215,
+            "tokens_originales": 571,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-caa11d436d9a:90",
+            "score": 0.001547407009638846,
+            "tokens_originales": 780,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-caa11d436d9a:56",
+            "score": 0.0013123125536367297,
+            "tokens_originales": 683,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-caa11d436d9a:15",
+            "score": 0.0012696207268163562,
+            "tokens_originales": 608,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-caa11d436d9a:57",
+            "score": 0.001152140088379383,
+            "tokens_originales": 493,
+            "recortado_a_512": false
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:8",
+            "score": 0.0011320249177515507,
+            "tokens_originales": 709,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-caa11d436d9a:47",
+            "score": 0.0009979568421840668,
+            "tokens_originales": 677,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-caa11d436d9a:25",
+            "score": 0.000979472417384386,
+            "tokens_originales": 612,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:61",
+            "score": 0.0008372263400815427,
+            "tokens_originales": 714,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:0",
+            "score": 0.0007996457279659808,
+            "tokens_originales": 670,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-caa11d436d9a:141",
+            "score": 0.000745385535992682,
+            "tokens_originales": 582,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-a5b4c15f898e:5",
+            "score": 0.0007088666316121817,
+            "tokens_originales": 79,
+            "recortado_a_512": false
+          },
+          {
+            "id": "DOC-a5b4c15f898e:113",
+            "score": 0.000571594515349716,
+            "tokens_originales": 957,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-a5b4c15f898e:81",
+            "score": 0.0005635968991555274,
+            "tokens_originales": 938,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:87",
+            "score": 0.0004805770586244762,
+            "tokens_originales": 656,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-caa11d436d9a:11",
+            "score": 0.00047496132901869714,
+            "tokens_originales": 513,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:24",
+            "score": 0.00045222125481814146,
+            "tokens_originales": 2707,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-caa11d436d9a:118",
+            "score": 0.00010523330274736509,
+            "tokens_originales": 752,
+            "recortado_a_512": true
+          }
+        ],
+        "pares_recortados": 43
+      },
+      "metodos": {
+        "produccion_capturada": {
+          "ids": [
+            "DOC-4f2ef236b7fa:9",
+            "DOC-5777c782a9b3:129",
+            "DOC-caa11d436d9a:15",
+            "DOC-a5b4c15f898e:174",
+            "DOC-4f2ef236b7fa:7",
+            "DOC-5777c782a9b3:229",
+            "DOC-caa11d436d9a:57",
+            "DOC-a5b4c15f898e:0",
+            "DOC-4f2ef236b7fa:87",
+            "DOC-5777c782a9b3:249",
+            "DOC-caa11d436d9a:11",
+            "DOC-4f2ef236b7fa:0",
+            "DOC-5777c782a9b3:84",
+            "DOC-caa11d436d9a:90",
+            "DOC-4f2ef236b7fa:61",
+            "DOC-5777c782a9b3:102",
+            "DOC-caa11d436d9a:47",
+            "DOC-4f2ef236b7fa:3",
+            "DOC-5777c782a9b3:231",
+            "DOC-caa11d436d9a:95"
+          ],
+          "fuentes": {
+            "fernandez_trincado_2022_tonantzintla_2.md": 6,
+            "geisler_2025_capos.md": 6,
+            "haro_moya_2026_vvv_cl001.md": 6,
+            "observaciones.md": 2
+          },
+          "cobertura": {
+            "cumplidos": 3,
+            "total": 3,
+            "criterios": [
+              {
+                "criterio": "excepcion_NGC6717",
+                "encontrado": true,
+                "pasajes": [
+                  2
+                ]
+              },
+              {
+                "criterio": "muestra_NGC6717",
+                "encontrado": true,
+                "pasajes": [
+                  16
+                ]
+              },
+              {
+                "criterio": "Ruprecht106",
+                "encontrado": true,
+                "pasajes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "cobertura_top5": {
+            "cumplidos": 1,
+            "total": 3,
+            "criterios": [
+              {
+                "criterio": "excepcion_NGC6717",
+                "encontrado": true,
+                "pasajes": [
+                  2
+                ]
+              },
+              {
+                "criterio": "muestra_NGC6717",
+                "encontrado": false,
+                "pasajes": []
+              },
+              {
+                "criterio": "Ruprecht106",
+                "encontrado": false,
+                "pasajes": []
+              }
+            ]
+          }
+        },
+        "actual_mismo_pool": {
+          "ids": [
+            "DOC-4f2ef236b7fa:9",
+            "DOC-5777c782a9b3:129",
+            "DOC-caa11d436d9a:15",
+            "DOC-a5b4c15f898e:174",
+            "DOC-4f2ef236b7fa:7",
+            "DOC-5777c782a9b3:229",
+            "DOC-caa11d436d9a:57",
+            "DOC-a5b4c15f898e:0",
+            "DOC-4f2ef236b7fa:24",
+            "DOC-5777c782a9b3:249",
+            "DOC-caa11d436d9a:11",
+            "DOC-4f2ef236b7fa:87",
+            "DOC-5777c782a9b3:84",
+            "DOC-caa11d436d9a:90",
+            "DOC-4f2ef236b7fa:0",
+            "DOC-5777c782a9b3:102",
+            "DOC-caa11d436d9a:47",
+            "DOC-4f2ef236b7fa:61",
+            "DOC-5777c782a9b3:231",
+            "DOC-caa11d436d9a:95"
+          ],
+          "fuentes": {
+            "fernandez_trincado_2022_tonantzintla_2.md": 6,
+            "geisler_2025_capos.md": 6,
+            "haro_moya_2026_vvv_cl001.md": 6,
+            "observaciones.md": 2
+          },
+          "cobertura": {
+            "cumplidos": 3,
+            "total": 3,
+            "criterios": [
+              {
+                "criterio": "excepcion_NGC6717",
+                "encontrado": true,
+                "pasajes": [
+                  2
+                ]
+              },
+              {
+                "criterio": "muestra_NGC6717",
+                "encontrado": true,
+                "pasajes": [
+                  16
+                ]
+              },
+              {
+                "criterio": "Ruprecht106",
+                "encontrado": true,
+                "pasajes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "cobertura_top5": {
+            "cumplidos": 1,
+            "total": 3,
+            "criterios": [
+              {
+                "criterio": "excepcion_NGC6717",
+                "encontrado": true,
+                "pasajes": [
+                  2
+                ]
+              },
+              {
+                "criterio": "muestra_NGC6717",
+                "encontrado": false,
+                "pasajes": []
+              },
+              {
+                "criterio": "Ruprecht106",
+                "encontrado": false,
+                "pasajes": []
+              }
+            ]
+          }
+        },
+        "reranker_mismo_pool": {
+          "ids": [
+            "DOC-5777c782a9b3:129",
+            "DOC-5777c782a9b3:4",
+            "DOC-5777c782a9b3:5",
+            "DOC-a5b4c15f898e:0",
+            "DOC-5777c782a9b3:231",
+            "DOC-a5b4c15f898e:2",
+            "DOC-5777c782a9b3:102",
+            "DOC-a5b4c15f898e:62",
+            "DOC-a5b4c15f898e:68",
+            "DOC-a5b4c15f898e:107",
+            "DOC-5777c782a9b3:169",
+            "DOC-a5b4c15f898e:48",
+            "DOC-a5b4c15f898e:4",
+            "DOC-a5b4c15f898e:15",
+            "DOC-4f2ef236b7fa:5",
+            "DOC-a5b4c15f898e:141",
+            "DOC-5777c782a9b3:79",
+            "DOC-a5b4c15f898e:174",
+            "DOC-a5b4c15f898e:190",
+            "DOC-caa11d436d9a:106"
+          ],
+          "fuentes": {
+            "geisler_2025_capos.md": 7,
+            "observaciones.md": 11,
+            "fernandez_trincado_2022_tonantzintla_2.md": 1,
+            "haro_moya_2026_vvv_cl001.md": 1
+          },
+          "cobertura": {
+            "cumplidos": 2,
+            "total": 3,
+            "criterios": [
+              {
+                "criterio": "excepcion_NGC6717",
+                "encontrado": true,
+                "pasajes": [
+                  1
+                ]
+              },
+              {
+                "criterio": "muestra_NGC6717",
+                "encontrado": true,
+                "pasajes": [
+                  6
+                ]
+              },
+              {
+                "criterio": "Ruprecht106",
+                "encontrado": false,
+                "pasajes": []
+              }
+            ]
+          },
+          "cobertura_top5": {
+            "cumplidos": 1,
+            "total": 3,
+            "criterios": [
+              {
+                "criterio": "excepcion_NGC6717",
+                "encontrado": true,
+                "pasajes": [
+                  1
+                ]
+              },
+              {
+                "criterio": "muestra_NGC6717",
+                "encontrado": false,
+                "pasajes": []
+              },
+              {
+                "criterio": "Ruprecht106",
+                "encontrado": false,
+                "pasajes": []
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "dato_y_metodo_de_control",
+      "pregunta": "En el artículo de 2022 sobre Tonantzintla 2, ¿qué metalicidad e incertidumbre se obtuvieron y con qué técnica?",
+      "traza": "40bd2c002acd4015a1f3211c4d027bf6",
+      "sha256_traza": "552b4470383204e336e06a55cef9775cabe4132abd9980169e5acf475325e445",
+      "candidatos": 60,
+      "seleccionados": 5,
+      "medida_reranker": {
+        "duracion_ms": 6260,
+        "puntuaciones": [
+          {
+            "id": "DOC-4f2ef236b7fa:3",
+            "score": 0.9990057349205017,
+            "tokens_originales": 465,
+            "recortado_a_512": false
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:93",
+            "score": 0.9989700317382812,
+            "tokens_originales": 644,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:57",
+            "score": 0.9989439845085144,
+            "tokens_originales": 567,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:17",
+            "score": 0.9987940788269043,
+            "tokens_originales": 553,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:52",
+            "score": 0.9986604452133179,
+            "tokens_originales": 664,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:61",
+            "score": 0.9986414313316345,
+            "tokens_originales": 707,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:90",
+            "score": 0.9986400008201599,
+            "tokens_originales": 608,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:9",
+            "score": 0.9985877275466919,
+            "tokens_originales": 571,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:96",
+            "score": 0.9985840320587158,
+            "tokens_originales": 550,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:56",
+            "score": 0.9984773993492126,
+            "tokens_originales": 649,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:62",
+            "score": 0.9984666109085083,
+            "tokens_originales": 639,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:94",
+            "score": 0.998464822769165,
+            "tokens_originales": 665,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:63",
+            "score": 0.9981639981269836,
+            "tokens_originales": 667,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:53",
+            "score": 0.9981465339660645,
+            "tokens_originales": 591,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:50",
+            "score": 0.9980900883674622,
+            "tokens_originales": 715,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:88",
+            "score": 0.9980360865592957,
+            "tokens_originales": 685,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:21",
+            "score": 0.9979255199432373,
+            "tokens_originales": 621,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:87",
+            "score": 0.9978170394897461,
+            "tokens_originales": 649,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:4",
+            "score": 0.9977608919143677,
+            "tokens_originales": 510,
+            "recortado_a_512": false
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:59",
+            "score": 0.9976907968521118,
+            "tokens_originales": 717,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:95",
+            "score": 0.997620165348053,
+            "tokens_originales": 730,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:91",
+            "score": 0.9975568056106567,
+            "tokens_originales": 682,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:55",
+            "score": 0.9975202679634094,
+            "tokens_originales": 738,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:8",
+            "score": 0.9972992539405823,
+            "tokens_originales": 702,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:15",
+            "score": 0.997186005115509,
+            "tokens_originales": 639,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:10",
+            "score": 0.9971663355827332,
+            "tokens_originales": 713,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:85",
+            "score": 0.9971174001693726,
+            "tokens_originales": 583,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:60",
+            "score": 0.9970247149467468,
+            "tokens_originales": 700,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:12",
+            "score": 0.9967799782752991,
+            "tokens_originales": 605,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:58",
+            "score": 0.9967603087425232,
+            "tokens_originales": 638,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:89",
+            "score": 0.9966409206390381,
+            "tokens_originales": 658,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:19",
+            "score": 0.9965572357177734,
+            "tokens_originales": 656,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:13",
+            "score": 0.9965247511863708,
+            "tokens_originales": 632,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:51",
+            "score": 0.9963035583496094,
+            "tokens_originales": 672,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:22",
+            "score": 0.9962561130523682,
+            "tokens_originales": 669,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:14",
+            "score": 0.9958386421203613,
+            "tokens_originales": 743,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:64",
+            "score": 0.9951687455177307,
+            "tokens_originales": 631,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:11",
+            "score": 0.9949213862419128,
+            "tokens_originales": 690,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:23",
+            "score": 0.994676947593689,
+            "tokens_originales": 285,
+            "recortado_a_512": false
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:18",
+            "score": 0.9941814541816711,
+            "tokens_originales": 539,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:86",
+            "score": 0.9939364790916443,
+            "tokens_originales": 667,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:54",
+            "score": 0.9930644631385803,
+            "tokens_originales": 832,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:98",
+            "score": 0.9926637411117554,
+            "tokens_originales": 534,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:92",
+            "score": 0.9908555746078491,
+            "tokens_originales": 694,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:20",
+            "score": 0.9894214868545532,
+            "tokens_originales": 694,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:16",
+            "score": 0.9884711503982544,
+            "tokens_originales": 647,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:7",
+            "score": 0.9863418936729431,
+            "tokens_originales": 686,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:105",
+            "score": 0.9827741384506226,
+            "tokens_originales": 748,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:99",
+            "score": 0.9813257455825806,
+            "tokens_originales": 743,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:0",
+            "score": 0.9802733659744263,
+            "tokens_originales": 663,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:24",
+            "score": 0.9771994948387146,
+            "tokens_originales": 2700,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:6",
+            "score": 0.9758749008178711,
+            "tokens_originales": 803,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:104",
+            "score": 0.9726912379264832,
+            "tokens_originales": 740,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:101",
+            "score": 0.9553146958351135,
+            "tokens_originales": 727,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:103",
+            "score": 0.862350344657898,
+            "tokens_originales": 728,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:106",
+            "score": 0.8038605451583862,
+            "tokens_originales": 254,
+            "recortado_a_512": false
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:102",
+            "score": 0.779254674911499,
+            "tokens_originales": 747,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:66",
+            "score": 0.7529284954071045,
+            "tokens_originales": 1896,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:1",
+            "score": 0.6576862335205078,
+            "tokens_originales": 513,
+            "recortado_a_512": true
+          },
+          {
+            "id": "DOC-4f2ef236b7fa:65",
+            "score": 0.6531215906143188,
+            "tokens_originales": 153,
+            "recortado_a_512": false
+          }
+        ],
+        "pares_recortados": 55
+      },
+      "metodos": {
+        "produccion_capturada": {
+          "ids": [
+            "DOC-4f2ef236b7fa:55",
+            "DOC-4f2ef236b7fa:88",
+            "DOC-4f2ef236b7fa:50",
+            "DOC-4f2ef236b7fa:61",
+            "DOC-4f2ef236b7fa:10"
+          ],
+          "fuentes": {
+            "fernandez_trincado_2022_tonantzintla_2.md": 5
+          },
+          "cobertura": {
+            "cumplidos": 2,
+            "total": 2,
+            "criterios": [
+              {
+                "criterio": "metalicidad_e_incertidumbre",
+                "encontrado": true,
+                "pasajes": [
+                  1
+                ]
+              },
+              {
+                "criterio": "lineas_atomicas_FeI",
+                "encontrado": true,
+                "pasajes": [
+                  1
+                ]
+              }
+            ]
+          },
+          "cobertura_top5": {
+            "cumplidos": 2,
+            "total": 2,
+            "criterios": [
+              {
+                "criterio": "metalicidad_e_incertidumbre",
+                "encontrado": true,
+                "pasajes": [
+                  1
+                ]
+              },
+              {
+                "criterio": "lineas_atomicas_FeI",
+                "encontrado": true,
+                "pasajes": [
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        "actual_mismo_pool": {
+          "ids": [
+            "DOC-4f2ef236b7fa:55",
+            "DOC-4f2ef236b7fa:88",
+            "DOC-4f2ef236b7fa:50",
+            "DOC-4f2ef236b7fa:61",
+            "DOC-4f2ef236b7fa:10"
+          ],
+          "fuentes": {
+            "fernandez_trincado_2022_tonantzintla_2.md": 5
+          },
+          "cobertura": {
+            "cumplidos": 2,
+            "total": 2,
+            "criterios": [
+              {
+                "criterio": "metalicidad_e_incertidumbre",
+                "encontrado": true,
+                "pasajes": [
+                  1
+                ]
+              },
+              {
+                "criterio": "lineas_atomicas_FeI",
+                "encontrado": true,
+                "pasajes": [
+                  1
+                ]
+              }
+            ]
+          },
+          "cobertura_top5": {
+            "cumplidos": 2,
+            "total": 2,
+            "criterios": [
+              {
+                "criterio": "metalicidad_e_incertidumbre",
+                "encontrado": true,
+                "pasajes": [
+                  1
+                ]
+              },
+              {
+                "criterio": "lineas_atomicas_FeI",
+                "encontrado": true,
+                "pasajes": [
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        "reranker_mismo_pool": {
+          "ids": [
+            "DOC-4f2ef236b7fa:3",
+            "DOC-4f2ef236b7fa:93",
+            "DOC-4f2ef236b7fa:57",
+            "DOC-4f2ef236b7fa:17",
+            "DOC-4f2ef236b7fa:52"
+          ],
+          "fuentes": {
+            "fernandez_trincado_2022_tonantzintla_2.md": 5
+          },
+          "cobertura": {
+            "cumplidos": 1,
+            "total": 2,
+            "criterios": [
+              {
+                "criterio": "metalicidad_e_incertidumbre",
+                "encontrado": true,
+                "pasajes": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "criterio": "lineas_atomicas_FeI",
+                "encontrado": false,
+                "pasajes": []
+              }
+            ]
+          },
+          "cobertura_top5": {
+            "cumplidos": 1,
+            "total": 2,
+            "criterios": [
+              {
+                "criterio": "metalicidad_e_incertidumbre",
+                "encontrado": true,
+                "pasajes": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "criterio": "lineas_atomicas_FeI",
+                "encontrado": false,
+                "pasajes": []
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "llamadas_proveedor_comparacion": 0,
+  "memoria_max_mib": 527.0,
+  "alcance": "Cobertura de criterios conocidos en dos trazas; no evalúa respuestas nuevas ni acredita otros catálogos."
+}

@@ -1,0 +1,16 @@
+{
+  "modelo": "ms-marco-MultiBERT-L-12",
+  "fuente": "https://huggingface.co/prithivida/flashrank/resolve/4ff30d6163a07ff49500df0cb461bcace1394493/ms-marco-MultiBERT-L-12.zip",
+  "sha256_zip": "2c8ae5542f1538e355e9f295d349fc030b5cf7d398c8728c362f0e5129776971",
+  "bytes_zip": 103473926,
+  "licencia_modelos": "CC-BY-SA-4.0, segun el repositorio del autor",
+  "archivos": {
+    "ms-marco-MultiBERT-L-12\\.DS_Store": 6148,
+    "ms-marco-MultiBERT-L-12\\config.json": 696,
+    "ms-marco-MultiBERT-L-12\\flashrank-MultiBERT-L12_Q.onnx": 168184839,
+    "ms-marco-MultiBERT-L-12\\special_tokens_map.json": 112,
+    "ms-marco-MultiBERT-L-12\\tokenizer.json": 466062,
+    "ms-marco-MultiBERT-L-12\\tokenizer_config.json": 525,
+    "ms-marco-MultiBERT-L-12\\vocab.txt": 871891
+  }
+}

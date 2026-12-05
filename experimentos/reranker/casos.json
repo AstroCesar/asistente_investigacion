@@ -1,0 +1,19 @@
+[
+  {
+    "id": "pregunta_con_casos_y_limites",
+    "traza": "traza_problema.json",
+    "criterios": [
+      {"id": "excepcion_NGC6717", "fuente": "geisler_2025_capos.md", "patron": "except\\s+NGC\\s*6717"},
+      {"id": "muestra_NGC6717", "fuente": "geisler_2025_capos.md", "patron": "NGC\\s*6717:.*?only 2 members"},
+      {"id": "Ruprecht106", "fuente": "geisler_2025_capos.md", "patron": "most massive GC without MPs"}
+    ]
+  },
+  {
+    "id": "dato_y_metodo_de_control",
+    "traza": "traza_control.json",
+    "criterios": [
+      {"id": "metalicidad_e_incertidumbre", "fuente": "fernandez_trincado_2022_tonantzintla_2.md", "patron": "-0\\.70.{0,30}0\\.05"},
+      {"id": "lineas_atomicas_FeI", "fuente": "fernandez_trincado_2022_tonantzintla_2.md", "patron": "Fe I atomic lines"}
+    ]
+  }
+]
