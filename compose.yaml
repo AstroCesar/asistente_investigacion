@@ -13,6 +13,8 @@ services:
       RAG_HABILITADO: "1"
       RAG_DIRECTORIO: /datos_rag
       RAG_CATALOGO: ${RAG_CATALOGO:-cumulos-prototipo}
+      TRAZAS_HABILITADAS: "1"
+      TRAZAS_DIRECTORIO: /datos_rag/trazas
     ports:
       - "127.0.0.1:8092:8000"
     volumes:

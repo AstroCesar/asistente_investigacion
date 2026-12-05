@@ -11,6 +11,7 @@ def pytest_configure(config):
     _entorno.setenv("MODELO", "simulado")
     _entorno.setenv("PERMITIR_RESPALDO", "0")
     _entorno.setenv("RAG_HABILITADO", "0")
+    _entorno.setenv("TRAZAS_HABILITADAS", "0")
 
 
 def pytest_unconfigure(config):

@@ -6,7 +6,7 @@ from typing import Annotated
 from fastapi import FastAPI, File, HTTPException, Path, UploadFile
 from fastapi.responses import JSONResponse
 
-from servicio import config, logica, respaldo
+from servicio import config, logica, respaldo, trazas
 from servicio.errores import registrar
 from servicio.fallos_proveedor import motivo_fallo
 from servicio.esquemas import Consulta, DocumentoCargado, ErrorRespuesta, Respuesta, Salud
@@ -117,6 +117,13 @@ def ver_documento(
 )
 def consultar(consulta: Consulta):
     """Consulta los pasajes del catálogo o las reglas de práctica según el modo activo."""
+    with trazas.consulta(consulta.pregunta):
+        resultado = _consultar(consulta)
+        trazas.anotar("respuesta_api", resultado.model_dump(exclude_none=True))
+        return resultado
+
+
+def _consultar(consulta: Consulta):
     activo = respaldo.elegir_modelo()
     if activo.nombre == "real":
         from servicio.rag import catalogo

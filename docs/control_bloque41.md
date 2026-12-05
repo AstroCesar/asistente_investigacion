@@ -1,0 +1,34 @@
+# Bloque 41 y mejoras del proyecto
+
+El objetivo indicado por el autor es entregar el lunes 7 de diciembre de 2026. El trabajo de este fin de semana mantiene el alcance de la actividad: una ejecución de extremo a extremo que se pueda identificar, comprobar y describir con sus límites.
+
+## Versión conservada del curso
+
+La carpeta `_cierre_b41_20261204_63e6070f` conserva el código medido `50dc619` y el registro confirmado en `7e7492b`. No tiene remoto. Su ejecución del 4 de diciembre dejó dos corridas de 14/14, verificador de ejecución 5/5 y registro 6/6, con 201 pruebas aprobadas y 3 omitidas. Esos son resultados de aquella versión y de sus dos notas simuladas, con recuperación y modelo reales.
+
+El 5 de diciembre se volvió a comprobar el registro: 6/6. Las 30 pruebas del verificador también pasaron; provocan defectos en memoria y repositorios temporales para no alterar el registro conservado. El respaldo final de código y volumen del ensayo mantiene sus huellas SHA256 originales. Se guardó además otro bundle de esta versión antes de añadir las trazas al laboratorio.
+
+Sigue pendiente la lectura de ese registro por un compañero sin ayuda del autor. Debe poder distinguir las piezas reales, los datos simulados y lo que no se probó. Esa revisión no se sustituye por un agente ni por los tests.
+
+## Copia de mejora del RAG
+
+La carpeta `_mejora_estructura_rag_20261204`, disponible en 8093, tiene su propia rama, imágenes y volumen. Conserva los tres papers y la tabla con 704 fragmentos. Las trazas de cada consulta ayudan a revisar las respuestas científicas; no sustituyen la evidencia del curso.
+
+Una repetición satisfactoria no convierte en aprobadas las respuestas anteriores ni garantiza preguntas futuras. Las últimas pruebas técnicas de esta copia son 259 aprobadas y 3 omitidas. No son las cifras del registro conservado del bloque 41.
+
+## Antes de entregar
+
+1. Elegir qué versión se entregará. Las mejoras que no estén suficientemente comprobadas pueden seguir en el laboratorio.
+2. Si se incorpora código nuevo a la entrega, confirmarlo y volver a ejecutar sus escenarios y `verificar_ejecucion.py`. Se necesita 5/5 antes de generar el registro.
+3. Ejecutar `registrar_ejecucion.py` con ese código. No editar lo que está entre las marcas automáticas.
+4. Releer las secciones **Qué se observó**, **Qué no se probó** y **Siguiente paso**, declarando lo real, simulado o de respaldo que se haya utilizado.
+5. Comprobar `verificar_registro.py` en 6/6 y cerrar la segunda lectura del registro. Conservar bitácora, escenarios, scripts y la documentación de respaldo cuando corresponda.
+6. Preparar el enlace del repositorio y las líneas de salida de ambos verificadores. Publicar solamente cuando el autor indique que corresponde.
+
+Si se usa la versión ya conservada sin cambios de código, sus evidencias siguen asociadas a ese estado; no se copian al laboratorio ni se cambian sus cifras a mano. Antes de publicar se comprueba de nuevo que el repositorio entregado coincide con el código registrado.
+
+## Volver atrás
+
+Se conservaron bundles anteriores y posteriores a cada iteración, y copias independientes de los volúmenes. Para recuperar código se clona el bundle en una carpeta nueva. Para recuperar datos se utiliza un volumen nuevo, conservando el actual. No hace falta borrar el proyecto original, reescribir su historia ni eliminar volúmenes para regresar a una versión comprobada.
+
+La ubicación del respaldo más reciente está en `trazas_rag_actual.json`, en la carpeta principal del curso. Su `LEEME.txt` y `estado_despues.json` identifican la versión, los archivos y sus huellas. La configuración secreta se mantiene aparte y no forma parte de los bundles.

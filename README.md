@@ -29,6 +29,8 @@ Si no tienes configuración, copia `.env.example` como `.env` con `Copy-Item .en
 | `PERMITIR_RESPALDO` | Mantener desactivado para esta prueba; el respaldo simulado no sustituye una consulta al catálogo. |
 | `ENTORNO` | Configuración de entorno, por defecto `desarrollo`. |
 | `RAG_CATALOGO` | Catálogo activo; esta copia utiliza `cumulos-prototipo` en su propio volumen. |
+| `TRAZAS_HABILITADAS` | Esta composición usa `1` para guardar el diagnóstico local de cada consulta. |
+| `TRAZAS_DIRECTORIO` | `/datos_rag/trazas`, dentro del volumen; conserva los registros al apagar normalmente. |
 
 La interfaz llama internamente a `API_URL: http://api:8000`. Los puertos publicados son 8092 y 8093.
 
@@ -57,6 +59,8 @@ Los escenarios de las notas simuladas del curso necesitan un catálogo separado.
 
 
 Al cargar un archivo se ejecuta también una revisión local de estructura y acceso a apartados. Su resumen aparece como `revision_recuperacion`; puede repetirse con `docker compose exec -T api python -m servicio.revision_recuperacion`. Este control no consume llamadas al proveedor y no certifica las respuestas científicas. El procedimiento está en [la guía de catálogos](docs/procedimiento_catalogos.md).
+
+Cada consulta aceptada guarda también su plan, candidatos, contexto enviado al modelo y respuesta. Lee el último resumen con `docker compose exec -T api python -m servicio.trazas`. La captura no añade llamadas al proveedor; su uso y límites están en [el diagnóstico de consultas](docs/diagnostico_consultas.md). El [control del bloque 41](docs/control_bloque41.md) mantiene identificada la versión conservada y lo que falta antes de entregar.
 
 ## Cómo detener
 

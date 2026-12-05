@@ -17,7 +17,7 @@ from threading import RLock
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from servicio import config, logica
+from servicio import config, logica, trazas
 from servicio.fallos_proveedor import cuota_diaria
 from servicio.recuperacion import elegir_fuentes, unidades_documento, combinar, anotar_secciones
 from servicio import estructura
@@ -330,6 +330,7 @@ class ProveedorGoogle:
 
     def generar(self, pregunta: str, fragmentos: list[dict]) -> SalidaModelo:
         datos = {"pregunta": pregunta, "fragmentos": fragmentos_para_modelo(fragmentos)}
+        trazas.anotar("entrada_modelo", {**datos, "modelo": self.modelo, "instruccion": INSTRUCCION})
         respuesta = self.cliente.models.generate_content(
             model=self.modelo, contents=json.dumps(datos, ensure_ascii=False),
             config=self.types.GenerateContentConfig(
@@ -358,6 +359,7 @@ class ProveedorGoogle:
                 },
             ),
         )
+        trazas.anotar("salida_modelo", {"texto": respuesta.text})
         return SalidaModelo.model_validate_json(respuesta.text or "{}")
 
     def seleccionar_tablas(self, pregunta: str, tablas: list[dict]) -> list[int]:
@@ -719,16 +721,22 @@ class Catalogo:
 
     def consultar(self, pregunta: str) -> dict:
         with self.lock:
+            trazas.anotar("catalogo", {"nombre": self.nombre, "versiones_activas": self.activos,
+                                      "fragmentos_indexados": self.indice.count(),
+                                      "modelo_embeddings": self.proveedor.modelo_embeddings})
             if not self.indice.count() or not self.activos:
                 return {"respuesta": logica.SIN_CONTEXTO, "fuentes": [], "evidencias": []}
             documentos = self.inventario()
             plan = self.proveedor.preparar_busqueda(pregunta, ambito=documentos) if hasattr(self.proveedor, "preparar_busqueda") else [pregunta]
+            trazas.anotar("plan", plan)
             if isinstance(plan, PlanConsulta):
                 if plan.accion == "estructura":
+                    trazas.anotar("ruta", "estructura")
                     from servicio.consultas_estructura import consultar
                     plan.pregunta = pregunta
                     return consultar(self, plan, documentos)
                 if plan.accion != "contenido":
+                    trazas.anotar("ruta", "inventario")
                     plan.pregunta = pregunta
                     return self.consultar_inventario(plan, documentos)
                 consultas = plan.consultas or [pregunta]
@@ -739,6 +747,8 @@ class Catalogo:
                 necesidades = []
             consultas = list(dict.fromkeys(consultas + necesidades))
             elegidos = elegir_fuentes(pregunta, documentos, propuestas, exclusivo)
+            trazas.anotar("fuentes_candidatas", {"documentos": documentos, "elegidos": elegidos,
+                                                "consultas": consultas, "necesidades": necesidades})
             documentos = [d for d in documentos if d["documento_id"] in elegidos]
             vectores = self.proveedor.vectores(consultas, consulta=True)
             unidades, rankings, ventanas = [], [], {}
@@ -784,11 +794,16 @@ class Catalogo:
                         "leyenda": leyendas[-1] if leyendas else "", "contexto": previo[-900:], "encabezado": encabezado})
                 elegidas = self.proveedor.seleccionar_tablas(pregunta, descripciones) if tablas else []
                 preferidas = {tablas[n - 1]["id"] for n in elegidas if 1 <= n <= len(tablas)}
+            trazas.anotar("recuperacion", {"candidatos": unidades, "rankings": rankings,
+                "rankings_necesidades": rankings_necesidades, "consultas": consultas,
+                "objetivo": objetivo, "tablas_preferidas": preferidas,
+                "secciones_cubiertas": secciones_cubiertas, "propuestas": propuestas})
             seleccion = combinar(unidades, rankings, consultas, objetivo,
                                  limite_por_fuente=max(1, min(5, 20 // max(1, len(documentos)))),
                                  tablas_preferidas=preferidas, secciones_cubiertas=secciones_cubiertas,
                                  necesidades=necesidades, rankings_necesidades=rankings_necesidades,
                                  prioridades={d["documento_id"] for d in documentos if d["fuente"] in propuestas})
+            trazas.anotar("seleccion", seleccion)
             fragmentos, cubiertos = [], set()
             for u in seleccion:
                 doc, ordinal = u["documento_id"], u["ordinal"]
@@ -830,6 +845,7 @@ class Catalogo:
             fragmentos = resumenes + fragmentos
             for n, f in enumerate(fragmentos, 1):
                 f["numero"] = n
+        trazas.anotar("contexto_original", {"fragmentos": fragmentos})
         salida = self.proveedor.generar(pregunta, fragmentos)
         return presentar_respuesta(salida, fragmentos)
 
