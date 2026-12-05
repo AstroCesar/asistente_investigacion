@@ -1,0 +1,634 @@
+[
+  {
+    "numero": 1,
+    "fuente": "fernandez_trincado_2022_tonantzintla_2.md",
+    "titulo": "CAPOS: The bulge Cluster APOgee Survey III. Spectroscopic Tomography of Tonantzintla 2",
+    "texto": "We have performed the first detailed spectral analysis of red giant members of the relatively high-metallicity globular cluster (GC) Tononzintla 2 (Ton 2) using high-resolution near-infrared spectra collected with the Apache Point Observatory Galactic Evolution Experiment II survey (APOGEE-2), obtained as part of the bulge Cluster APOgee Survey. We investigate chemical abundances for a variety of species including the light-, odd-Z, $\\alpha$-, Fe-peak, and neutron-capture elements from high S/N spectra of seven giant members. The derived mean cluster metallicity is \\[Fe/H\\]$=-0.70\\pm 0.05$, with no evidence for an intrinsic metallicity spread. Ton 2 exhibits a typical $\\alpha$-enrichment that follows the trend for high-metallicity Galactic GCs, similar to that seen in 47 Tucanae and NGC 6380. We find a significant nitrogen spread ($>0.87$ dex), and a large fraction of nitrogen-enriched stars that populate the cluster. Given the relatively high-metallicity of Ton 2, these nitrogen-enriched stars are well above the typical Galactic levels, indicating the prevalence of the multiple-population phenomenon in this cluster which also contains several stars with typical low, first-generation N abundances. We also identify the presence of \\[Ce/Fe\\] abundance spread in Ton 2, which is correlated with the nitrogen enhancement, indicating that the s-process enrichment in this cluster has been produced likely by relatively low-mass Asymptotic Giant Branch stars. Furthermore, we find a mean radial velocity of the cluster, $-178.6\\pm 0.86$ km s<sup>-1</sup> with a small velocity dispersion, 2.99$\\pm$0.61 km s<sup>-1</sup>, which is typical of a GC. We also find a prograde bulge-like orbit for Ton 2 that appears to be radial and highly eccentric. Finally, the considerably nitrogen-enhanced population observed in Ton 2, combined with its dynamical properties, makes this object a potential progenitor for the nitrogen-enriched field stars identified so far toward the bulge region at similar metallicity.",
+    "version_documento": "dfa4df3917ef36902ec38635ef41a07e31b17df94eff3c973f2575df36b1abf1",
+    "secciones": [
+      {
+        "id": "s4",
+        "titulo": "Abstract",
+        "linea_inicio": 58,
+        "linea_fin": 61
+      }
+    ]
+  },
+  {
+    "numero": 2,
+    "fuente": "geisler_2025_capos.md",
+    "titulo": "CAPOS: The bulge Cluster APOgee Survey VIII. Final ASPCAP results for all clusters",
+    "texto": "Context. Bulge globular clusters (BGCs) are exceptional tracers of the formation and chemodynamical evolution of this oldest Galactic component. However, until now, observational difficulties have prevented us from taking full advantage of these powerful Galactic archeological tools.\n\nAims. CAPOS, the bulge Cluster APOgee Survey, addresses this key topic by observing a large number of BGCs, most of which have only been poorly studied previously. We aim to obtain accurate mean values for metallicity, \\[$\\alpha$/Fe\\], and radial velocity, as well as abundances for eleven other elements. Here we present final parameters based on ASPCAP for all 18 CAPOS BGCs.\n\nMethods. We use atmospheric parameters, abundances and velocities from ASPCAP in DR17.\n\nResults. First, we carry out a stringent selection of cluster members, finding a total of 303 having spectral SNR&gt;70 and an additional 125 with lower SNR. We reinforced the finding from multiple population studies that stars with high \\[N/Fe\\] abundances show higher \\[Fe/H\\] than their lower \\[N/Fe\\] counterparts. Mg, Ca and global $\\alpha$ abundances show similar trends, while Si is well-behaved. The \\[Fe/H\\] value of these 2nd population stars is corrected to derive the mean metallicity. Mean metallicities are determined to a precision of 0.05 dex, \\[$\\alpha$/Fe\\] to 0.06 dex, and radial velocity to 3.4 km/s. No clusters show strong evidence for internal metallicity variations , including M22. Abundances for eleven other elements using only 1st population stars are calculated. Our values are generally in good agreement with the literature. We developed a new chemodynamical GC classification scheme, synthesizing several recent studies. We also compile up-to-date metallicities. The BGC metallicity distribution is bimodal, with peaks near \\[Fe/H\\] = -0.45 and -1.1, with the metal-poor peak strongly dominant. The entire in situ sample, including Disk and BGCs, shows the same bimodality, while ex situ GCs are unimodal, with a peak around -1.6. Surprisingly, we find only a small and statistically insignificant difference in the mean \\[Si/Fe\\] of in and ex situ GCs. The 4 GCs with the lowest \\[Si/Fe\\] values are all ex situ, relatively young, and 3 belong to Sagittarius, but no other correlations are evident.",
+    "version_documento": "0440267909f99bf84576641c4589143e074cd48a4629a0a6f3c54c514a8a3043",
+    "secciones": [
+      {
+        "id": "s4",
+        "titulo": "Abstract",
+        "linea_inicio": 62,
+        "linea_fin": 71
+      }
+    ]
+  },
+  {
+    "numero": 3,
+    "fuente": "haro_moya_2026_vvv_cl001.md",
+    "titulo": "Infrared photometry and Calcium triplet spectroscopy of the most metal-poor in-situ globular cluster VVV-CL001",
+    "texto": "Context. The characterization of Globular Clusters (GCs) in the Galactic bulge is a challenging task due to high extinction and severe stellar crowding. VVV-CL001 is a poorly studied GC located in the inner bulge, known for its extremely old age, extreme velocity, and low metallicity. Given its unique properties, a detailed study of this cluster can provide valuable insights into the early chemical and dynamical evolution of the Milky Way (MW).\n\nAims. This study aims to derive the fundamental parameters of VVV-CL001 including metallicity, heliocentric velocity, proper motions, structural properties, orbit, and age in order to improve its origin and role in order to improve our understanding of its origin and role in the early evolution of the Milky Way.\n\nMethods. We combined spectroscopic, astrometric, and photometric data to characterize VVV-CL001. Metallicity and radial velocity were determined from medium-resolution spectra obtained with FORS2 at the Very Large Telescope. Proper motions were derived using Gaia DR3 data. Near-infrared photometry from the FourStar instrument on Magellan was used to refine the cluster’s position, construct a radial density profile, and estimate its age, distance, and reddening.\n\nResults. Our results confirm that VVV-CL001 is an old ($12.1^{+1.0}_{-1.2}$ Gyr), metal-poor (\\[Fe/H\\] $=-2.25\\pm 0.05$ dex) globular cluster located at a heliocentric position of d${}_{\\odot}=7.1^{+1.3}_{-1.1}$ kpc, with a reddening of E($J-K_{\\mathrm{s}}$) $=1.40^{+0.01}_{-0.02}$. Its mean proper motions are $\\mu_{\\alpha}^{*}=-3.68\\pm 0.09$ mas yr<sup>-1</sup> and $\\mu_{\\delta}=-1.76\\pm 0.10$ mas yr<sup>-1</sup>, and it exhibits a radial velocity of $-334\\pm 4$ km s<sup>-1</sup>. The cluster follows a retrograde-prograde, eccentric ($e=0.76^{+0.10}_{-0.14}$) orbit, confined within the Galactic plane ($|Z|_{\\rm max}=1.0^{+0.45}_{-0.32}$ kpc) and inside the bar’s radius of influence ($R<5$ kpc), with a pericenter of $r_{\\rm peri}=0.6^{+0.3}_{-0.2}$ kpc and an apocenter of $r_{\\rm apo}=4.5^{+2.5}_{-1.2}$ kpc.\n\nConclusions. These orbital properties, combined with its ancient age and low metallicity, strongly support an in-situ origin for VVV-CL001 and likely member of the disk GC system that was captured by the potential of the bar during its formation. Thus, VVV-CL001 emerges as a fossil remnant of the earliest phases of Galactic assembly and a valuable tracer of the population that contributed to the formation of the inner thick disk and bulge, and part of the main progenitor of the MW - the inner disk and bulge. Our data distinguish it as the main progenitor most metal-poor in-situ GC known. Our study highlights the relevance of detailed chemo-dynamical analyses in unveiling the origin of GBs in the inner Galaxy.",
+    "version_documento": "26edff534ac4b99bad506dd8cbe025158a39654babbba46320b0f6ac6bc34f59",
+    "secciones": [
+      {
+        "id": "s4",
+        "titulo": "Abstract",
+        "linea_inicio": 64,
+        "linea_fin": 75
+      }
+    ]
+  },
+  {
+    "numero": 4,
+    "fuente": "fernandez_trincado_2022_tonantzintla_2.md",
+    "titulo": "CAPOS: The bulge Cluster APOgee Survey III. Spectroscopic Tomography of Tonantzintla 2",
+    "texto": "Here, we investigate another BGC observed by CAPOS: Tonantzintla 2 (Ton 2 or Pismis 26) in order to explore another BGC with relatively high metallicity, whose elemental abundances have not been previously examined, and or",
+    "version_documento": "dfa4df3917ef36902ec38635ef41a07e31b17df94eff3c973f2575df36b1abf1",
+    "secciones": [
+      {
+        "id": "s6",
+        "titulo": "1 Introduction",
+        "ruta": [
+          "Documento",
+          "CAPOS: The bulge Cluster APOgee Survey III. Spectroscopic Tomography of Tonantzintla 2",
+          "1 Introduction"
+        ],
+        "tipo": "otra",
+        "linea_inicio": 66,
+        "linea_fin": 89
+      }
+    ]
+  },
+  {
+    "numero": 5,
+    "fuente": "geisler_2025_capos.md",
+    "titulo": "CAPOS: The bulge Cluster APOgee Survey VIII. Final ASPCAP results for all clusters",
+    "texto": "All of our GCs show MP except NGC 6717, as seen in Figure [3](https://arxiv.org/html/2508.09970v2#S4.F3) (where we have implicitly assumed that at least N abundances are indeed well measured by ASPCAP).",
+    "version_documento": "0440267909f99bf84576641c4589143e074cd48a4629a0a6f3c54c514a8a3043",
+    "secciones": [
+      {
+        "id": "s14",
+        "titulo": "5.3 Radial velocity",
+        "ruta": [
+          "Documento",
+          "CAPOS: The bulge Cluster APOgee Survey VIII. Final ASPCAP results for all clusters",
+          "5 Fundamental cluster parameters: Mean metallicities, \\[$\\alpha$/Fe\\] abundances, and radial velocities",
+          "5.3 Radial velocity"
+        ],
+        "tipo": "otra",
+        "linea_inicio": 351,
+        "linea_fin": 356
+      },
+      {
+        "id": "s16",
+        "titulo": "6.1 Light elements - MP",
+        "ruta": [
+          "Documento",
+          "CAPOS: The bulge Cluster APOgee Survey VIII. Final ASPCAP results for all clusters",
+          "6 Other elements",
+          "6.1 Light elements - MP"
+        ],
+        "tipo": "otra",
+        "linea_inicio": 359,
+        "linea_fin": 362
+      }
+    ]
+  },
+  {
+    "numero": 6,
+    "fuente": "haro_moya_2026_vvv_cl001.md",
+    "titulo": "Infrared photometry and Calcium triplet spectroscopy of the most metal-poor in-situ globular cluster VVV-CL001",
+    "texto": "Figure 2: Left panel: CMD of the VVV sources within 5$\\arcmin$ of the cluster center with (red dots) and without (black dots) proper motion from Gaia catalog.",
+    "version_documento": "26edff534ac4b99bad506dd8cbe025158a39654babbba46320b0f6ac6bc34f59",
+    "secciones": [
+      {
+        "id": "s8",
+        "titulo": "2.1 Photometric data",
+        "ruta": [
+          "Documento",
+          "Infrared photometry and Calcium triplet spectroscopy of the most metal-poor in-situ globular cluster VVV-CL001",
+          "2 Observations and data reduction",
+          "2.1 Photometric data"
+        ],
+        "tipo": "otra",
+        "linea_inicio": 114,
+        "linea_fin": 125
+      },
+      {
+        "id": "s9",
+        "titulo": "2.2 VVV proper motions",
+        "ruta": [
+          "Documento",
+          "Infrared photometry and Calcium triplet spectroscopy of the most metal-poor in-situ globular cluster VVV-CL001",
+          "2 Observations and data reduction",
+          "2.2 VVV proper motions"
+        ],
+        "tipo": "otra",
+        "linea_inicio": 126,
+        "linea_fin": 135
+      }
+    ]
+  },
+  {
+    "numero": 7,
+    "fuente": "observaciones.md",
+    "titulo": "Catálogo de cúmulos globulares",
+    "texto": "## Identificación\n| Cluster Name | C1vsC2 | Other Names |\n| --- | --- | --- |\n| 2MASS-GC02 | C2 |  |\n\n## Edad y metalicidad\n| Cluster Name | Age [Gyr] | err Age | Reference for Metallicity | Metallicity [Fe/H] | err Met |\n| --- | --- | --- | --- | --- | --- |\n| 2MASS-GC02 |  |  | Penaloza 2015 | -1.08 | 0.13 |\n\n## Clasificación y parámetros adicionales\n| Cluster Name | CAPOS VIII_class | Origin BV2021 | Origin Ha96 | rt [Ms/pc3][Ms/pc3] (19) |\n| --- | --- | --- | --- | --- |\n| 2MASS-GC02 | (ReqSDSSV) |  |  | 15.7 |\n\n## Coordenadas\n| Cluster Name | Ref Coords | RA [degree] 2 | DEC [degree] 3 | l [degree] 4 | b [degree] 5 |\n| --- | --- | --- | --- | --- | --- |\n| 2MASS-GC02 | BV21(21.07.2025) | 272.4021 | -20.778889 | 9.782 | -0.615 |\n\n## Distancias y velocidad radial\n| Cluster Name | Rsun [kpc] 6 | Delta_R [kpc] 7 | R_GC [kpc] 8 | RV [km/s] | ERV [km/s] 10 |\n| --- | --- | --- | --- | --- | --- |\n| 2MASS-GC02 | 5.5 | 0.44 | 2.91 | -87.5 | 2.83 |\n\n## Movimientos propios\n| Cluster Name | mualpha [mas/yr] 11 | Del_mu [mas/yr] 12 | mu_delta [mas/yr] 13 | Del_mu [mas/yr] 14 | corr -- 15 |\n| --- | --- | --- | --- | --- | --- |\n| 2MASS-GC02 | -2.924 | 0.22 | -3.776 | 0.174 | 0.47 |\n\n## Posiciones cartesianas\n| Cluster Name | X [kpc] 16 | Delta_X [kpc] 17 | Y [kpc] 18 | Delta_Y [kpc] 19 | Z [kpc] 20 | Delta_Z [kpc] 21 |\n| --- | --- | --- | --- | --- | --- | --- |\n| 2MASS-GC02 | 2.76 | 0.43 | 0.93 | 0.07 | -0.06 | 0 |\n\n## Velocidades espaciales\n| Cluster Name | U [km/s] 22 | Delta_U [km/s] 23 | V [km/s] 24 | Delta_V [km/s] 25 | W [km/s] 26 | Delta_W [km/s] 27 |\n| --- | --- | --- | --- | --- | --- | --- |\n| 2MASS-GC02 | 54.01 | 2.88 | 116.1 | 4.81 | 27.3 | 5.47 |\n\n## Propiedades orbitales y campo adicional\n| Cluster Name | Ref Orbital Properties | R_Per [kpc] 28 | Delta_R [kpc] 29 | R_Apo [kpc] 30 | Delta_R [kpc] 31 | Column 44 |\n| --- | --- | --- | --- | --- | --- | --- |\n| 2MASS-GC02 | BV21(21.07.2025) | 0.68 | 0.23 | 3.18 | 0.38 |  |",
+    "version_documento": "15bec7ae964e4e0b2742127de5857d9387b60162ab37e7d82cf334e0aea3d504",
+    "secciones": [
+      {
+        "id": "s3",
+        "titulo": "Identificación",
+        "ruta": [
+          "Documento",
+          "Catálogo de cúmulos globulares",
+          "Identificación"
+        ],
+        "tipo": "otra",
+        "linea_inicio": 17,
+        "linea_fin": 210
+      },
+      {
+        "id": "s4",
+        "titulo": "Edad y metalicidad",
+        "ruta": [
+          "Documento",
+          "Catálogo de cúmulos globulares",
+          "Edad y metalicidad"
+        ],
+        "tipo": "otra",
+        "linea_inicio": 211,
+        "linea_fin": 404
+      },
+      {
+        "id": "s6",
+        "titulo": "Coordenadas",
+        "ruta": [
+          "Documento",
+          "Catálogo de cúmulos globulares",
+          "Coordenadas"
+        ],
+        "tipo": "otra",
+        "linea_inicio": 599,
+        "linea_fin": 792
+      },
+      {
+        "id": "s7",
+        "titulo": "Distancias y velocidad radial",
+        "ruta": [
+          "Documento",
+          "Catálogo de cúmulos globulares",
+          "Distancias y velocidad radial"
+        ],
+        "tipo": "otra",
+        "linea_inicio": 793,
+        "linea_fin": 986
+      },
+      {
+        "id": "s8",
+        "titulo": "Movimientos propios",
+        "ruta": [
+          "Documento",
+          "Catálogo de cúmulos globulares",
+          "Movimientos propios"
+        ],
+        "tipo": "otra",
+        "linea_inicio": 987,
+        "linea_fin": 1180
+      },
+      {
+        "id": "s9",
+        "titulo": "Posiciones cartesianas",
+        "ruta": [
+          "Documento",
+          "Catálogo de cúmulos globulares",
+          "Posiciones cartesianas"
+        ],
+        "tipo": "otra",
+        "linea_inicio": 1181,
+        "linea_fin": 1374
+      },
+      {
+        "id": "s10",
+        "titulo": "Velocidades espaciales",
+        "ruta": [
+          "Documento",
+          "Catálogo de cúmulos globulares",
+          "Velocidades espaciales"
+        ],
+        "tipo": "otra",
+        "linea_inicio": 1375,
+        "linea_fin": 1568
+      },
+      {
+        "id": "s11",
+        "titulo": "Propiedades orbitales y campo adicional",
+        "ruta": [
+          "Documento",
+          "Catálogo de cúmulos globulares",
+          "Propiedades orbitales y campo adicional"
+        ],
+        "tipo": "otra",
+        "linea_inicio": 1569,
+        "linea_fin": 1761
+      }
+    ],
+    "tabla_completa": false
+  },
+  {
+    "numero": 8,
+    "fuente": "fernandez_trincado_2022_tonantzintla_2.md",
+    "titulo": "CAPOS: The bulge Cluster APOgee Survey III. Spectroscopic Tomography of Tonantzintla 2",
+    "texto": "It is important to note that we did not include sodium in our analysis, which is a typical species to separate GC populations, as this relies on two atomic lines (Na I: 1.6373$\\mu$m and 1.6388$\\mu$m) in the H-band of the APOGEE-2 spectra.",
+    "version_documento": "dfa4df3917ef36902ec38635ef41a07e31b17df94eff3c973f2575df36b1abf1",
+    "secciones": [
+      {
+        "id": "s12",
+        "titulo": "7 Elemental abundances",
+        "ruta": [
+          "Documento",
+          "CAPOS: The bulge Cluster APOgee Survey III. Spectroscopic Tomography of Tonantzintla 2",
+          "7 Elemental abundances"
+        ],
+        "tipo": "otra",
+        "linea_inicio": 185,
+        "linea_fin": 192
+      }
+    ]
+  },
+  {
+    "numero": 9,
+    "fuente": "geisler_2025_capos.md",
+    "titulo": "CAPOS: The bulge Cluster APOgee Survey VIII. Final ASPCAP results for all clusters",
+    "texto": "In fact, without further analysis one cannot distinguish whether the cause of the distinct abundances for 1P and 2P elements like Mg is due to MP and/or ASPCAP limitations.",
+    "version_documento": "0440267909f99bf84576641c4589143e074cd48a4629a0a6f3c54c514a8a3043",
+    "secciones": [
+      {
+        "id": "s10",
+        "titulo": "4 Atmospheric parameters",
+        "ruta": [
+          "Documento",
+          "CAPOS: The bulge Cluster APOgee Survey VIII. Final ASPCAP results for all clusters",
+          "4 Atmospheric parameters"
+        ],
+        "tipo": "otra",
+        "linea_inicio": 226,
+        "linea_fin": 247
+      }
+    ]
+  },
+  {
+    "numero": 10,
+    "fuente": "haro_moya_2026_vvv_cl001.md",
+    "titulo": "Infrared photometry and Calcium triplet spectroscopy of the most metal-poor in-situ globular cluster VVV-CL001",
+    "texto": "ical simulations of [Boldrini et al. (2025)](https://arxiv.org/html/2511.13161v1#bib.bib87), who identified VVV-CL001 as ex-situ using a new energy threshold ($E<0.7E_{\\rm circ}(r^{*}_{\\rm hm})$). Such discrepancies underscore the challenges in disentangling the origins of GCs, particularly those in the bulge/halo transition region, where dynamical and chemical signatures often overlap.\n\nAll previous photometric analyses of VVV-CL001 have been based on Red-Giant Branch (RGB) stars, which are not ideal for precise age determinations since, the RGB locus is not very sensitive to age. This insensitivity arises because the RGB phase, while long-lived, converges stars of different initial masses onto a similar path in the color-magnitude diagram (CMD). Thus, the age of VVV-CL001 remains uncertain and needs to be determined using alternative methods. Deep photometric studies of the cluster can provide insight into evolutionary phases such as the Sub-Giant Branch (SGB) and the main-sequence turn-off (MSTO), which are more suitable for age determination. Crucially, although the SGB phase is longer than the RGB phase, for a given star, the position of stars on the SGB in the CMD is highly sensitive to their initial mass and thus the cluster’s age. This sensitivity, combined with the shorter evolutionary timescales and larger separation between isochrones at the MSTO, makes these phases superior chronometers. Although current data for VVV-CL001, due to instrumental limitations, do not reach the MSTO, which is critical for deriving the most reliable age, incorporating SGB stars into t\n\nsuperior chronometers. Although current data for VVV-CL001, due to instrumental limitations, do not reach the MSTO, which is critical for deriving the most reliable age, incorporating SGB stars into the analysis represents a significant improvement over previous methods that rely solely on RGB stars.\n\nIn this work, we present a detailed analysis of the GC VVV-CL001 using spectroscopic data from the FORS2 (Focal Reducer and Low Dispersion Spectrograph 2) instrument on the VLT (Very Large Telescope), astrometric data from Gaia DR3 (Gaia Data Release 3), and photometric data from the VVV survey, 2MASS, and the FourStar instrument on the Magellan Baade Telescope. Our main objectives are to determine the cluster metallicity and age using both SGB and RGB stars and to study the cluster’s orbit within the Galaxy. The paper is organized as follows: Section [2](https://arxiv.org/html/2511.13161v1#S2) describes the data and data reduction processes; Section [3](https://arxiv.org/html/2511.13161v1#S3) presents the methods used to determine the cluster’s radial velocity and metallicity; Section [4](https://arxiv.org/html/2511.13161v1#S4) discusses the analysis of IR photometric data, including the determination of the cluster’s center, density profile, proper motions, CMD, isochrone fitting; Section [5](https://arxiv.org/html/2511.13161v1#S5) explores the methodology used to determine the cluster’s Galactic orbit; and finally, Section [6](https://arxiv.org/html/2511.13161v1#S6) presents our discussion and conclusions.\n\n<span id=\"S2\"></span>\n\n## 2 Observations and data reduction\n\n### 2.",
+    "version_documento": "26edff534ac4b99bad506dd8cbe025158a39654babbba46320b0f6ac6bc34f59",
+    "secciones": [
+      {
+        "id": "s6",
+        "titulo": "1 Introduction",
+        "ruta": [
+          "Documento",
+          "Infrared photometry and Calcium triplet spectroscopy of the most metal-poor in-situ globular cluster VVV-CL001",
+          "1 Introduction"
+        ],
+        "tipo": "otra",
+        "linea_inicio": 80,
+        "linea_fin": 111
+      }
+    ]
+  },
+  {
+    "numero": 11,
+    "fuente": "observaciones.md",
+    "titulo": "Catálogo de cúmulos globulares",
+    "texto": "---\ntitle: \"Catálogo de cúmulos globulares\"\nsource_document: \"Catalogues_v1\"\nsource_url: \"https://docs.google.com/spreadsheets/d/14CS3MmBL0DJvFjQ-GBFPHTsioF1nKgoV-t4If6MMijg/edit?gid=138578720#gid=138578720\"\nsheet_gid: 138578720\nretrieved: \"2026-12-03\"\ndata_rows: 188\ncolumns: 45\n---\n\n# Catálogo de cúmulos globulares\n\n[Fuente en Google Sheets](https://docs.google.com/spreadsheets/d/14CS3MmBL0DJvFjQ-GBFPHTsioF1nKgoV-t4If6MMijg/edit?gid=138578720#gid=138578720)\n\nLos 188 registros se organizan por tema. El nombre del cúmulo identifica cada fila.\n\n## Identificación\n\n## Edad y metalicidad",
+    "version_documento": "15bec7ae964e4e0b2742127de5857d9387b60162ab37e7d82cf334e0aea3d504",
+    "secciones": [
+      {
+        "id": "s2",
+        "titulo": "Catálogo de cúmulos globulares",
+        "ruta": [
+          "Documento",
+          "Catálogo de cúmulos globulares"
+        ],
+        "tipo": "otra",
+        "linea_inicio": 11,
+        "linea_fin": 16
+      }
+    ]
+  },
+  {
+    "numero": 12,
+    "fuente": "fernandez_trincado_2022_tonantzintla_2.md",
+    "titulo": "CAPOS: The bulge Cluster APOgee Survey III. Spectroscopic Tomography of Tonantzintla 2",
+    "texto": "001](https://arxiv.org/html/2110.10700v1#bib.bib45); [Cohen et al., 2002](https://arxiv.org/html/2110.10700v1#bib.bib16); [Mészáros et al., 2020](https://arxiv.org/html/2110.10700v1#bib.bib68), see, e.g.,). However, to date this interpretation is still unclear and the nature of any polluters remains uncertain ([Renzini et al., 2015](https://arxiv.org/html/2110.10700v1#bib.bib81); [Bastian & Lardo, 2018](https://arxiv.org/html/2110.10700v1#bib.bib2), see, e.g.,).\n\nThe Apache Point Observatory Galactic Evolution Experiment ([Majewski et al., 2017](https://arxiv.org/html/2110.10700v1#bib.bib56), APOGEE;) of the Sloan Digital Sky Survey-IV ([Blanton et al., 2017](https://arxiv.org/html/2110.10700v1#bib.bib8)) has made major contributions in this field. [Mészáros et al. (2015)](https://arxiv.org/html/2110.10700v1#bib.bib66), [Masseron et al. (2019)](https://arxiv.org/html/2110.10700v1#bib.bib64), [Nataf et al. (2019)](https://arxiv.org/html/2110.10700v1#bib.bib75), [Mészáros et al. (2020)](https://arxiv.org/html/2110.10700v1#bib.bib68) and [Mészáros et al. (2021)](https://arxiv.org/html/2110.10700v1#bib.bib67) have provided a large homogenous chemical analysis of GCs in the H-band, mapping the large population of GC stars with enhanced Al and N abundances. These have enabled the confirmation and detection of the multiple-population phenomenon over a wide range of cluster metallicities. APOGEE’s near-IR (NIR) spectral range dramatically reduces the effects of dust obscuration and even allowed, for the first time in most cases, observations of the chemical composition for some of\n\nes. APOGEE’s near-IR (NIR) spectral range dramatically reduces the effects of dust obscuration and even allowed, for the first time in most cases, observations of the chemical composition for some of the many GCs in the Galactic bulge, which were previously effectively hidden by the presence of high interstellar extinction and stellar crowding toward this region ([Nataf et al., 2019](https://arxiv.org/html/2110.10700v1#bib.bib75); [Fernández-Trincado et al., 2019d](https://arxiv.org/html/2110.10700v1#bib.bib37); [Fernández-Trincado et al., 2020e](https://arxiv.org/html/2110.10700v1#bib.bib33); [Fernández-Trincado et al., 2021b](https://arxiv.org/html/2110.10700v1#bib.bib26); [Fernández-Trincado et al., 2021d](https://arxiv.org/html/2110.10700v1#bib.bib34); [Fernández-Trincado et al., 2021c](https://arxiv.org/html/2110.10700v1#bib.bib27); [Gran et al., 2021](https://arxiv.org/html/2110.10700v1#bib.bib43); [Romero-Colmenares et al., 2021](https://arxiv.org/html/2110.10700v1#bib.bib82), see, e.g.,). Despite this progress, only a handful of relatively high metallicity GCs have been explored in detail ([Johnson et al., 2018](https://arxiv.org/html/2110.10700v1#bib.bib51), see, e.g.,), although those that have provide evidence for the prevalence of the multiple-population phenomenon on the metal-rich end ([Schiavon et al., 2017a](https://arxiv.org/html/2110.10700v1#bib.bib87); [Tang et al., 2017](https://arxiv.org/html/2110.10700v1#bib.bib93); [Mészáros et al., 2020](https://arxiv.org/html/2110.10700v1#bib.bib68), see, e.g.,). This is because relatively metal-rich GCs are concent",
+    "version_documento": "dfa4df3917ef36902ec38635ef41a07e31b17df94eff3c973f2575df36b1abf1",
+    "secciones": [
+      {
+        "id": "s6",
+        "titulo": "1 Introduction",
+        "ruta": [
+          "Documento",
+          "CAPOS: The bulge Cluster APOgee Survey III. Spectroscopic Tomography of Tonantzintla 2",
+          "1 Introduction"
+        ],
+        "tipo": "otra",
+        "linea_inicio": 66,
+        "linea_fin": 89
+      }
+    ]
+  },
+  {
+    "numero": 13,
+    "fuente": "geisler_2025_capos.md",
+    "titulo": "CAPOS: The bulge Cluster APOgee Survey VIII. Final ASPCAP results for all clusters",
+    "texto": "Ruprecht 106 is possibly unique in another important regard - it may be the most massive GC without MPs (Villanova et al.",
+    "version_documento": "0440267909f99bf84576641c4589143e074cd48a4629a0a6f3c54c514a8a3043",
+    "secciones": [
+      {
+        "id": "s22",
+        "titulo": "7.4 \\[$\\alpha$/Fe\\] of in situ vs. ex situ GCs",
+        "ruta": [
+          "Documento",
+          "CAPOS: The bulge Cluster APOgee Survey VIII. Final ASPCAP results for all clusters",
+          "7 Major implications",
+          "7.4 \\[$\\alpha$/Fe\\] of in situ vs. ex situ GCs"
+        ],
+        "tipo": "otra",
+        "linea_inicio": 533,
+        "linea_fin": 558
+      }
+    ]
+  },
+  {
+    "numero": 14,
+    "fuente": "haro_moya_2026_vvv_cl001.md",
+    "titulo": "Infrared photometry and Calcium triplet spectroscopy of the most metal-poor in-situ globular cluster VVV-CL001",
+    "texto": "ic assembly and a valuable tracer of the population that contributed to the formation of the inner thick disk and bulge, and part of the main progenitor of the MW - the inner disk and bulge. Our data distinguish it as the main progenitor most metal-poor in-situ GC known. Our study highlights the relevance of detailed chemo-dynamical analyses in unveiling the origin of GBs in the inner Galaxy.\n\n## Key Words.\n\nGalaxy: bulge – globular clusters: individuals: VVV-CL001; UKS1 – globular clusters: general\n\n## 1 Introduction\n\n<span id=\"S1.p1.1\"></span>\n\nGCs are dense, gravitationally bound systems of ten of thousands to millions of stars concentrated in a small volume. Their member stars formed simultaneously from the same molecular cloud, giving them a common age and metallicity. GCs are among the oldest structures in the Universe, with ages ranging from 10 to more than 13 Gyr ([Ying et al., 2023](https://arxiv.org/html/2511.13161v1#bib.bib81); [Valcin et al., 2025](https://arxiv.org/html/2511.13161v1#bib.bib84), e.g.,). Virtually all of the older, more massive clusters display the multiple populations phenomenon. As such, they serve as important tracers of the formation and evolution of massive star clusters and indeed galaxies themselves ([Gratton et al., 2019](https://arxiv.org/html/2511.13161v1#bib.bib36); [Beasley, 2020](https://arxiv.org/html/2511.13161v1#bib.bib37)). The study of GCs provides key insights into the age, chemical enrichment history, kinematics, and dynamics of their host galaxies.\n\n<span id=\"S1.p2.1\"></span>\n\nIn the study of the formation and evolutionary hi\n\nof GCs provides key insights into the age, chemical enrichment history, kinematics, and dynamics of their host galaxies.\n\n<span id=\"S1.p2.1\"></span>\n\nIn the study of the formation and evolutionary history of the MW, GCs have played a prominent role. Through them, we have learned much about the history of the halo, discovering that its population is largely accreted ([Massari et al., 2019](https://arxiv.org/html/2511.13161v1#bib.bib44)), corroborating what simulations predict ([Tumlinson, 2009](https://arxiv.org/html/2511.13161v1#bib.bib65)). This has been possible thanks to the accessibility of this component with its null or low extinction, which has allowed the study of the GC population in the MW halo in great detail.\n\n<span id=\"S1.p3.1\"></span>\n\nIn contrast, simulations predict that the bulge and disk population of the MW are predominantly dominated by in-situ population ([Gargiulo et al., 2019](https://arxiv.org/html/2511.13161v1#bib.bib63); [Bekki and Tsujimoto, 2011](https://arxiv.org/html/2511.13161v1#bib.bib64)), making the GC population in these regions of great interest for understanding the in-situ formation and the early evolution of the proto-MW, dubbed the main progenitor. However, optical observations of these MW components are strongly inhibited by the presence of dust and gas, which generates high crowding, high and often variable extinction over even the small angular sizes of a GC at many kpc distance. Therefore, one must resort to observations at longer wavelengths that penetrate dust and gas, such as the near-infrared (NIR) ([Valenti et al., 2007](htt",
+    "version_documento": "26edff534ac4b99bad506dd8cbe025158a39654babbba46320b0f6ac6bc34f59",
+    "secciones": [
+      {
+        "id": "s4",
+        "titulo": "Abstract",
+        "ruta": [
+          "Documento",
+          "Infrared photometry and Calcium triplet spectroscopy of the most metal-poor in-situ globular cluster VVV-CL001",
+          "Abstract"
+        ],
+        "tipo": "resumen",
+        "linea_inicio": 64,
+        "linea_fin": 75
+      },
+      {
+        "id": "s5",
+        "titulo": "Key Words.",
+        "ruta": [
+          "Documento",
+          "Infrared photometry and Calcium triplet spectroscopy of the most metal-poor in-situ globular cluster VVV-CL001",
+          "Key Words."
+        ],
+        "tipo": "otra",
+        "linea_inicio": 76,
+        "linea_fin": 79
+      },
+      {
+        "id": "s6",
+        "titulo": "1 Introduction",
+        "ruta": [
+          "Documento",
+          "Infrared photometry and Calcium triplet spectroscopy of the most metal-poor in-situ globular cluster VVV-CL001",
+          "1 Introduction"
+        ],
+        "tipo": "otra",
+        "linea_inicio": 80,
+        "linea_fin": 111
+      }
+    ]
+  },
+  {
+    "numero": 15,
+    "fuente": "fernandez_trincado_2022_tonantzintla_2.md",
+    "titulo": "CAPOS: The bulge Cluster APOgee Survey III. Spectroscopic Tomography of Tonantzintla 2",
+    "texto": "Spectroscopic Tomography of Tonantzintla 2\" authors: [\"José G. Fernández-Trincado\", \"Sandro Villanova\", \"Doug Geisler\", \"Beatriz Barbuy\", \"Dante Minniti\", \"Timothy C.",
+    "version_documento": "dfa4df3917ef36902ec38635ef41a07e31b17df94eff3c973f2575df36b1abf1",
+    "secciones": []
+  },
+  {
+    "numero": 16,
+    "fuente": "geisler_2025_capos.md",
+    "titulo": "CAPOS: The bulge Cluster APOgee Survey VIII. Final ASPCAP results for all clusters",
+    "texto": "In addition, our selection is based only on stars observed for the \"CAPOS\" program, while S24 uses all available stars without discriminating between programs; i.e., for a few of our GCs, observations were obtained with APOGEE independently of CAPOS.",
+    "version_documento": "0440267909f99bf84576641c4589143e074cd48a4629a0a6f3c54c514a8a3043",
+    "secciones": [
+      {
+        "id": "s9",
+        "titulo": "3.1 Comparison to Schiavon et al. (2024) VAC",
+        "ruta": [
+          "Documento",
+          "CAPOS: The bulge Cluster APOgee Survey VIII. Final ASPCAP results for all clusters",
+          "3 Cluster membership selection",
+          "3.1 Comparison to Schiavon et al. (2024) VAC"
+        ],
+        "tipo": "otra",
+        "linea_inicio": 124,
+        "linea_fin": 225
+      }
+    ]
+  },
+  {
+    "numero": 17,
+    "fuente": "haro_moya_2026_vvv_cl001.md",
+    "titulo": "Infrared photometry and Calcium triplet spectroscopy of the most metal-poor in-situ globular cluster VVV-CL001",
+    "texto": "of [28](https://arxiv.org/html/2511.13161v1#bib.bib32) but not with that of [57](https://arxiv.org/html/2511.13161v1#bib.bib31).",
+    "version_documento": "26edff534ac4b99bad506dd8cbe025158a39654babbba46320b0f6ac6bc34f59",
+    "secciones": [
+      {
+        "id": "s21",
+        "titulo": "6 Discussion and Conclusions",
+        "ruta": [
+          "Documento",
+          "Infrared photometry and Calcium triplet spectroscopy of the most metal-poor in-situ globular cluster VVV-CL001",
+          "6 Discussion and Conclusions"
+        ],
+        "tipo": "conclusiones",
+        "linea_inicio": 466,
+        "linea_fin": 501
+      }
+    ]
+  },
+  {
+    "numero": 18,
+    "fuente": "fernandez_trincado_2022_tonantzintla_2.md",
+    "titulo": "CAPOS: The bulge Cluster APOgee Survey III. Spectroscopic Tomography of Tonantzintla 2",
+    "texto": "gure [4](https://arxiv.org/html/2110.10700v1#S4.F4)), thus supporting a genuine Galactic origin for Ton 2. This is also well-supported by its dynamical history (see Section [9](https://arxiv.org/html/2110.10700v1#S9)).\n\n### 7.2 The odd-Z element: Al\n\nWe find that Ton 2 exhibits a mean aluminium enrichment of $\\langle$\\[Al/Fe\\]$\\rangle=+0.39\\pm 0.04$, with a dispersion of 0.05$\\pm$0.01 dex. We did not find a strong variation in \\[Al/Fe\\] beyond the typical errors. As before, the cluster outlier is the star with the lowest \\[Al/Fe\\] abundance ratio in our sample. Unfortunately, beyond this cluster outlier, and due to the small sample size of Ton 2, we are unable to identify any clear \\[Al/Fe\\] variation in Ton 2. It is worth to mentioning that both the Pearson’s and Spearman’s rank coefficients presented in Figure [5](https://arxiv.org/html/2110.10700v1#S6.F5) do not support the prevalence of an apparent Al-Ce correlation in Ton 2. Thus, with the present data, we do not find evidence for a clear \\[Al/Fe\\]–\\[Ce/Fe\\] correlation in Ton 2.\n\nMoreover, it is important to notice that the possible absence of a spread in Al appears consistent with expectations of AGB nucleosynthesis ([Ventura & D’Antona, 2008](https://arxiv.org/html/2110.10700v1#bib.bib99); [Ventura et al., 2016](https://arxiv.org/html/2110.10700v1#bib.bib100); [Karakas & Lattanzio, 2014](https://arxiv.org/html/2110.10700v1#bib.bib52); [Crestani et al., 2019](https://arxiv.org/html/2110.10700v1#bib.bib19)), and its expected low production in relatively high metallicity GC stars such as observed in Ton 2. Figure [5](h\n\n0v1#bib.bib52); [Crestani et al., 2019](https://arxiv.org/html/2110.10700v1#bib.bib19)), and its expected low production in relatively high metallicity GC stars such as observed in Ton 2. Figure [5](https://arxiv.org/html/2110.10700v1#S6.F5)(a) shows no clear signs of an Mg-Al anti-correlation in Ton 2, which is consistent with no net production of these elements, rather, just the result of the conversion of Mg into Al during the Mg-Al cycle ([Pancino et al., 2017](https://arxiv.org/html/2110.10700v1#bib.bib77), e.g.,).\n\nFigure [5](https://arxiv.org/html/2110.10700v1#S6.F5)(d) also reveals that Ton 2 exhibits a mean $\\langle$\\[Si/Fe\\]$\\rangle=+0.33\\pm 0.06$, comparable to the aluminium enrichment as expected from the breakout in the Mg–Al cycle ([Pancino et al., 2017](https://arxiv.org/html/2110.10700v1#bib.bib77)), i.e., with Al-rich stars that also present enrichment in Si. However, we find a small \\[Si/Fe\\] scatter ($<0.13$ dex) for Ton 2, with a non statistically significant Si-Al correlation, as the \\[Al/Fe\\] and \\[Si/Fe\\] abundance ratios of stars in Ton 2 concentrate tightly around the mean, a typical behavior observed in almost all the relatively high-metallicity (\\[Fe/H\\]$>-1$) Galactic GCs ([Pancino et al., 2017](https://arxiv.org/html/2110.10700v1#bib.bib77); [Masseron et al., 2019](https://arxiv.org/html/2110.10700v1#bib.bib64); [Mészáros et al., 2020](https://arxiv.org/html/2110.10700v1#bib.bib68); [Geisler et al., 2021](https://arxiv.org/html/2110.10700v1#bib.bib42), see, e.g.,).\n\n### 7.3 The light-elements: C and N\n\nTon 2 exhibits a high enrichment in nitroge",
+    "version_documento": "dfa4df3917ef36902ec38635ef41a07e31b17df94eff3c973f2575df36b1abf1",
+    "secciones": [
+      {
+        "id": "s13",
+        "titulo": "7.1 The iron-peak elements: Fe and Ni",
+        "ruta": [
+          "Documento",
+          "CAPOS: The bulge Cluster APOgee Survey III. Spectroscopic Tomography of Tonantzintla 2",
+          "7 Elemental abundances",
+          "7.1 The iron-peak elements: Fe and Ni"
+        ],
+        "tipo": "otra",
+        "linea_inicio": 193,
+        "linea_fin": 204
+      },
+      {
+        "id": "s14",
+        "titulo": "7.2 The odd-Z element: Al",
+        "ruta": [
+          "Documento",
+          "CAPOS: The bulge Cluster APOgee Survey III. Spectroscopic Tomography of Tonantzintla 2",
+          "7 Elemental abundances",
+          "7.2 The odd-Z element: Al"
+        ],
+        "tipo": "otra",
+        "linea_inicio": 205,
+        "linea_fin": 212
+      }
+    ]
+  },
+  {
+    "numero": 19,
+    "fuente": "geisler_2025_capos.md",
+    "titulo": "CAPOS: The bulge Cluster APOgee Survey VIII. Final ASPCAP results for all clusters",
+    "texto": "NGC 6717: Our metallicity value is -1.17$\\pm 0.05$, from only 2 members with SNR$>$70, both 1P stars. This is yet another intermediate metallicity cluster.",
+    "version_documento": "0440267909f99bf84576641c4589143e074cd48a4629a0a6f3c54c514a8a3043",
+    "secciones": [
+      {
+        "id": "s12",
+        "titulo": "5.1 Metallicity",
+        "ruta": [
+          "Documento",
+          "CAPOS: The bulge Cluster APOgee Survey VIII. Final ASPCAP results for all clusters",
+          "5 Fundamental cluster parameters: Mean metallicities, \\[$\\alpha$/Fe\\] abundances, and radial velocities",
+          "5.1 Metallicity"
+        ],
+        "tipo": "otra",
+        "linea_inicio": 256,
+        "linea_fin": 334
+      }
+    ]
+  },
+  {
+    "numero": 20,
+    "fuente": "haro_moya_2026_vvv_cl001.md",
+    "titulo": "Infrared photometry and Calcium triplet spectroscopy of the most metal-poor in-situ globular cluster VVV-CL001",
+    "texto": "These results suggest that VVV-CL001 is a small ($r_{t}=7.6$ pc at a distance of 7.5 kpc) and sparse (concentration parameter $c=0.57$) object, very similar to the smallest Galactic GCs such as Whiting 1 ([Carraro et al., 2007](https://arxiv.org/html/2511.13161v1#bib.bib16), c=0.55,), FSR1735 ([Carballo-Bello et al., 2016](https://arxiv.org/html/2511.13161v1#bib.bib15), c=0.56,), and Palomar 10 ([Kaisler et al., 1997](https://arxiv.org/html/2511.13161v1#bib.bib14), c=0.58,). However, we consider this result only indicative and not fully reliable because a King profile should be inappropriate to describe a small cluster embedded in the gravitationally complex inner Galactic regions.",
+    "version_documento": "26edff534ac4b99bad506dd8cbe025158a39654babbba46320b0f6ac6bc34f59",
+    "secciones": [
+      {
+        "id": "s15",
+        "titulo": "4.1 Cluster center and density profile",
+        "ruta": [
+          "Documento",
+          "Infrared photometry and Calcium triplet spectroscopy of the most metal-poor in-situ globular cluster VVV-CL001",
+          "4 Infrared photometry",
+          "4.1 Cluster center and density profile"
+        ],
+        "tipo": "otra",
+        "linea_inicio": 282,
+        "linea_fin": 291
+      },
+      {
+        "id": "s16",
+        "titulo": "4.2 Proper motions",
+        "ruta": [
+          "Documento",
+          "Infrared photometry and Calcium triplet spectroscopy of the most metal-poor in-situ globular cluster VVV-CL001",
+          "4 Infrared photometry",
+          "4.2 Proper motions"
+        ],
+        "tipo": "otra",
+        "linea_inicio": 292,
+        "linea_fin": 313
+      }
+    ]
+  },
+  {
+    "numero": 21,
+    "fuente": "fernandez_trincado_2022_tonantzintla_2.md",
+    "titulo": "CAPOS: The bulge Cluster APOgee Survey III. Spectroscopic Tomography of Tonantzintla 2",
+    "texto": "The derived mean cluster metallicity is \\[Fe/H\\]$=-0.70\\pm 0.05$, with no evidence for an intrinsic metallicity spread.",
+    "version_documento": "dfa4df3917ef36902ec38635ef41a07e31b17df94eff3c973f2575df36b1abf1",
+    "secciones": [
+      {
+        "id": "s3",
+        "titulo": "Autores y afiliaciones",
+        "ruta": [
+          "Documento",
+          "CAPOS: The bulge Cluster APOgee Survey III. Spectroscopic Tomography of Tonantzintla 2",
+          "Autores y afiliaciones"
+        ],
+        "tipo": "otra",
+        "linea_inicio": 30,
+        "linea_fin": 57
+      },
+      {
+        "id": "s4",
+        "titulo": "Abstract",
+        "ruta": [
+          "Documento",
+          "CAPOS: The bulge Cluster APOgee Survey III. Spectroscopic Tomography of Tonantzintla 2",
+          "Abstract"
+        ],
+        "tipo": "resumen",
+        "linea_inicio": 58,
+        "linea_fin": 61
+      }
+    ]
+  },
+  {
+    "numero": 22,
+    "fuente": "geisler_2025_capos.md",
+    "titulo": "CAPOS: The bulge Cluster APOgee Survey VIII. Final ASPCAP results for all clusters",
+    "texto": "2005) and Ruprecht 106 (Villanova et al. 2013).",
+    "version_documento": "0440267909f99bf84576641c4589143e074cd48a4629a0a6f3c54c514a8a3043",
+    "secciones": [
+      {
+        "id": "s22",
+        "titulo": "7.4 \\[$\\alpha$/Fe\\] of in situ vs. ex situ GCs",
+        "ruta": [
+          "Documento",
+          "CAPOS: The bulge Cluster APOgee Survey VIII. Final ASPCAP results for all clusters",
+          "7 Major implications",
+          "7.4 \\[$\\alpha$/Fe\\] of in situ vs. ex situ GCs"
+        ],
+        "tipo": "otra",
+        "linea_inicio": 533,
+        "linea_fin": 558
+      }
+    ]
+  },
+  {
+    "numero": 23,
+    "fuente": "haro_moya_2026_vvv_cl001.md",
+    "titulo": "Infrared photometry and Calcium triplet spectroscopy of the most metal-poor in-situ globular cluster VVV-CL001",
+    "texto": "ations for VVV-CL001. We show the most likely current position (large orange circle) and the corresponding orbit (white curve) showing its past -150 Myr orbit (solid) and future 150 Myr orbit (dashed) seen in the $X\\!-\\!Y$ plane view (top panel) and the $X\\!-\\!Z$ view (bottom panel). To avoid crowding we plot a sub-sample of 20 randomly selected orbits from the total of $10^{4}$ orbits, showing their current positions (smaller circles), their past orbits (green) and future orbits (purple). The density probability (color map) shows the regions that the orbits inhabit. The stellar surface mass density contours of the MW bar and inner disk model of [75](https://arxiv.org/html/2511.13161v1#bib.bib66) reveal that this cluster lives between the inner disk and the bar/bulge region. We also plot the Sun’s position. We note here that in this frame the MW and the bar rotate clock-wise, with the bar having a rotation period of $T_{\\rm bar}\\!=\\!157\\,{\\rm Myr}$.\n\nConsidering this set-up for the potential and the cluster coordinates, we computed the orbital properties of VVV-CL001. To explore the effects of uncertainties, we adopted a Monte Carlo method by randomly sampling $10^{4}$ values from normal distributions with standard deviations with sizes taken from the estimated errors in the coordinates shown in Table [4](https://arxiv.org/html/2511.13161v1#S4.T4). We also sample values for the bar pattern speed to account for this uncertainty. We took the orbital integration time of 6 Gyr ($5\\,{\\rm Gyr}$ into the past and $1\\,{\\rm Gyr}$ into the future). While arbitrary, this time is long\n\nbar pattern speed to account for this uncertainty. We took the orbital integration time of 6 Gyr ($5\\,{\\rm Gyr}$ into the past and $1\\,{\\rm Gyr}$ into the future). While arbitrary, this time is long enough to consider multiple orbital timescales for the cluster to explore phase-space, where we find typical orbital periods of $T_{\\phi}\\!\\sim\\!100\\,{\\rm Myr}$. Longer orbital integrations would be comparable to changes in the MW potential evolution and/or possible orbital interactions, which would propagate these time-dependent uncertainties into the orbital parameters. Furthermore, we tested longer or shorter integration time intervals, finding similar results. From the resulting orbital distributions, we calculated the medians and 1-sigma confidence values of the orbital properties such as the pericenter ($r_{\\rm peri}$), the apocenter ($r_{\\rm apo}$), the maximum vertical height ($|Z|_{\\rm max}$), eccentricity ($e=(r_{\\rm apo}-r_{\\rm peri})(r_{\\rm apo}+r_{\\rm peri})^{-1}$), and additional relevant orbital properties. These properties are then compared with the current structural properties of the MW bulge, bar and disk. We note that in this reference system, where the Sun is located at $X\\!=\\!-8.2\\,{\\rm kpc}$, the MW disk and bar have a clockwise rotation and, therefore, they have negative $Z$-axis specific angular momentum ($lz<0\\,{\\rm kpc\\,km/s}$).\n\n<span id=\"S5.T5\"></span>\n\nTable 5: VVV-CL001 orbital parameters.",
+    "version_documento": "26edff534ac4b99bad506dd8cbe025158a39654babbba46320b0f6ac6bc34f59",
+    "secciones": [
+      {
+        "id": "s20",
+        "titulo": "5 Orbital properties",
+        "ruta": [
+          "Documento",
+          "Infrared photometry and Calcium triplet spectroscopy of the most metal-poor in-situ globular cluster VVV-CL001",
+          "5 Orbital properties"
+        ],
+        "tipo": "otra",
+        "linea_inicio": 423,
+        "linea_fin": 465
+      }
+    ]
+  }
+]

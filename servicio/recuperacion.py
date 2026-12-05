@@ -141,7 +141,7 @@ def anotar_secciones(unidades, estructura):
     return unidades
 
 
-def seleccionar_diverso(orden, limite):
+def seleccionar_diverso(orden, limite, prioritarios=()):
     """Reserva primero apartados distintos; evita gastar un sitio en el vecino ya incluido."""
     seleccion, secciones, textos = [], set(), set()
 
@@ -154,6 +154,19 @@ def seleccionar_diverso(orden, limite):
                        and not v.get("es_tabla", v.get("tabla_completa", False))
                        and u["ordinal"] == v["ordinal"] + 1 for v in seleccion)
 
+    def agregar(u):
+        seleccion.append(u)
+        textos.add(" ".join(u["texto"].split()))
+        apartado = u.get("grupo_contexto", u.get("seccion"))
+        if apartado:
+            secciones.add(apartado)
+
+    for u in prioritarios:
+        if len(seleccion) >= limite:
+            break
+        if u not in seleccion and disponible(u):
+            agregar(u)
+
     for repetir_apartado in (False, True):
         for u in orden:
             if len(seleccion) >= limite:
@@ -163,11 +176,115 @@ def seleccionar_diverso(orden, limite):
             apartado = u.get("grupo_contexto", u.get("seccion"))
             if not repetir_apartado and apartado and apartado in secciones:
                 continue
-            seleccion.append(u)
-            textos.add(" ".join(u["texto"].split()))
-            if apartado:
-                secciones.add(apartado)
+            agregar(u)
     return seleccion
+
+
+def identificadores(texto):
+    """Nombres alfanuméricos escritos en el pasaje; no contiene un catálogo de objetos."""
+    omitir = {"figure", "fig", "table", "tabla", "section", "seccion", "equation", "eq", "s", "p"}
+    texto = re.sub(r"https?://[^\s)]+", "", texto)
+    encontrados = re.findall(r"\b[A-Z][A-Za-z]{0,14}(?:[ _-]+[A-Z][a-z]{1,14})?[ _-]*\d{1,5}[A-Za-z]?\b", texto)
+    return list(dict.fromkeys(normalizar(n) for n in encontrados
+                             if normalizar(n).split()[0] not in omitir))
+
+
+CALIFICADORES = set("weak evidence non detection detections absence lack reasons reason distinction between observational limits limit limited limitations limitation sample size few small only why cause causes or no not without except none possible possibly debil evidencia ausencia deteccion razones motivos limites limitaciones muestra porque sin excepto ninguna ningun".split())
+NEGACION = {"without", "except", "neither", "absence", "lack", "undetected", "nondetection", "sin", "excepto", "ausencia"}
+BUSCAR_AUSENCIA = NEGACION | {"weak", "non", "no", "not", "none", "limited", "limitations", "limits", "debil", "limitaciones"}
+
+
+def ventana_evidencia(unidad, necesidad, contexto=""):
+    """Relaciona la ausencia con su tema en una frase, no en todo el fragmento."""
+    if not set(terminos(necesidad)) & BUSCAR_AUSENCIA:
+        return 0, unidad["texto"]
+    siglas = unidad.get("siglas", {})
+    tema = claves_consulta(necesidad, siglas) - CALIFICADORES
+    if not tema:
+        tema = claves_consulta(contexto, siglas) - CALIFICADORES
+    mejor = (0, unidad["texto"])
+    for frase in re.split(r"(?<=[.!?])\s+|\n\s*\n", unidad["texto"]):
+        palabras = set(terminos(frase))
+        for sigla, expansion in siglas.items():
+            if {sigla, sigla + "s"} & palabras:
+                palabras.update(terminos(expansion))
+        coincidencias = len(tema & palabras)
+        fuerza = 2 if palabras & NEGACION else 1 if palabras & {"no", "not", "none", "never", "nunca"} else 0
+        puntos = fuerza * coincidencias
+        if puntos > mejor[0]:
+            mejor = (puntos, frase)
+    return mejor
+
+
+def cubrir_necesidades(opciones, necesidades, rankings, limite, contexto=""):
+    """Reserva evidencia de cada parte y contexto del mismo objeto en la misma fuente."""
+    if not necesidades or limite < 2:
+        return []
+    grupos, focos = [], {}
+    ids = {u["id"] for u in opciones}
+    for necesidad in necesidades:
+        lexical = puntuar_palabras(opciones, [necesidad])
+        semantico = Counter()
+        locales = [[i for i in dict.fromkeys(r) if i in ids] for r in rankings.get(necesidad, [])]
+        locales = [r for r in locales if r]
+        for r in locales:
+            for puesto, id_ in enumerate(r, 1):
+                semantico[id_] += 1 / ((60 + puesto) * len(locales))
+        por_palabras = sorted(opciones, key=lambda u: (-lexical[u["id"]], u["ordinal"]))
+        for puesto, u in enumerate(por_palabras, 1):
+            if lexical[u["id"]] > 0:
+                semantico[u["id"]] += 2 / (60 + puesto)
+        evidencia = {u["id"]: ventana_evidencia(u, necesidad, contexto) for u in opciones}
+        for id_, (puntos, frase) in evidencia.items():
+            if puntos > focos.get(id_, (0, ""))[0]:
+                focos[id_] = (puntos, frase)
+        for u in opciones:
+            if u["id"] in focos:
+                u["foco"] = focos[u["id"]][1]
+        grupos.append(sorted((u for u in opciones if semantico[u["id"]] > 0),
+                             key=lambda u: (-evidencia[u["id"]][0], -semantico[u["id"]], -lexical[u["id"]], u["ordinal"])))
+    iniciales = []
+    reserva = max(1, limite - 2)
+    for posicion in range(2):
+        for grupo in grupos:
+            candidato = next((u for u in grupo if u not in iniciales), None)
+            if candidato and len(iniciales) < reserva:
+                iniciales.append(candidato)
+    ampliaciones = []
+    for u in iniciales:
+        if u.get("es_tabla") or u.get("seccion_tipo") == "bibliografia":
+            continue
+        for nombre in identificadores(focos.get(u["id"], (0, u["texto"]))[1]):
+            candidatos = [v for v in opciones if v not in iniciales and v not in ampliaciones
+                          and not v.get("es_tabla") and v.get("seccion_tipo") != "bibliografia"
+                          and re.search(rf"\b{re.escape(nombre)}\b", normalizar(v["texto"]))]
+            if not candidatos:
+                continue
+            puntos = puntuar_palabras(candidatos, [nombre + " " + " ".join(necesidades) +
+                                                 " sample size members measurements uncertainty limits"])
+            def contexto_identificador(v):
+                frases = re.split(r"(?<=[.!?])\s+|\n\s*\n", v["texto"])
+                for n, frase in enumerate(frases):
+                    if re.search(rf"\b{re.escape(nombre)}\b", normalizar(frase)):
+                        return " ".join(frases[n:n + 2])
+                return ""
+            def calidad(v):
+                cerca = contexto_identificador(v)
+                palabras = set(terminos(cerca))
+                limites = len(palabras & {"only", "few", "small", "limited", "uncertain", "insufficient",
+                                         "uncertainty", "errors", "unreliable", "pocos", "solo", "limitada"})
+                muestra_reducida = bool(re.search(
+                    r"\b(?:only|just|few|small|limited|insufficient|pocos|solo)\b(?:\s+\w+){0,4}\s+"
+                    r"(?:samples?|members?|measurements?|observations?|stars?|patients?|participants?|"
+                    r"trials?|readings?|events?|replicates?|mediciones|muestras|miembros)\b",
+                    normalizar(cerca)))
+                return (muestra_reducida, limites, puntos[v["id"]], -v["ordinal"])
+            elegido = max(candidatos, key=calidad)
+            elegido["foco"] = contexto_identificador(elegido)
+            ampliaciones.append(elegido)
+            if len(ampliaciones) >= min(2, limite - len(iniciales)):
+                return iniciales + ampliaciones
+    return iniciales + ampliaciones
 
 
 def puntuar_palabras(unidades, consultas):
@@ -221,7 +338,7 @@ def presupuestos(documentos, limite_por_fuente, prioridades=()):
 
 
 def combinar(unidades, rankings, consultas, objetivo="pasaje", limite_por_fuente=5, tablas_preferidas=None,
-             secciones_cubiertas=None, prioridades=()):
+             secciones_cubiertas=None, prioridades=(), necesidades=(), rankings_necesidades=None):
     """Mezcla rankings y reserva espacio para cada documento solicitado."""
     lexical = puntuar_palabras(unidades, consultas)
     por_doc = {}
@@ -261,6 +378,8 @@ def combinar(unidades, rankings, consultas, objetivo="pasaje", limite_por_fuente
             tablas = [u for u in orden_palabras if u.get("tabla_completa") and
                       (u["id"] in tablas_preferidas if tablas_preferidas is not None else lexical[u["id"]] > 0)]
             orden = tablas[:2] + [u for u in orden if u not in tablas[:2]]
-        elegidas.append(seleccionar_diverso(orden, cupos[doc]))
+        prioritarios = cubrir_necesidades(opciones, necesidades, rankings_necesidades or {}, cupos[doc],
+                                         consultas[0] if consultas else "")
+        elegidas.append(seleccionar_diverso(orden, cupos[doc], prioritarios))
     # Intercala fuentes: una fuente no puede ocupar todo el contexto.
     return [grupo[n] for n in range(max(cupos.values(), default=0)) for grupo in elegidas if n < len(grupo)]

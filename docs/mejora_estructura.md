@@ -67,3 +67,5 @@ El siguiente paso es probar la app con tus preguntas y revisar los fallos que ap
 ## Recuperación y revisión estándar — 5 de diciembre
 
 La [iteración de recuperación diversa](diversidad_recuperacion_20261205.md) añade selección por apartados y una revisión local automática para nuevas cargas. El procedimiento se aplica al material de cada catálogo, sin respuestas escritas para estos papers. Las 239 pruebas locales pasan; el control mecánico del catálogo actual no encontró incidencias. La respuesta científica sobre poblaciones múltiples sigue siendo parcial y queda abierta para revisión.
+
+Una [iteración posterior de cobertura](cobertura_recuperacion_20261205.md) añadió necesidades de evidencia, contexto del mismo objeto y presentación por caso. Las pruebas locales dieron 252 aprobadas y 3 omitidas. Recuperó los tres contenidos esperados con un plan fijado, pero la última petición normal de la interfaz siguió parcial. Ese límite queda abierto.

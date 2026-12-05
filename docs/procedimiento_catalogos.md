@@ -120,6 +120,8 @@ El registro debe permitir reconstruir qué archivos se cargaron, qué versión d
 
 ## Cuándo repetir cada revisión
 
+La búsqueda separa las necesidades de evidencia de las preguntas compuestas y puede completar los casos con pasajes de la misma fuente. Es un mecanismo compartido por los catálogos. La [revisión del 5 de diciembre](cobertura_recuperacion_20261205.md) documenta una mejora controlada y una respuesta normal que sigue parcial; no debe tomarse como una validación científica automática de nuevas cargas.
+
 | Cambio | Revisión necesaria |
 |---|---|
 | Otra persona usa el mismo catálogo, sin cambios | Comprobar que abrió el catálogo correcto; no repetir indexación ni todo el cuestionario. |

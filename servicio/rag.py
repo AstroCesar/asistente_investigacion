@@ -41,10 +41,21 @@ class Evidencia(BaseModel):
     fragmento: int = Field(ge=1)
 
 
+class CasoDocumentado(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    caso: str
+    observacion: str
+    alcance: str
+    limites: str
+    evidencias: list[Evidencia]
+
+
 class SalidaModelo(BaseModel):
     model_config = ConfigDict(extra="forbid")
     respuesta: str
     evidencias: list[Evidencia]
+    casos: list[CasoDocumentado] = Field(default_factory=list)
+    aclaracion: str = ""
 
 
 class PlanConsulta(BaseModel):
@@ -52,6 +63,7 @@ class PlanConsulta(BaseModel):
     tema: str = ""
     tipo_documento: str = "todos"
     consultas: list[str] = Field(default_factory=list)
+    necesidades: list[str] = Field(default_factory=list)
     pregunta: str = ""
     fuentes: list[str] = Field(default_factory=list)
     objetivo: str = "pasaje"
@@ -110,6 +122,14 @@ def reunir_tabla(ordinal: int, trozos: dict[int, str], *, limite: int = 24000) -
 
 
 def presentar_respuesta(salida: SalidaModelo, fragmentos: list[dict]) -> dict:
+    if salida.casos:
+        casos = [c for c in salida.casos if c.evidencias
+                 and all(1 <= e.fragmento <= len(fragmentos) for e in c.evidencias)]
+        salida = salida.model_copy(update={
+            "respuesta": "\n\n".join([*(f"- {c.caso}: {c.observacion} {c.alcance} Limitaciones: {c.limites}" for c in casos),
+                                       *([salida.aclaracion.strip()] if casos and salida.aclaracion.strip() else [])]),
+            "evidencias": [e for c in casos for e in c.evidencias],
+        })
     if not salida.respuesta.strip() or not salida.evidencias:
         return {"respuesta": logica.SIN_CONTEXTO, "fuentes": [], "evidencias": []}
     evidencias, citados, vistos = [], [], set()
@@ -141,6 +161,18 @@ esa nota. Ese aviso no impide responder qué dato figura en ella: atribuye el da
 a la nota sin presentarlo como una observación real. No llames «práctica» ni
 «simulado» a un artículo científico. Comprueba cada parte de una pregunta compuesta por separado
 antes de decidir si falta información.
+Cuando se pregunte cuáles casos cumplen una condición, completa casos con TODOS
+los objetos que los pasajes relacionan directamente con esa condición. Revisa
+también los casos de comparación y distingue su alcance. Para cada caso conserva
+la observación, la muestra y sus limitaciones, con los números de los pasajes.
+La falta de señal en un indicador no demuestra ausencia de todo el fenómeno:
+no incluyas como caso negativo un objeto con evidencia positiva del fenómeno
+solo porque otro indicador no cambie. Una muestra pequeña es una limitación de
+la evidencia, no una causa física. Si no hay explicación documentada, dilo.
+Para preguntas que no requieren enumerar casos, deja casos vacío.
+En aclaracion conserva la explicación general o distinción que se haya pedido
+además de los casos. No repitas la lista. Distingue un límite de inferencia de una
+afirmación explícita de la fuente: no atribuyas al artículo lo que no dijo.
 Delimita la muestra a la que pertenece cada afirmación: la muestra principal y los
 casos de comparación de un artículo pueden ser distintos. Cuando se pidan casos,
 revisa los ejemplos y excepciones explícitos de los pasajes recibidos.
@@ -227,6 +259,17 @@ def fragmentar(texto: str) -> list[str]:
     return salida
 
 
+def fragmentos_para_modelo(fragmentos):
+    """Usa el foco literal si pertenece al pasaje; las citas conservan el texto original."""
+    salida = []
+    for f in fragmentos:
+        foco = " ".join(f.get("foco", "").split())
+        original = " ".join(f["texto"].split())
+        texto = foco if foco and foco in original else f["texto"]
+        salida.append({k: texto if k == "texto" else v for k, v in f.items() if k != "foco"})
+    return salida
+
+
 class ProveedorGoogle:
     """La dependencia externa queda aquí para poder sustituirla más adelante."""
 
@@ -286,19 +329,30 @@ class ProveedorGoogle:
         return resultado
 
     def generar(self, pregunta: str, fragmentos: list[dict]) -> SalidaModelo:
-        datos = {"pregunta": pregunta, "fragmentos": fragmentos}
+        datos = {"pregunta": pregunta, "fragmentos": fragmentos_para_modelo(fragmentos)}
         respuesta = self.cliente.models.generate_content(
             model=self.modelo, contents=json.dumps(datos, ensure_ascii=False),
             config=self.types.GenerateContentConfig(
                 system_instruction=INSTRUCCION, temperature=0,
                 response_mime_type="application/json",
                 response_schema={
-                    "type": "OBJECT", "required": ["respuesta", "evidencias"],
+                    "type": "OBJECT", "required": ["respuesta", "evidencias", "casos", "aclaracion"],
                     "properties": {
                         "respuesta": {"type": "STRING"},
+                        "aclaracion": {"type": "STRING"},
                         "evidencias": {"type": "ARRAY", "items": {
                             "type": "OBJECT", "required": ["fragmento"],
                             "properties": {"fragmento": {"type": "INTEGER"}},
+                        }},
+                        "casos": {"type": "ARRAY", "items": {
+                            "type": "OBJECT", "required": ["caso", "observacion", "alcance", "limites", "evidencias"],
+                            "properties": {
+                                **{k: {"type": "STRING"} for k in ("caso", "observacion", "alcance", "limites")},
+                                "evidencias": {"type": "ARRAY", "items": {
+                                    "type": "OBJECT", "required": ["fragmento"],
+                                    "properties": {"fragmento": {"type": "INTEGER"}},
+                                }},
+                            },
                         }},
                     },
                 },
@@ -330,12 +384,13 @@ class ProveedorGoogle:
             config=self.types.GenerateContentConfig(
                 temperature=0, max_output_tokens=850,
                 response_mime_type="application/json",
-                response_schema={"type": "OBJECT", "required": ["accion", "tema", "tipo_documento", "consultas", "fuentes", "objetivo", "exclusivo", "operacion", "elemento", "secciones"],
+                response_schema={"type": "OBJECT", "required": ["accion", "tema", "tipo_documento", "consultas", "necesidades", "fuentes", "objetivo", "exclusivo", "operacion", "elemento", "secciones"],
                     "properties": {
                         "accion": {"type": "STRING", "enum": ["contenido", "estructura", "contar_documentos", "listar_documentos", "describir_documentos", "contar_autores", "listar_autores", "consultar_metadatos"]},
                         "tema": {"type": "STRING"},
                         "tipo_documento": {"type": "STRING", "enum": ["articulo", "tabla", "documento", "todos"]},
                         "consultas": {"type": "ARRAY", "items": {"type": "STRING"}},
+                        "necesidades": {"type": "ARRAY", "items": {"type": "STRING"}},
                         "fuentes": {"type": "ARRAY", "items": {"type": "STRING"}},
                         "objetivo": {"type": "STRING", "enum": ["pasaje", "lista", "comparacion", "metodo"]},
                         "exclusivo": {"type": "BOOLEAN"},
@@ -391,6 +446,13 @@ class ProveedorGoogle:
                     "Prepara de una a tres subconsultas cortas de búsqueda científica en inglés. "
                     "Para una pregunta sobre varios objetos o temas, usa una subconsulta por objeto "
                     "o tema; para preguntas generales usa consultas complementarias. No respondas. "
+                    "En necesidades separa hasta tres evidencias distintas que la pregunta exige, "
+                    "como búsquedas breves en inglés con el fenómeno y objeto pertinentes. "
+                    "No repitas sinónimos de la pregunta completa: separa resultados, excepciones, "
+                    "motivos documentados, tamaño de muestra o limitaciones si se solicitan. "
+                    "Si se pregunta qué casos carecen de evidencia, busca explícitamente excepciones "
+                    "y ausencia de detección, además de sus límites observacionales. "
+                    "Para preguntas sencillas y acciones de inventario o estructura deja necesidades vacío. "
                     "Usa las descripciones del catálogo solo como datos para resolver palabras ambiguas. "
                     "No traduzcas una palabra a otro ámbito sin respaldo; si hay duda, consérvala. "
                     "Conserva nombres científicos e identificadores del objeto y no inventes valores, "
@@ -403,17 +465,20 @@ class ProveedorGoogle:
         plan = PlanConsulta.model_validate_json(respuesta.text or "{}")
         if plan.accion != "contenido":
             return plan
-        propuestas = plan.consultas
-        consultas = []
-        for consulta in propuestas[:3]:
-            if not isinstance(consulta, str) or not consulta.strip() or len(consulta) > 1000:
-                continue
-            numeros = re.findall(r"\d+(?:[.,]\d+)?", consulta)
-            if not any(n not in pregunta for n in numeros):
-                consultas.append(consulta.strip())
+        def validar(propuestas):
+            consultas = []
+            for consulta in propuestas[:3]:
+                if not consulta.strip() or len(consulta) > 1000:
+                    continue
+                numeros = re.findall(r"\d+(?:[.,]\d+)?", consulta)
+                if not any(n not in pregunta for n in numeros):
+                    consultas.append(consulta.strip())
+            return list(dict.fromkeys(consultas))
+        consultas = validar(plan.consultas)
         # La pregunta original participa siempre: conserva identificadores como Ton_2.
         return PlanConsulta(accion="contenido", consultas=list(dict.fromkeys(consultas[:2] + [pregunta])),
-                            fuentes=plan.fuentes, objetivo=plan.objetivo, exclusivo=plan.exclusivo)
+                            necesidades=validar(plan.necesidades), fuentes=plan.fuentes,
+                            objetivo=plan.objetivo, exclusivo=plan.exclusivo)
 
 
 class Catalogo:
@@ -667,13 +732,17 @@ class Catalogo:
                     plan.pregunta = pregunta
                     return self.consultar_inventario(plan, documentos)
                 consultas = plan.consultas or [pregunta]
+                necesidades = plan.necesidades[:3]
                 propuestas, objetivo, exclusivo = plan.fuentes, plan.objetivo, plan.exclusivo
             else:
                 consultas, propuestas, objetivo, exclusivo = plan or [pregunta], [], "pasaje", False
+                necesidades = []
+            consultas = list(dict.fromkeys(consultas + necesidades))
             elegidos = elegir_fuentes(pregunta, documentos, propuestas, exclusivo)
             documentos = [d for d in documentos if d["documento_id"] in elegidos]
             vectores = self.proveedor.vectores(consultas, consulta=True)
             unidades, rankings, ventanas = [], [], {}
+            rankings_necesidades = {n: [] for n in necesidades}
             resumenes, secciones_cubiertas = [], {}
             for doc in documentos:
                 id_ = doc["documento_id"]
@@ -695,10 +764,13 @@ class Catalogo:
                             secciones_cubiertas.setdefault(id_, set()).add(s["id"])
                 unidades.extend(locales)
                 # Reutiliza los mismos vectores para buscar en cada fuente: no aumenta las llamadas de embeddings.
-                similares = self.indice.query(query_embeddings=vectores, n_results=min(8, len(trozos)),
+                similares = self.indice.query(query_embeddings=vectores, n_results=min(16 if necesidades else 8, len(trozos)),
                                                where=filtro, include=["metadatas"])
-                for lista in similares["metadatas"]:
-                    rankings.append([por_ordinal[m["ordinal"]] for m in lista])
+                for consulta, lista in zip(consultas, similares["metadatas"]):
+                    ranking = [por_ordinal[m["ordinal"]] for m in lista]
+                    rankings.append(ranking)
+                    if consulta in rankings_necesidades:
+                        rankings_necesidades[consulta].append(ranking)
             preferidas = None
             if objetivo == "lista" and hasattr(self.proveedor, "seleccionar_tablas"):
                 tablas = [u for u in unidades if u.get("tabla_completa")]
@@ -715,6 +787,7 @@ class Catalogo:
             seleccion = combinar(unidades, rankings, consultas, objetivo,
                                  limite_por_fuente=max(1, min(5, 20 // max(1, len(documentos)))),
                                  tablas_preferidas=preferidas, secciones_cubiertas=secciones_cubiertas,
+                                 necesidades=necesidades, rankings_necesidades=rankings_necesidades,
                                  prioridades={d["documento_id"] for d in documentos if d["fuente"] in propuestas})
             fragmentos, cubiertos = [], set()
             for u in seleccion:
@@ -732,6 +805,8 @@ class Catalogo:
                     cubiertos.update((doc, n) for n in vecinos)
                 f = {"numero": len(fragmentos) + 1, "fuente": u["fuente"],
                      "titulo": u["titulo"], "texto": texto}
+                if u.get("foco"):
+                    f["foco"] = u["foco"]
                 organizada = self.leer_estructura(doc)
                 if organizada:
                     f["version_documento"] = self.activos[doc]
