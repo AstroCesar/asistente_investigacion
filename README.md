@@ -24,7 +24,8 @@ Si no tienes configuración, copia `.env.example` como `.env` con `Copy-Item .en
 | Variable | Uso |
 |---|---|
 | `API_KEY` | Secreto del proveedor, configurado solo en tu equipo. |
-| `MODEL_NAME` | Modelo de generación; inicialmente `gemini-3.5-flash-lite`. |
+| `MODEL_NAME` | Modelo que prepara la búsqueda y selecciona tablas; inicialmente `gemini-3.5-flash-lite`. También redacta cuando `MODEL_RESPUESTA` está vacío. |
+| `MODEL_RESPUESTA` | Opcional: cambia solo el modelo que redacta. Vacío conserva el comportamiento anterior. |
 | `MODELO` | Usa `real` para consultar este catálogo. `simulado` conserva las reglas de práctica anteriores. |
 | `PERMITIR_RESPALDO` | Mantener desactivado para esta prueba; el respaldo simulado no sustituye una consulta al catálogo. |
 | `ENTORNO` | Configuración de entorno, por defecto `desarrollo`. |
@@ -61,6 +62,8 @@ Los escenarios de las notas simuladas del curso necesitan un catálogo separado.
 Al cargar un archivo se ejecuta también una revisión local de estructura y acceso a apartados. Su resumen aparece como `revision_recuperacion`; puede repetirse con `docker compose exec -T api python -m servicio.revision_recuperacion`. Este control no consume llamadas al proveedor y no certifica las respuestas científicas. El procedimiento está en [la guía de catálogos](docs/procedimiento_catalogos.md).
 
 Cada consulta aceptada guarda también su plan, candidatos, contexto enviado al modelo y respuesta. Lee el último resumen con `docker compose exec -T api python -m servicio.trazas`. La captura no añade llamadas al proveedor; su uso y límites están en [el diagnóstico de consultas](docs/diagnostico_consultas.md). El [control del bloque 41](docs/control_bloque41.md) mantiene identificada la versión conservada y lo que falta antes de entregar.
+
+El modelo que redacta puede probarse por separado, sin cambiar la búsqueda ni reconstruir el catálogo. El [ensayo de generación](experimentos/generacion/README.md) explica la comparación con contextos guardados y cómo volver al modelo anterior. Una respuesta con formato válido todavía necesita revisión de su contenido científico.
 
 ## Cómo detener
 

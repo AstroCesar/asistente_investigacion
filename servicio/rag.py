@@ -17,7 +17,7 @@ from threading import RLock
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from servicio import config, logica, trazas
+from servicio import config, generacion, logica, trazas
 from servicio.fallos_proveedor import cuota_diaria
 from servicio.recuperacion import elegir_fuentes, unidades_documento, combinar, anotar_secciones
 from servicio import estructura
@@ -329,37 +329,10 @@ class ProveedorGoogle:
         return resultado
 
     def generar(self, pregunta: str, fragmentos: list[dict]) -> SalidaModelo:
-        datos = {"pregunta": pregunta, "fragmentos": fragmentos_para_modelo(fragmentos)}
-        trazas.anotar("entrada_modelo", {**datos, "modelo": self.modelo, "instruccion": INSTRUCCION})
-        respuesta = self.cliente.models.generate_content(
-            model=self.modelo, contents=json.dumps(datos, ensure_ascii=False),
-            config=self.types.GenerateContentConfig(
-                system_instruction=INSTRUCCION, temperature=0,
-                response_mime_type="application/json",
-                response_schema={
-                    "type": "OBJECT", "required": ["respuesta", "evidencias", "casos", "aclaracion"],
-                    "properties": {
-                        "respuesta": {"type": "STRING"},
-                        "aclaracion": {"type": "STRING"},
-                        "evidencias": {"type": "ARRAY", "items": {
-                            "type": "OBJECT", "required": ["fragmento"],
-                            "properties": {"fragmento": {"type": "INTEGER"}},
-                        }},
-                        "casos": {"type": "ARRAY", "items": {
-                            "type": "OBJECT", "required": ["caso", "observacion", "alcance", "limites", "evidencias"],
-                            "properties": {
-                                **{k: {"type": "STRING"} for k in ("caso", "observacion", "alcance", "limites")},
-                                "evidencias": {"type": "ARRAY", "items": {
-                                    "type": "OBJECT", "required": ["fragmento"],
-                                    "properties": {"fragmento": {"type": "INTEGER"}},
-                                }},
-                            },
-                        }},
-                    },
-                },
-            ),
+        respuesta = generacion.generar(
+            self.cliente, self.types, modelo=config.modelo_respuesta(self.modelo),
+            pregunta=pregunta, fragmentos=fragmentos_para_modelo(fragmentos), instruccion=INSTRUCCION,
         )
-        trazas.anotar("salida_modelo", {"texto": respuesta.text})
         return SalidaModelo.model_validate_json(respuesta.text or "{}")
 
     def seleccionar_tablas(self, pregunta: str, tablas: list[dict]) -> list[int]:

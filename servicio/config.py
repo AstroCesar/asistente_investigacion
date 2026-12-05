@@ -25,6 +25,11 @@ def modelo_configurado() -> bool:
     return bool(os.getenv("API_KEY", "").strip())
 
 
+def modelo_respuesta(modelo_base: str) -> str:
+    """Vacío conserva el modelo anterior; solo cambia la redacción de respuestas."""
+    return os.getenv("MODEL_RESPUESTA", "").strip() or modelo_base
+
+
 def clave_modelo() -> str:
     """Entrega la clave al componente que la necesite, nunca al importar."""
     clave = os.getenv("API_KEY", "").strip()

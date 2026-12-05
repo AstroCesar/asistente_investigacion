@@ -7,6 +7,7 @@ services:
     environment:
       API_KEY: ${API_KEY:-}
       MODEL_NAME: ${MODEL_NAME:-gemini-3.5-flash-lite}
+      MODEL_RESPUESTA: ${MODEL_RESPUESTA:-}
       ENTORNO: ${ENTORNO:-desarrollo}
       MODELO: ${MODELO:-simulado}
       PERMITIR_RESPALDO: ${PERMITIR_RESPALDO:-0}

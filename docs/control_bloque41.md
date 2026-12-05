@@ -14,7 +14,7 @@ Sigue pendiente la lectura de ese registro por un compañero sin ayuda del autor
 
 La carpeta `_mejora_estructura_rag_20261204`, disponible en 8093, tiene su propia rama, imágenes y volumen. Conserva los tres papers y la tabla con 704 fragmentos. Las trazas de cada consulta ayudan a revisar las respuestas científicas; no sustituyen la evidencia del curso.
 
-Una repetición satisfactoria no convierte en aprobadas las respuestas anteriores ni garantiza preguntas futuras. Las últimas pruebas técnicas de esta copia son 259 aprobadas y 3 omitidas. No son las cifras del registro conservado del bloque 41.
+Una repetición satisfactoria no convierte en aprobadas las respuestas anteriores ni garantiza preguntas futuras. Tras separar el modelo de respuesta, las últimas pruebas técnicas de esta copia son 277 aprobadas y 3 omitidas. No son las cifras del registro conservado del bloque 41. El candidato Gemini 3.8 permanece sin activar por errores del proveedor y demora; los resultados están en `docs/comparacion_generacion_20261205.md`.
 
 ## Antes de entregar
 
@@ -31,4 +31,4 @@ Si se usa la versión ya conservada sin cambios de código, sus evidencias sigue
 
 Se conservaron bundles anteriores y posteriores a cada iteración, y copias independientes de los volúmenes. Para recuperar código se clona el bundle en una carpeta nueva. Para recuperar datos se utiliza un volumen nuevo, conservando el actual. No hace falta borrar el proyecto original, reescribir su historia ni eliminar volúmenes para regresar a una versión comprobada.
 
-La ubicación del respaldo más reciente está en `trazas_rag_actual.json`, en la carpeta principal del curso. Su `LEEME.txt` y `estado_despues.json` identifican la versión, los archivos y sus huellas. La configuración secreta se mantiene aparte y no forma parte de los bundles.
+La ubicación del respaldo de la separación del modelo está en `modelo_respuesta_actual.json`, en la carpeta principal del curso. Los anteriores siguen identificados en `trazas_rag_actual.json` y `reranker_rag_actual.json`. Sus archivos de lectura y estado identifican las versiones y huellas. La configuración secreta se mantiene aparte y no forma parte de los bundles.
