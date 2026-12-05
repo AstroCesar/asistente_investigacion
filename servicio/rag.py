@@ -19,7 +19,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from servicio import config, logica
 from servicio.fallos_proveedor import cuota_diaria
-from servicio.recuperacion import elegir_fuentes, unidades_documento, combinar
+from servicio.recuperacion import elegir_fuentes, unidades_documento, combinar, anotar_secciones
 from servicio import estructura
 
 RECETA_FRAGMENTOS = "tablas-por-objeto-v2"
@@ -141,7 +141,16 @@ esa nota. Ese aviso no impide responder qué dato figura en ella: atribuye el da
 a la nota sin presentarlo como una observación real. No llames «práctica» ni
 «simulado» a un artículo científico. Comprueba cada parte de una pregunta compuesta por separado
 antes de decidir si falta información.
-Si falta un dato requerido, no lo deduzcas: devuelve respuesta vacía y evidencias [].
+Delimita la muestra a la que pertenece cada afirmación: la muestra principal y los
+casos de comparación de un artículo pueden ser distintos. Cuando se pidan casos,
+revisa los ejemplos y excepciones explícitos de los pasajes recibidos.
+No detectar un fenómeno no demuestra que no exista ni que sea físicamente imposible.
+Si la pregunta presupone algo que el texto no establece, aclara esa premisa y
+explica la evidencia disponible. Distingue los motivos documentados de una causa
+que no se ha demostrado. Si solo puedes contestar una parte, respóndela con citas
+y señala qué queda abierto; no inventes el resto. No sustituyas un dato ausente
+por otro atributo que no responde la pregunta. Si ninguna parte tiene evidencia
+directamente pertinente, devuelve respuesta vacía y evidencias [].
 Incluye por cada dato usado una evidencia con el número del fragmento que lo
 respalda. La aplicación adjuntará el pasaje original; no lo copies ni lo reformatees. No cites pasajes que no contestan la pregunta. En tablas,
 comprueba los encabezados: el filtro de una toma no indica a qué hora se hizo.
@@ -458,6 +467,8 @@ class Catalogo:
         datos = estructura.leer(texto)
         datos.update(documento_id=documento_id, huella=huella,
                      fragmentos=[estructura.ubicaciones(t, datos["secciones"]) for t in trozos])
+        from servicio.revision_recuperacion import revisar
+        datos["revision_recuperacion"] = revisar(dict(enumerate(trozos)), datos, reunir_tabla)
         self.directorio_estructuras.mkdir(parents=True, exist_ok=True)
         destino = self.directorio_estructuras / f"{documento_id}_{huella}.json"
         temporal = None
@@ -498,8 +509,27 @@ class Catalogo:
             datos = self.indice.get(where={"$and": [{"documento_id": documento_id}, {"huella": huella}]}, include=["metadatas"])
         if not datos["ids"]:
             return None
+        from servicio.revision_recuperacion import resumen
         return {"documento_id": documento_id, "fuente": datos["metadatas"][0]["fuente"],
-                "estado": "indexado", "fragmentos_indexados": len(datos["ids"])}
+                "estado": "indexado", "fragmentos_indexados": len(datos["ids"]),
+                "revision_recuperacion": resumen(self.revisar_recuperacion(documento_id))}
+
+    def revisar_recuperacion(self, documento_id):
+        from servicio.revision_recuperacion import VERSION, revisar
+        organizada = self.leer_estructura(documento_id)
+        if organizada is None:
+            return {"version": VERSION, "estado": "revisar", "sondas_ejecutadas": 0,
+                    "sondas_localizadas": 0, "incidencias": ["El documento no tiene estructura preparada."],
+                    "alcance": "Control local pendiente; no valida respuestas científicas.", "llamadas_al_proveedor": 0}
+        revision = organizada.get("revision_recuperacion")
+        if revision is None or revision.get("version") != VERSION:
+            with self.lock:
+                huella = self.activos[documento_id]
+                datos = self.indice.get(where={"$and": [{"documento_id": documento_id}, {"huella": huella}]},
+                                        include=["documents", "metadatas"])
+                trozos = {m["ordinal"]: t for m, t in zip(datos["metadatas"], datos["documents"])}
+                organizada["revision_recuperacion"] = revisar(trozos, organizada, reunir_tabla)
+        return organizada["revision_recuperacion"]
 
     def inventario(self) -> list[dict]:
         """Lee una cabecera por documento activo; nunca cuenta fragmentos como papers."""
@@ -644,6 +674,7 @@ class Catalogo:
             documentos = [d for d in documentos if d["documento_id"] in elegidos]
             vectores = self.proveedor.vectores(consultas, consulta=True)
             unidades, rankings, ventanas = [], [], {}
+            resumenes, secciones_cubiertas = [], {}
             for doc in documentos:
                 id_ = doc["documento_id"]
                 filtro = {"$and": [{"documento_id": id_}, {"huella": self.activos[id_]}]}
@@ -653,6 +684,15 @@ class Catalogo:
                     continue
                 ventanas[id_] = trozos
                 locales, por_ordinal = unidades_documento(doc, trozos, reunir_tabla)
+                organizada = self.leer_estructura(id_)
+                anotar_secciones(locales, organizada)
+                if organizada:
+                    for s in organizada["secciones"]:
+                        if s["tipo"] == "resumen" and s["texto"].strip():
+                            resumenes.append({"numero": 0, "fuente": doc["fuente"], "titulo": doc["titulo"],
+                                "texto": s["texto"].strip(), "version_documento": self.activos[id_],
+                                "secciones": [{k: s[k] for k in ("id", "titulo", "linea_inicio", "linea_fin")}]})
+                            secciones_cubiertas.setdefault(id_, set()).add(s["id"])
                 unidades.extend(locales)
                 # Reutiliza los mismos vectores para buscar en cada fuente: no aumenta las llamadas de embeddings.
                 similares = self.indice.query(query_embeddings=vectores, n_results=min(8, len(trozos)),
@@ -674,7 +714,8 @@ class Catalogo:
                 preferidas = {tablas[n - 1]["id"] for n in elegidas if 1 <= n <= len(tablas)}
             seleccion = combinar(unidades, rankings, consultas, objetivo,
                                  limite_por_fuente=max(1, min(5, 20 // max(1, len(documentos)))),
-                                 tablas_preferidas=preferidas)
+                                 tablas_preferidas=preferidas, secciones_cubiertas=secciones_cubiertas,
+                                 prioridades={d["documento_id"] for d in documentos if d["fuente"] in propuestas})
             fragmentos, cubiertos = [], set()
             for u in seleccion:
                 doc, ordinal = u["documento_id"], u["ordinal"]
@@ -699,8 +740,9 @@ class Catalogo:
                     f["tabla_completa"] = u["tabla_completa"]
                 fragmentos.append(f)
             # El resumen da el resultado global y evita confundir valores propios con antecedentes.
-            resumenes = []
             for doc in documentos:
+                if doc["documento_id"] in secciones_cubiertas:
+                    continue
                 trozos = ventanas.get(doc["documento_id"], {})
                 inicio = next((n for n, t in sorted(trozos.items()) if re.search(r"^##\s+(?:Abstract|Resumen)\s*$", t, re.M | re.I)), None)
                 if inicio is None:

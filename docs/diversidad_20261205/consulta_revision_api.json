@@ -1,0 +1,15 @@
+{
+  "revision_recuperacion": {
+    "version": "revision-local-v3",
+    "estado": "sin_incidencias_mecanicas",
+    "sondas_ejecutadas": 3,
+    "sondas_localizadas": 3,
+    "incidencias": [],
+    "alcance": "Control local de estructura y acceso léxico. No valida respuestas científicas ni recuperación semántica.",
+    "llamadas_al_proveedor": 0
+  },
+  "documento_id": "DOC-5777c782a9b3",
+  "fuente": "geisler_2025_capos.md",
+  "estado": "indexado",
+  "fragmentos_indexados": 251
+}

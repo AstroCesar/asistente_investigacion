@@ -1,0 +1,93 @@
+{
+  "fecha_utc": "2026-12-05T04:34:19.545640+00:00",
+  "pregunta": "me gustaria saber de los cumulos en los catalogs cuales no podrian tener multipel population y porque",
+  "estado": 200,
+  "ms": 15667,
+  "cuerpo": {
+    "evidencias": [
+      {
+        "fuente": "haro_moya_2026_vvv_cl001.md",
+        "fragmento": 14,
+        "extracto": "ic assembly and a valuable tracer of the population that contributed to the formation of the inner thick disk and bulge, and part of the main progenitor of the MW - the inner disk and bulge. Our data distinguish it as the main progenitor most metal-poor in-situ GC known. Our study highlights the relevance of detailed chemo-dynamical analyses in unveiling the origin of GBs in the inner Galaxy.\n\n## Key Words.\n\nGalaxy: bulge – globular clusters: individuals: VVV-CL001; UKS1 – globular clusters: general\n\n## 1 Introduction\n\n<span id=\"S1.p1.1\"></span>\n\nGCs are dense, gravitationally bound systems of ten of thousands to millions of stars concentrated in a small volume. Their member stars formed simultaneously from the same molecular cloud, giving them a common age and metallicity. GCs are among the oldest structures in the Universe, with ages ranging from 10 to more than 13 Gyr ([Ying et al., 2023](https://arxiv.org/html/2511.13161v1#bib.bib81); [Valcin et al., 2025](https://arxiv.org/html/2511.13161v1#bib.bib84), e.g.,). Virtually all of the older, more massive clusters display the multiple populations phenomenon. As such, they serve as important tracers of the formation and evolution of massive star clusters and indeed galaxies themselves ([Gratton et al., 2019](https://arxiv.org/html/2511.13161v1#bib.bib36); [Beasley, 2020](https://arxiv.org/html/2511.13161v1#bib.bib37)). The study of GCs provides key insights into the age, chemical enrichment history, kinematics, and dynamics of their host galaxies.\n\n<span id=\"S1.p2.1\"></span>\n\nIn the study of the formation and evolutionary hi\n\nof GCs provides key insights into the age, chemical enrichment history, kinematics, and dynamics of their host galaxies.\n\n<span id=\"S1.p2.1\"></span>\n\nIn the study of the formation and evolutionary history of the MW, GCs have played a prominent role. Through them, we have learned much about the history of the halo, discovering that its population is largely accreted ([Massari et al., 2019](https://arxiv.org/html/2511.13161v1#bib.bib44)), corroborating what simulations predict ([Tumlinson, 2009](https://arxiv.org/html/2511.13161v1#bib.bib65)). This has been possible thanks to the accessibility of this component with its null or low extinction, which has allowed the study of the GC population in the MW halo in great detail.\n\n<span id=\"S1.p3.1\"></span>\n\nIn contrast, simulations predict that the bulge and disk population of the MW are predominantly dominated by in-situ population ([Gargiulo et al., 2019](https://arxiv.org/html/2511.13161v1#bib.bib63); [Bekki and Tsujimoto, 2011](https://arxiv.org/html/2511.13161v1#bib.bib64)), making the GC population in these regions of great interest for understanding the in-situ formation and the early evolution of the proto-MW, dubbed the main progenitor. However, optical observations of these MW components are strongly inhibited by the presence of dust and gas, which generates high crowding, high and often variable extinction over even the small angular sizes of a GC at many kpc distance. Therefore, one must resort to observations at longer wavelengths that penetrate dust and gas, such as the near-infrared (NIR) ([Valenti et al., 2007](htt",
+        "secciones": [
+          {
+            "id": "s4",
+            "titulo": "Abstract",
+            "ruta": [
+              "Documento",
+              "Infrared photometry and Calcium triplet spectroscopy of the most metal-poor in-situ globular cluster VVV-CL001",
+              "Abstract"
+            ],
+            "tipo": "resumen",
+            "linea_inicio": 64,
+            "linea_fin": 75
+          },
+          {
+            "id": "s5",
+            "titulo": "Key Words.",
+            "ruta": [
+              "Documento",
+              "Infrared photometry and Calcium triplet spectroscopy of the most metal-poor in-situ globular cluster VVV-CL001",
+              "Key Words."
+            ],
+            "tipo": "otra",
+            "linea_inicio": 76,
+            "linea_fin": 79
+          },
+          {
+            "id": "s6",
+            "titulo": "1 Introduction",
+            "ruta": [
+              "Documento",
+              "Infrared photometry and Calcium triplet spectroscopy of the most metal-poor in-situ globular cluster VVV-CL001",
+              "1 Introduction"
+            ],
+            "tipo": "otra",
+            "linea_inicio": 80,
+            "linea_fin": 111
+          }
+        ],
+        "version_documento": "26edff534ac4b99bad506dd8cbe025158a39654babbba46320b0f6ac6bc34f59"
+      },
+      {
+        "fuente": "geisler_2025_capos.md",
+        "fragmento": 19,
+        "extracto": "r findings. We note that of the seven clusters with differences with B19 $>$5 km/s, five of them are the most reddened in our sample, including Terzan 9 (but not NGC 6642). Many of the measurements in the B19 compilation come from optical observations, so the large extinction and thus limited SNR in the optical for such clusters may be the cause of many if not all the discrepancies. Finally, our mean RV is within 2 km/s of that of Villanova et al (2019) for FSR 1758.\n\n## 6 Other elements\n\n### 6.1 Light elements - MP\n\nOf the traditional light elements that APOGEE measures well, all of them are also subject to intrinsic cluster variations due to MP. All of our GCs show MP except NGC 6717, as seen in Figure [3](https://arxiv.org/html/2508.09970v2#S4.F3) (where we have implicitly assumed that at least N abundances are indeed well measured by ASPCAP). We have shown that ASPCAP has issues with the atmospheric parameters and derived abundances for 2P stars for at least some other elements, although we have also shown that Si is virtually unaffected by this. Additionally, Si is also the light element least affected by MP. Therefore we only present mean abundances for all of the other light elements here, in which we use only 1P stars to derive these mean values (Table 5), with the exception of Si, but we defer further discussion of Si until the next section, and postpone analysis of the other light elements and MP in general to future papers in which we derive abundances from BACCHUS, as done in CAPOS papers II - VII (Romero-Colmenares et al. 2021, Fernandez-Trincado et al. 2022, G\n\ne other light elements and MP in general to future papers in which we derive abundances from BACCHUS, as done in CAPOS papers II - VII (Romero-Colmenares et al. 2021, Fernandez-Trincado et al. 2022, Gonzalez-Diaz et al. 2023, Henao et al. 2025, Barrera et al. 2025, Frelijj et al. 2025, respectively) for several clusters already. We will also not discuss here the K or Ca results (also given in Table 5) because of their relatively large errors, especially for metal-poor clusters.\n\n### 6.2 Fe-peak elements\n\nASPCAP produces abundances of the Fe-peak elements V, Cr, Mn, Co, Ni, and Cu. However, the reliability of these abundances can vary with the number of lines, their strengths, limitations of the pipeline, etc. As discussed in G21, Jonsson et al. (2020) have undertaken a painstaking assessment of the reliability of ASPCAP abundances. They rate Mn and Ni as the best Fe-peak species in both accuracy and precision, and find problems with V, Cr, Co, and Cu. Therefore, we abide by their assessment and again only investigate these two elements here (Table 5).\n\nThe behavior of the mean \\[Mn/Fe\\] and \\[Ni/Fe\\] versus \\[Fe/H\\] in our clusters is shown in Fig. [4](https://arxiv.org/html/2508.09970v2#S6.F4), and compared with the trends of APOGEE (ASPCAP) bulge field stars (Rojas-Arriagada et al. 2020), as well as disk field stars ( Hayden et al. 2015, Ernandes et al. 2020). First, notably, our sample covers a metallicity range so far relatively underexplored in both species in both Galactic components, extending to considerably lower metallicities in general. Indeed, the fraction of bu",
+        "secciones": [
+          {
+            "id": "s14",
+            "titulo": "5.3 Radial velocity",
+            "ruta": [
+              "Documento",
+              "CAPOS: The bulge Cluster APOgee Survey VIII. Final ASPCAP results for all clusters",
+              "5 Fundamental cluster parameters: Mean metallicities, \\[$\\alpha$/Fe\\] abundances, and radial velocities",
+              "5.3 Radial velocity"
+            ],
+            "tipo": "otra",
+            "linea_inicio": 351,
+            "linea_fin": 356
+          },
+          {
+            "id": "s16",
+            "titulo": "6.1 Light elements - MP",
+            "ruta": [
+              "Documento",
+              "CAPOS: The bulge Cluster APOgee Survey VIII. Final ASPCAP results for all clusters",
+              "6 Other elements",
+              "6.1 Light elements - MP"
+            ],
+            "tipo": "otra",
+            "linea_inicio": 359,
+            "linea_fin": 362
+          }
+        ],
+        "version_documento": "0440267909f99bf84576641c4589143e074cd48a4629a0a6f3c54c514a8a3043"
+      }
+    ],
+    "respuesta": "Los fragmentos proporcionados indican que prácticamente todos los cúmulos globulares más antiguos y masivos muestran el fenómeno de poblaciones múltiples, y que todos los cúmulos analizados en la muestra de CAPOS muestran dicho fenómeno, excepto NGC 6717.",
+    "fuentes": [
+      "geisler_2025_capos.md",
+      "haro_moya_2026_vvv_cl001.md"
+    ]
+  }
+}

@@ -60,9 +60,30 @@ Comprueba que la fuente recibida sea la correcta. Puedes consultar sus datos con
 
 Si una carga falla, no la marques como completada. Conserva el error y comprueba el registro antes de reintentarlo. El índice publica la nueva versión después de guardar todos sus fragmentos. Los reintentos pueden consumir cuota; no conviene repetir una carga a ciegas.
 
-## 5. Hacer una comprobación breve del catálogo
+## 5. Revisión local estándar
 
-Prepara las expectativas leyendo las fuentes antes de preguntar a la app. Como base, usa cinco comprobaciones propias de ese material:
+Cada carga en modo real prepara automáticamente `revision_recuperacion`, ligada a la versión del documento. La respuesta de `POST /documentos` y la consulta `GET /documentos/{documento_id}` muestran su resumen.
+
+Este control revisa el mapa de fragmentos y apartados, la forma de las tablas y hasta tres sondas de acceso léxico derivadas del propio texto. Las siglas se aprovechan cuando el documento las define expresamente y no tienen sentidos incompatibles. No se necesita preparar preguntas especiales para cada paper.
+
+- `sin_incidencias_mecanicas`: esos controles locales no encontraron problemas.
+- `revisar`: lee `incidencias` para saber qué apartado, mapa o tabla requiere atención. No se bloquea automáticamente la consulta del catálogo.
+- `sondas_localizadas` y `sondas_ejecutadas`: indican cuántas comprobaciones de acceso local se pudieron resolver.
+- `llamadas_al_proveedor: 0`: este control no llama al modelo ni calcula embeddings. La carga normal sí puede necesitar embeddings nuevos.
+
+Para repetirlo sobre el catálogo activo, desde la raíz de esta copia:
+
+```powershell
+docker compose exec -T api python -m servicio.revision_recuperacion
+```
+
+El comando imprime un informe JSON y devuelve 0 cuando hay documentos y no encuentra incidencias mecánicas; devuelve 1 si hay algo que revisar o el catálogo está vacío. Usa los datos y el modelo de embeddings registrados en el índice, sin necesitar una clave del proveedor. Puede consultar otro catálogo con `--catalogo nombre`.
+
+Las tres sondas se construyen a partir de títulos y palabras del documento. Comprueban acceso léxico a partes del material; no son preguntas científicas independientes ni una evaluación de los embeddings. Una revisión mecánica correcta no certifica la interpretación de las respuestas.
+
+## 5.1 Revisión científica breve cuando haga falta
+
+Prepara las expectativas leyendo las fuentes antes de preguntar a la app. Estas cinco categorías sirven como referencia. Elige una muestra pequeña según lo que cambió; no se ejecuta automáticamente este cuestionario con cada archivo:
 
 | Comprobación | Qué revisar |
 |---|---|
@@ -72,7 +93,7 @@ Prepara las expectativas leyendo las fuentes antes de preguntar a la app. Como b
 | Tabla, lista o cruce entre fuentes | Usa la muestra y columnas correctas, respeta las fuentes solicitadas y no presenta una parte como el conjunto completo. |
 | Información ausente | Reconoce lo que falta; no rellena celdas vacías, inventa cifras ni importa datos de una fuente que se excluyó. |
 
-Si el catálogo contiene varios trabajos o tablas distintos, amplía la muestra para que ninguno quede sin comprobar. Cinco es un punto de partida del proyecto, no una certificación ni una garantía estadística.
+Si el catálogo contiene varios trabajos o tablas distintos, amplía la muestra para que ninguno quede sin comprobar. La muestra manual sirve para revisar el uso científico del material, no como certificación ni garantía estadística.
 
 Revisa la respuesta y sus extractos. Tener una cita válida no prueba que cada afirmación esté respaldada. Distingue un resultado del estudio de un antecedente bibliográfico, una interpretación de una certeza y un sesgo de medida de una diferencia física real.
 
@@ -102,9 +123,9 @@ El registro debe permitir reconstruir qué archivos se cargaron, qué versión d
 | Cambio | Revisión necesaria |
 |---|---|
 | Otra persona usa el mismo catálogo, sin cambios | Comprobar que abrió el catálogo correcto; no repetir indexación ni todo el cuestionario. |
-| Se añade o sustituye un documento | Comprobar su carga, algunas preguntas sobre él y un control de cruce con las fuentes anteriores. |
-| Se incorpora un estudio independiente | Preparar otro catálogo y hacer su comprobación breve y de persistencia. |
-| Se cambia cómo se fragmenta, recupera o genera la respuesta | Repetir la evaluación más amplia y algunas preguntas nuevas que no se usaron durante los ajustes. |
+| Se añade o sustituye un documento | Revisión local automática de esa versión; añadir una consulta conocida o un cruce si se necesita comprobar su uso científico. |
+| Se incorpora un estudio independiente | Preparar otro catálogo; usar la revisión local y comprobar una muestra breve y su persistencia. |
+| Se cambia cómo se fragmenta, recupera o genera la respuesta | Ejecutar las pruebas del componente y los casos afectados. Reservar una evaluación amplia para una versión importante o un cambio de alcance. |
 | Se cambia el modelo de embeddings o su dimensión | Preparar un índice compatible nuevo; no mezclar vectores distintos. Conservar el anterior y volver a validar. |
 
 `evaluar_busqueda20.py` y las preguntas de reserva actuales evalúan nuestro catálogo de cúmulos. Sus expectativas no sirven automáticamente para otro conjunto de papers. Para un catálogo nuevo deben prepararse preguntas y fuentes esperadas de ese material.
@@ -113,6 +134,6 @@ Si aparece una cuota agotada, registra el problema de disponibilidad y espera a 
 
 ## Qué todavía requiere desarrollo
 
-La preparación y las comprobaciones anteriores son un procedimiento manual del prototipo. Aún no hay registro automático de cada catálogo, asistente de carga con validación bibliográfica, pruebas generadas y verificadas automáticamente, gestión de usuarios o selector visual de colecciones. Los cálculos estadísticos sobre las tablas siguen fuera de esta etapa.
+La preparación del material y su revisión científica siguen siendo manuales. El control mecánico de estructura y acceso local ya se ejecuta automáticamente con cada carga. Aún no hay registro automático de cada catálogo, asistente de carga con validación bibliográfica, pruebas generadas y verificadas automáticamente, gestión de usuarios o selector visual de colecciones. Los cálculos estadísticos sobre las tablas siguen fuera de esta etapa.
 
 Más adelante conviene automatizar primero el inventario, la validación de formato y el registro de cargas. La revisión del significado científico de una respuesta seguirá necesitando fuentes y criterio del investigador.

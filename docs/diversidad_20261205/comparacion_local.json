@@ -1,0 +1,18 @@
+{
+  "antes": {
+    "ruprecht": false,
+    "ngc6717": false
+  },
+  "despues": {
+    "ruprecht": true,
+    "ngc6717": true,
+    "sitios": 20
+  },
+  "cupos": {
+    "DOC-4f2ef236b7fa": 3,
+    "DOC-5777c782a9b3": 11,
+    "DOC-a5b4c15f898e": 3,
+    "DOC-caa11d436d9a": 3
+  },
+  "sin_llamadas_adicionales": true
+}

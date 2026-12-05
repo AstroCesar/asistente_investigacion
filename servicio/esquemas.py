@@ -23,6 +23,7 @@ class Respuesta(BaseModel):
 
 
 class DocumentoCargado(BaseModel):
+    revision_recuperacion: dict | None = Field(default=None, description="Revisión local de estructura y acceso a apartados; no valida respuestas científicas.")
     documento_id: str = Field(description="Identificador opaco para consultar esta carga.")
     fuente: str = Field(description="Nombre del archivo recibido.")
     estado: str = Field(description="Dónde quedó guardado el contenido en esta etapa.")

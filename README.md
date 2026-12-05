@@ -55,6 +55,9 @@ Las pruebas locales pueden ejecutarse con `python -m pytest -q` después de inst
 
 Los escenarios de las notas simuladas del curso necesitan un catálogo separado. No los ejecutes sobre el catálogo científico: su preparación añadiría esas notas al estudio.
 
+
+Al cargar un archivo se ejecuta también una revisión local de estructura y acceso a apartados. Su resumen aparece como `revision_recuperacion`; puede repetirse con `docker compose exec -T api python -m servicio.revision_recuperacion`. Este control no consume llamadas al proveedor y no certifica las respuestas científicas. El procedimiento está en [la guía de catálogos](docs/procedimiento_catalogos.md).
+
 ## Cómo detener
 
 ```powershell

@@ -19,6 +19,51 @@ def terminos(texto):
     return [t for t in normalizar(texto).split() if t not in OMITIR]
 
 
+def extraer_siglas(texto):
+    """Acepta definiciones explícitas y descarta siglas con sentidos incompatibles."""
+    texto = texto.replace(r"\[", "[").replace(r"\]", "]")
+    sentidos = {}
+    for m in re.finditer(r"[\[(]([A-Z][A-Z0-9-]{1,7}s?)[\])]", texto):
+        corta = m.group(1).removesuffix("s")
+        letras = [c.casefold() for c in corta if c.isalpha()]
+        if len(letras) < 2:
+            continue
+        previa = texto[max(0, m.start() - 200):m.start()].strip()
+        palabras = list(re.finditer(r"\S+", previa))[-max(len(letras) * 2, len(letras) + 5):]
+        if not palabras:
+            continue
+        larga = previa[palabras[0].start():]
+        cursor, comienzo = len(larga) - 1, None
+        for n in range(len(letras) - 1, -1, -1):
+            while cursor >= 0 and (larga[cursor].casefold() != letras[n] or
+                    (n == 0 and cursor > 0 and larga[cursor - 1].isalnum())):
+                cursor -= 1
+            if cursor < 0:
+                break
+            comienzo = cursor
+            cursor -= 1
+        else:
+            expansion = normalizar(larga[comienzo:])
+            if 2 <= len(expansion.split()) <= len(letras) + 5:
+                sentidos.setdefault(corta.casefold(), set()).add(expansion)
+    return {sigla: next(iter(definiciones)) for sigla, definiciones in sentidos.items() if len(definiciones) == 1}
+
+
+def claves_consulta(consulta, siglas):
+    palabras = normalizar(consulta).split()
+    claves = set(terminos(consulta))
+    for sigla, expansion in siglas.items():
+        frase = expansion.split()
+        coincide = any(all(a == b or (len(b) > 3 and (a == b + "s" or b == a + "s"))
+                            for a, b in zip(palabras[i:i + len(frase)], frase))
+                       for i in range(len(palabras) - len(frase) + 1))
+        variantes = {sigla, sigla + "s"}
+        if coincide or variantes.intersection(palabras):
+            claves.update(variantes)
+            claves.update(terminos(expansion))
+    return claves
+
+
 def elegir_fuentes(pregunta, documentos, propuestas=(), exclusivo=False):
     """Las menciones de archivos y años se suman: una no borra a las otras."""
     pregunta_normal = normalizar(pregunta)
@@ -62,17 +107,84 @@ def unidades_documento(doc, trozos, reunir_tabla):
     return unidades, por_ordinal
 
 
+def anotar_secciones(unidades, estructura):
+    """Identifica el apartado principal sin cambiar fragmentos ni vectores."""
+    if not estructura:
+        return unidades
+    if "siglas" not in estructura:
+        estructura["siglas"] = extraer_siglas("\n\n".join(s["texto"] for s in estructura["secciones"]))
+    por_id = {s["id"]: s for s in estructura["secciones"]}
+    mapa = estructura.get("fragmentos", [])
+    for u in unidades:
+        u["siglas"] = estructura["siglas"]
+        if u["es_tabla"]:
+            encabezados = set(re.findall(r"^#{1,6}\s+(.+?)\s*$", u["texto"], re.M))
+            u["secciones_contenidas"] = [s["id"] for s in estructura["secciones"] if s["titulo"] in encabezados]
+            continue
+        if u["ordinal"] >= len(mapa):
+            continue
+        candidatos = [por_id[s["id"]] for s in mapa[u["ordinal"]] if s["id"] in por_id]
+        lineas = [l.strip() for l in u["texto"].splitlines() if len(l.strip()) >= 35 and not l.startswith("#")]
+        encabezados = set(re.findall(r"^#{1,6}\s+(.+?)\s*$", u["texto"], re.M))
+        if not candidatos:
+            candidatos = [s for s in estructura["secciones"]
+                          if s["titulo"] in encabezados or any(l in s["texto"] for l in lineas)]
+        if not candidatos and len(estructura["secciones"]) == 1:
+            s = estructura["secciones"][0]
+            if u["texto"].strip() and u["texto"].strip() in s["texto"]:
+                candidatos = [s]
+        if not candidatos:
+            continue
+        principal = max(candidatos, key=lambda s: sum(len(l) for l in lineas if l in s["texto"]))
+        u.update(seccion=principal["id"], seccion_titulo=principal["titulo"], seccion_tipo=principal["tipo"])
+        u["secciones_contenidas"] = [s["id"] for s in candidatos]
+    return unidades
+
+
+def seleccionar_diverso(orden, limite):
+    """Reserva primero apartados distintos; evita gastar un sitio en el vecino ya incluido."""
+    seleccion, secciones, textos = [], set(), set()
+
+    def disponible(u):
+        texto = " ".join(u["texto"].split())
+        if texto in textos:
+            return False
+        # El contexto añade el vecino siguiente de cada pasaje de prosa.
+        return not any(not u.get("es_tabla", u.get("tabla_completa", False))
+                       and not v.get("es_tabla", v.get("tabla_completa", False))
+                       and u["ordinal"] == v["ordinal"] + 1 for v in seleccion)
+
+    for repetir_apartado in (False, True):
+        for u in orden:
+            if len(seleccion) >= limite:
+                return seleccion
+            if u in seleccion or not disponible(u):
+                continue
+            apartado = u.get("grupo_contexto", u.get("seccion"))
+            if not repetir_apartado and apartado and apartado in secciones:
+                continue
+            seleccion.append(u)
+            textos.add(" ".join(u["texto"].split()))
+            if apartado:
+                secciones.add(apartado)
+    return seleccion
+
+
 def puntuar_palabras(unidades, consultas):
     bolsas = [Counter(terminos(u["texto"])) for u in unidades]
     frecuencias = Counter(t for bolsa in bolsas for t in bolsa)
     promedio = sum(sum(b.values()) for b in bolsas) / max(1, len(bolsas))
     pregunta = " ".join(consultas)
-    claves = set(terminos(pregunta))
+    claves_por_doc = {}
     # Conserva como una frase los identificadores, por ejemplo Ton_2 / Ton 2.
     nombres = [n for n in re.findall(r"\b[a-z]+\s+\d+\b", normalizar(pregunta))
                if n.split()[0] not in OMITIR]
     puntuaciones = {}
     for u, bolsa in zip(unidades, bolsas):
+        doc = u["documento_id"]
+        if doc not in claves_por_doc:
+            claves_por_doc[doc] = claves_consulta(pregunta, u.get("siglas", {}))
+        claves = claves_por_doc[doc]
         largo = sum(bolsa.values())
         puntos = 0.0
         for t in claves & bolsa.keys():
@@ -85,22 +197,61 @@ def puntuar_palabras(unidades, consultas):
     return puntuaciones
 
 
-def combinar(unidades, rankings, consultas, objetivo="pasaje", limite_por_fuente=5, tablas_preferidas=None):
+def presupuestos(documentos, limite_por_fuente, prioridades=()):
+    """Redistribuye los mismos sitios; ninguna fuente candidata queda sin uno."""
+    docs = sorted(documentos)
+    if not docs:
+        return {}
+    total = len(docs) * limite_por_fuente
+    pesos = {doc: 4 if doc in prioridades else 1 for doc in docs}
+    suma = sum(pesos.values())
+    partes = {doc: max(1, total * pesos[doc] // suma) for doc in docs}
+    # El mínimo de un sitio por fuente puede exceder el total con cupos
+    # pequeños. Retira el exceso de los cupos mayores, sin borrar fuentes.
+    while sum(partes.values()) > total:
+        mayor = max(docs, key=lambda doc: (partes[doc], pesos[doc], doc))
+        partes[mayor] -= 1
+    orden = sorted(docs, key=lambda doc: (-(total * pesos[doc] % suma), -pesos[doc], doc))
+    while sum(partes.values()) < total:
+        for doc in orden:
+            if sum(partes.values()) == total:
+                break
+            partes[doc] += 1
+    return partes
+
+
+def combinar(unidades, rankings, consultas, objetivo="pasaje", limite_por_fuente=5, tablas_preferidas=None,
+             secciones_cubiertas=None, prioridades=()):
     """Mezcla rankings y reserva espacio para cada documento solicitado."""
     lexical = puntuar_palabras(unidades, consultas)
     por_doc = {}
     for u in unidades:
         por_doc.setdefault(u["documento_id"], []).append(u)
+    cupos = presupuestos(por_doc, limite_por_fuente, prioridades)
     elegidas = []
     for doc, opciones in por_doc.items():
+        if secciones_cubiertas:
+            cubiertas = secciones_cubiertas.get(doc, set())
+            pendientes = []
+            for u in opciones:
+                apartados = set(u.get("secciones_contenidas", [u["seccion"]] if u.get("seccion") else []))
+                nuevas = apartados - cubiertas
+                if apartados and not nuevas:
+                    continue
+                if nuevas:
+                    u["grupo_contexto"] = u.get("seccion") if u.get("seccion") in nuevas else sorted(nuevas)[0]
+                pendientes.append(u)
+            opciones = pendientes
         if objetivo == "lista" and tablas_preferidas is not None:
             opciones = [u for u in opciones if not u.get("tabla_completa") or u["id"] in tablas_preferidas]
         ids = {u["id"] for u in opciones}
         scores = Counter()
-        for ranking in rankings:
-            locales = [i for i in dict.fromkeys(ranking) if i in ids]
+        locales_por_consulta = [[i for i in dict.fromkeys(ranking) if i in ids] for ranking in rankings]
+        locales_por_consulta = [locales for locales in locales_por_consulta if locales]
+        for locales in locales_por_consulta:
             for posicion, id_ in enumerate(locales, 1):
-                scores[id_] += 1 / (60 + posicion)
+                # Las reformulaciones no multiplican el peso de un canal entero.
+                scores[id_] += 1 / ((60 + posicion) * len(locales_por_consulta))
         orden_palabras = sorted(opciones, key=lambda u: (-lexical[u["id"]], u["ordinal"]))
         for posicion, u in enumerate(orden_palabras, 1):
             if lexical[u["id"]] > 0:
@@ -110,6 +261,6 @@ def combinar(unidades, rankings, consultas, objetivo="pasaje", limite_por_fuente
             tablas = [u for u in orden_palabras if u.get("tabla_completa") and
                       (u["id"] in tablas_preferidas if tablas_preferidas is not None else lexical[u["id"]] > 0)]
             orden = tablas[:2] + [u for u in orden if u not in tablas[:2]]
-        elegidas.append(orden[:limite_por_fuente])
+        elegidas.append(seleccionar_diverso(orden, cupos[doc]))
     # Intercala fuentes: una fuente no puede ocupar todo el contexto.
-    return [grupo[n] for n in range(limite_por_fuente) for grupo in elegidas if n < len(grupo)]
+    return [grupo[n] for n in range(max(cupos.values(), default=0)) for grupo in elegidas if n < len(grupo)]

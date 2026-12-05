@@ -1,0 +1,48 @@
+{
+  "fecha_utc": "2026-12-05T04:30:25.139930+00:00",
+  "pregunta": "me gustaria saber de los cumulos en los catalogs cuales no podrian tener multipel population y porque",
+  "estado": 200,
+  "ms": 10349,
+  "cuerpo": {
+    "evidencias": [
+      {
+        "fuente": "geisler_2025_capos.md",
+        "fragmento": 19,
+        "extracto": "r findings. We note that of the seven clusters with differences with B19 $>$5 km/s, five of them are the most reddened in our sample, including Terzan 9 (but not NGC 6642). Many of the measurements in the B19 compilation come from optical observations, so the large extinction and thus limited SNR in the optical for such clusters may be the cause of many if not all the discrepancies. Finally, our mean RV is within 2 km/s of that of Villanova et al (2019) for FSR 1758.\n\n## 6 Other elements\n\n### 6.1 Light elements - MP\n\nOf the traditional light elements that APOGEE measures well, all of them are also subject to intrinsic cluster variations due to MP. All of our GCs show MP except NGC 6717, as seen in Figure [3](https://arxiv.org/html/2508.09970v2#S4.F3) (where we have implicitly assumed that at least N abundances are indeed well measured by ASPCAP). We have shown that ASPCAP has issues with the atmospheric parameters and derived abundances for 2P stars for at least some other elements, although we have also shown that Si is virtually unaffected by this. Additionally, Si is also the light element least affected by MP. Therefore we only present mean abundances for all of the other light elements here, in which we use only 1P stars to derive these mean values (Table 5), with the exception of Si, but we defer further discussion of Si until the next section, and postpone analysis of the other light elements and MP in general to future papers in which we derive abundances from BACCHUS, as done in CAPOS papers II - VII (Romero-Colmenares et al. 2021, Fernandez-Trincado et al. 2022, G\n\ne other light elements and MP in general to future papers in which we derive abundances from BACCHUS, as done in CAPOS papers II - VII (Romero-Colmenares et al. 2021, Fernandez-Trincado et al. 2022, Gonzalez-Diaz et al. 2023, Henao et al. 2025, Barrera et al. 2025, Frelijj et al. 2025, respectively) for several clusters already. We will also not discuss here the K or Ca results (also given in Table 5) because of their relatively large errors, especially for metal-poor clusters.\n\n### 6.2 Fe-peak elements\n\nASPCAP produces abundances of the Fe-peak elements V, Cr, Mn, Co, Ni, and Cu. However, the reliability of these abundances can vary with the number of lines, their strengths, limitations of the pipeline, etc. As discussed in G21, Jonsson et al. (2020) have undertaken a painstaking assessment of the reliability of ASPCAP abundances. They rate Mn and Ni as the best Fe-peak species in both accuracy and precision, and find problems with V, Cr, Co, and Cu. Therefore, we abide by their assessment and again only investigate these two elements here (Table 5).\n\nThe behavior of the mean \\[Mn/Fe\\] and \\[Ni/Fe\\] versus \\[Fe/H\\] in our clusters is shown in Fig. [4](https://arxiv.org/html/2508.09970v2#S6.F4), and compared with the trends of APOGEE (ASPCAP) bulge field stars (Rojas-Arriagada et al. 2020), as well as disk field stars ( Hayden et al. 2015, Ernandes et al. 2020). First, notably, our sample covers a metallicity range so far relatively underexplored in both species in both Galactic components, extending to considerably lower metallicities in general. Indeed, the fraction of bu",
+        "secciones": [
+          {
+            "id": "s14",
+            "titulo": "5.3 Radial velocity",
+            "ruta": [
+              "Documento",
+              "CAPOS: The bulge Cluster APOgee Survey VIII. Final ASPCAP results for all clusters",
+              "5 Fundamental cluster parameters: Mean metallicities, \\[$\\alpha$/Fe\\] abundances, and radial velocities",
+              "5.3 Radial velocity"
+            ],
+            "tipo": "otra",
+            "linea_inicio": 351,
+            "linea_fin": 356
+          },
+          {
+            "id": "s16",
+            "titulo": "6.1 Light elements - MP",
+            "ruta": [
+              "Documento",
+              "CAPOS: The bulge Cluster APOgee Survey VIII. Final ASPCAP results for all clusters",
+              "6 Other elements",
+              "6.1 Light elements - MP"
+            ],
+            "tipo": "otra",
+            "linea_inicio": 359,
+            "linea_fin": 362
+          }
+        ],
+        "version_documento": "0440267909f99bf84576641c4589143e074cd48a4629a0a6f3c54c514a8a3043"
+      }
+    ],
+    "respuesta": "Todos los cúmulos globulares analizados muestran el fenómeno de poblaciones múltiples, con la única excepción de NGC 6717, el cual no presenta este fenómeno.",
+    "fuentes": [
+      "geisler_2025_capos.md"
+    ]
+  }
+}

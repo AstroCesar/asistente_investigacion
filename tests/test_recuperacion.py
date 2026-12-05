@@ -75,7 +75,7 @@ def unidad(id_, doc, texto, ordinal=0, tabla=False):
 
 
 def test_las_fuentes_de_una_comparacion_tienen_espacio_aunque_una_domine_el_ranking():
-    opciones = [unidad(f"a:{i}", "a", "metalicidad medida", i) for i in range(10)]
+    opciones = [unidad(f"a:{i}", "a", f"metalicidad medida en la muestra {i}", i) for i in range(10)]
     opciones += [unidad("b:0", "b", "otra medida de metalicidad"), unidad("c:0", "c", "metalicidad en tabla")]
     resultado = combinar(opciones, [[u["id"] for u in opciones[:10]]], ["metalicidad"], limite_por_fuente=2)
     assert {u["documento_id"] for u in resultado[:3]} == {"a", "b", "c"}

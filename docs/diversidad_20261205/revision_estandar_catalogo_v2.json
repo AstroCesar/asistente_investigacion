@@ -1,0 +1,204 @@
+{
+  "catalogo": "cumulos-prototipo",
+  "documentos": [
+    {
+      "documento_id": "DOC-4f2ef236b7fa",
+      "fuente": "fernandez_trincado_2022_tonantzintla_2.md",
+      "revision": {
+        "version": "revision-local-v2",
+        "estado": "sin_incidencias_mecanicas",
+        "fragmentos": 107,
+        "prosa_sin_apartado": 0,
+        "siglas_definidas": 14,
+        "tablas": 2,
+        "sondas_ejecutadas": 3,
+        "sondas_localizadas": 3,
+        "sondas": [
+          {
+            "apartado": "CAPOS: The bulge Cluster APOgee Survey III. Spectroscopic Tomography of Tonantzintla 2",
+            "consulta_local": "CAPOS: The bulge Cluster APOgee Survey III. Spectroscopic Tomography of Tonantzintla 2 autores jose fernandez trincado sandro villanova doug geisler",
+            "localizado": true,
+            "pasajes": [
+              "documento:0",
+              "documento:9",
+              "documento:101"
+            ]
+          },
+          {
+            "apartado": "7 Elemental abundances",
+            "consulta_local": "7 Elemental abundances apogee spectra provide access chemical species however most",
+            "localizado": true,
+            "pasajes": [
+              "documento:52",
+              "documento:3",
+              "documento:64"
+            ]
+          },
+          {
+            "apartado": "Acknowledgements.",
+            "consulta_local": "Acknowledgements. authors grateful enlightening feedback anonymous referee warmly thank",
+            "localizado": true,
+            "pasajes": [
+              "documento:96",
+              "documento:0",
+              "documento:6"
+            ]
+          }
+        ],
+        "incidencias": [],
+        "alcance": "Control local de estructura y acceso léxico. No valida respuestas científicas ni recuperación semántica.",
+        "llamadas_al_proveedor": 0
+      }
+    },
+    {
+      "documento_id": "DOC-5777c782a9b3",
+      "fuente": "geisler_2025_capos.md",
+      "revision": {
+        "version": "revision-local-v2",
+        "estado": "sin_incidencias_mecanicas",
+        "fragmentos": 251,
+        "prosa_sin_apartado": 0,
+        "siglas_definidas": 12,
+        "tablas": 6,
+        "sondas_ejecutadas": 3,
+        "sondas_localizadas": 3,
+        "sondas": [
+          {
+            "apartado": "CAPOS: The bulge Cluster APOgee Survey VIII. Final ASPCAP results for all clusters",
+            "consulta_local": "CAPOS: The bulge Cluster APOgee Survey VIII. Final ASPCAP results for all clusters autores doug geisler cesar munoz sandro villanova roger",
+            "localizado": true,
+            "pasajes": [
+              "documento:0",
+              "documento:246",
+              "documento:15"
+            ]
+          },
+          {
+            "apartado": "5.2 The $\\alpha$- elements",
+            "consulta_local": "5.2 The $\\alpha$- elements alpha elements play crucial role divulging chemical evolution",
+            "localizado": true,
+            "pasajes": [
+              "documento:123",
+              "documento:86",
+              "documento:172"
+            ]
+          },
+          {
+            "apartado": "Appendix. Investigating the reality of Minni candidate globular clusters",
+            "consulta_local": "Appendix. Investigating the reality of Minni candidate globular clusters noted capos also targeted recently discovered candidates that",
+            "localizado": true,
+            "pasajes": [
+              "documento:248",
+              "documento:11",
+              "documento:222"
+            ]
+          }
+        ],
+        "incidencias": [],
+        "alcance": "Control local de estructura y acceso léxico. No valida respuestas científicas ni recuperación semántica.",
+        "llamadas_al_proveedor": 0
+      }
+    },
+    {
+      "documento_id": "DOC-caa11d436d9a",
+      "fuente": "haro_moya_2026_vvv_cl001.md",
+      "revision": {
+        "version": "revision-local-v2",
+        "estado": "sin_incidencias_mecanicas",
+        "fragmentos": 149,
+        "prosa_sin_apartado": 0,
+        "siglas_definidas": 23,
+        "tablas": 5,
+        "sondas_ejecutadas": 3,
+        "sondas_localizadas": 3,
+        "sondas": [
+          {
+            "apartado": "Infrared photometry and Calcium triplet spectroscopy of the most metal-poor in-situ globular cluster VVV-CL001",
+            "consulta_local": "Infrared photometry and Calcium triplet spectroscopy of the most metal-poor in-situ globular cluster VVV-CL001 autores haro moya moni bidin parisi geisler blana",
+            "localizado": true,
+            "pasajes": [
+              "documento:0",
+              "documento:118",
+              "documento:93"
+            ]
+          },
+          {
+            "apartado": "4.3 Color-Magnitude diagram",
+            "consulta_local": "4.3 Color-Magnitude diagram span cleaned field contamination following procedure moni bidin",
+            "localizado": true,
+            "pasajes": [
+              "documento:56",
+              "documento:49",
+              "documento:100"
+            ]
+          },
+          {
+            "apartado": "Appendix B Cluster’s orbital properties: additional information",
+            "consulta_local": "Appendix B Cluster’s orbital properties: additional information span figure https arxiv html 2511 13161v circular",
+            "localizado": true,
+            "pasajes": [
+              "documento:145",
+              "documento:78",
+              "documento:97"
+            ]
+          }
+        ],
+        "incidencias": [],
+        "alcance": "Control local de estructura y acceso léxico. No valida respuestas científicas ni recuperación semántica.",
+        "llamadas_al_proveedor": 0
+      }
+    },
+    {
+      "documento_id": "DOC-a5b4c15f898e",
+      "fuente": "observaciones.md",
+      "revision": {
+        "version": "revision-local-v2",
+        "estado": "revisar",
+        "fragmentos": 197,
+        "prosa_sin_apartado": 0,
+        "siglas_definidas": 1,
+        "tablas": 9,
+        "sondas_ejecutadas": 3,
+        "sondas_localizadas": 1,
+        "sondas": [
+          {
+            "apartado": "Catálogo de cúmulos globulares",
+            "consulta_local": "Catálogo de cúmulos globulares google sheets https docs spreadsheets 14cs 3mmbl 0djvfjq",
+            "localizado": true,
+            "pasajes": [
+              "documento:0",
+              "documento:2",
+              "documento:4"
+            ]
+          },
+          {
+            "apartado": "Distancias y velocidad radial",
+            "consulta_local": "Distancias y velocidad radial cluster name rsun delta 6528 6553 liller glimpse",
+            "localizado": false,
+            "pasajes": [
+              "documento:15",
+              "documento:11",
+              "documento:12"
+            ]
+          },
+          {
+            "apartado": "Propiedades orbitales y campo adicional",
+            "consulta_local": "Propiedades orbitales y campo adicional cluster name orbital properties delta column 2025 6528",
+            "localizado": false,
+            "pasajes": [
+              "documento:10",
+              "documento:12",
+              "documento:28"
+            ]
+          }
+        ],
+        "incidencias": [
+          "2 sonda(s) léxicas no localizaron su apartado."
+        ],
+        "alcance": "Control local de estructura y acceso léxico. No valida respuestas científicas ni recuperación semántica.",
+        "llamadas_al_proveedor": 0
+      }
+    }
+  ],
+  "llamadas_al_proveedor": 0
+}

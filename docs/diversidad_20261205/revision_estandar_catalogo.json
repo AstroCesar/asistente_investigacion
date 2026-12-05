@@ -1,0 +1,190 @@
+{
+  "catalogo": "cumulos-prototipo",
+  "documentos": [
+    {
+      "documento_id": "DOC-4f2ef236b7fa",
+      "fuente": "fernandez_trincado_2022_tonantzintla_2.md",
+      "revision": {
+        "version": "revision-local-v1",
+        "estado": "revisar",
+        "fragmentos": 107,
+        "prosa_sin_apartado": 1,
+        "siglas_definidas": 14,
+        "tablas": 2,
+        "sondas_ejecutadas": 3,
+        "sondas_localizadas": 3,
+        "sondas": [
+          {
+            "apartado": "Autores y afiliaciones",
+            "consulta_local": "Autores y afiliaciones jose fernandez trincado https orcid 0000 0003 3526",
+            "localizado": true,
+            "pasajes": [
+              "documento:1",
+              "documento:0",
+              "documento:95"
+            ]
+          },
+          {
+            "apartado": "7.1 The iron-peak elements: Fe and Ni",
+            "consulta_local": "7.1 The iron-peak elements: Fe and Ni measure mean metallicity langle rangle sigma sqrt with",
+            "localizado": true,
+            "pasajes": [
+              "documento:54",
+              "documento:57",
+              "documento:93"
+            ]
+          },
+          {
+            "apartado": "Acknowledgements.",
+            "consulta_local": "Acknowledgements. authors grateful enlightening feedback anonymous referee warmly thank",
+            "localizado": true,
+            "pasajes": [
+              "documento:96",
+              "documento:0",
+              "documento:6"
+            ]
+          }
+        ],
+        "incidencias": [
+          "Hay 1 fragmento(s) de prosa sin apartado identificado."
+        ],
+        "alcance": "Control local de estructura y acceso léxico. No valida respuestas científicas ni recuperación semántica.",
+        "llamadas_al_proveedor": 0
+      }
+    },
+    {
+      "documento_id": "DOC-5777c782a9b3",
+      "fuente": "geisler_2025_capos.md",
+      "revision": {
+        "version": "revision-local-v1",
+        "estado": "revisar",
+        "fragmentos": 251,
+        "prosa_sin_apartado": 1,
+        "siglas_definidas": 12,
+        "tablas": 6,
+        "sondas_ejecutadas": 3,
+        "sondas_localizadas": 3,
+        "sondas": [
+          {
+            "apartado": "Autores y afiliaciones",
+            "consulta_local": "Autores y afiliaciones doug geisler affiliation departamento astronomia casilla universidad concepcion",
+            "localizado": true,
+            "pasajes": [
+              "documento:1",
+              "documento:0",
+              "documento:245"
+            ]
+          },
+          {
+            "apartado": "5.3 Radial velocity",
+            "consulta_local": "5.3 Radial velocity radial velocities powerful membership criteria provide insight into",
+            "localizado": true,
+            "pasajes": [
+              "documento:127",
+              "documento:86",
+              "documento:12"
+            ]
+          },
+          {
+            "apartado": "Appendix. Investigating the reality of Minni candidate globular clusters",
+            "consulta_local": "Appendix. Investigating the reality of Minni candidate globular clusters noted capos also targeted recently discovered candidates that",
+            "localizado": true,
+            "pasajes": [
+              "documento:248",
+              "documento:11",
+              "documento:222"
+            ]
+          }
+        ],
+        "incidencias": [
+          "Hay 1 fragmento(s) de prosa sin apartado identificado."
+        ],
+        "alcance": "Control local de estructura y acceso léxico. No valida respuestas científicas ni recuperación semántica.",
+        "llamadas_al_proveedor": 0
+      }
+    },
+    {
+      "documento_id": "DOC-caa11d436d9a",
+      "fuente": "haro_moya_2026_vvv_cl001.md",
+      "revision": {
+        "version": "revision-local-v1",
+        "estado": "revisar",
+        "fragmentos": 149,
+        "prosa_sin_apartado": 1,
+        "siglas_definidas": 23,
+        "tablas": 5,
+        "sondas_ejecutadas": 3,
+        "sondas_localizadas": 3,
+        "sondas": [
+          {
+            "apartado": "Infrared photometry and Calcium triplet spectroscopy of the most metal-poor in-situ globular cluster VVV-CL001",
+            "consulta_local": "Infrared photometry and Calcium triplet spectroscopy of the most metal-poor in-situ globular cluster VVV-CL001 autores haro moya moni bidin parisi geisler blana",
+            "localizado": true,
+            "pasajes": [
+              "documento:0",
+              "documento:118",
+              "documento:93"
+            ]
+          },
+          {
+            "apartado": "4.3 Color-Magnitude diagram",
+            "consulta_local": "4.3 Color-Magnitude diagram span cleaned field contamination following procedure moni bidin",
+            "localizado": true,
+            "pasajes": [
+              "documento:56",
+              "documento:49",
+              "documento:100"
+            ]
+          },
+          {
+            "apartado": "Appendix B Cluster’s orbital properties: additional information",
+            "consulta_local": "Appendix B Cluster’s orbital properties: additional information span figure https arxiv html 2511 13161v circular",
+            "localizado": true,
+            "pasajes": [
+              "documento:145",
+              "documento:78",
+              "documento:97"
+            ]
+          }
+        ],
+        "incidencias": [
+          "Hay 1 fragmento(s) de prosa sin apartado identificado."
+        ],
+        "alcance": "Control local de estructura y acceso léxico. No valida respuestas científicas ni recuperación semántica.",
+        "llamadas_al_proveedor": 0
+      }
+    },
+    {
+      "documento_id": "DOC-a5b4c15f898e",
+      "fuente": "observaciones.md",
+      "revision": {
+        "version": "revision-local-v1",
+        "estado": "revisar",
+        "fragmentos": 197,
+        "prosa_sin_apartado": 8,
+        "siglas_definidas": 1,
+        "tablas": 9,
+        "sondas_ejecutadas": 1,
+        "sondas_localizadas": 1,
+        "sondas": [
+          {
+            "apartado": "Catálogo de cúmulos globulares",
+            "consulta_local": "Catálogo de cúmulos globulares google sheets https docs spreadsheets 14cs 3mmbl 0djvfjq",
+            "localizado": true,
+            "pasajes": [
+              "documento:0",
+              "documento:2",
+              "documento:4"
+            ]
+          }
+        ],
+        "incidencias": [
+          "Hay 8 fragmento(s) de prosa sin apartado identificado."
+        ],
+        "alcance": "Control local de estructura y acceso léxico. No valida respuestas científicas ni recuperación semántica.",
+        "llamadas_al_proveedor": 0
+      }
+    }
+  ],
+  "llamadas_al_proveedor": 0
+}

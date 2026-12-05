@@ -63,3 +63,7 @@ Las listas declaran cuando muestran solo una parte. Las lecturas completas tiene
 La interpretación científica generada todavía necesita revisión: el matiz de la comparación inicial se atendió posteriormente en una repetición específica, documentada en la actualización del 5 de diciembre. No se presenta esta mejora como garantía de respuesta correcta a toda pregunta. No hay historial conversacional, gestión de usuarios ni selector visual de catálogos.
 
 El siguiente paso es probar la app con tus preguntas y revisar los fallos que aparezcan por capacidad: selección de fuente, operación, evidencia o interpretación. Se conserva el resultado parcial en lugar de forzar una aprobación completa.
+
+## Recuperación y revisión estándar — 5 de diciembre
+
+La [iteración de recuperación diversa](diversidad_recuperacion_20261205.md) añade selección por apartados y una revisión local automática para nuevas cargas. El procedimiento se aplica al material de cada catálogo, sin respuestas escritas para estos papers. Las 239 pruebas locales pasan; el control mecánico del catálogo actual no encontró incidencias. La respuesta científica sobre poblaciones múltiples sigue siendo parcial y queda abierta para revisión.
