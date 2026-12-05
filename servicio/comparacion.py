@@ -144,7 +144,9 @@ def priorizar(opciones, consultas, necesidades, scores, limite, tema=""):
     anclas = _anclas(consultas, opciones, terminos, tema)
     if not anclas:
         return None
-    elegidas = []
+    from servicio.resultados_comparacion import elegir
+    resultado = elegir(opciones, anclas, scores)
+    elegidas = [resultado] if resultado is not None else []
     # Deja al menos dos sitios al ranking general y respeta el cupo de la fuente.
     for aspecto in ASPECTOS:
         if len(elegidas) >= min(3, limite - 2):

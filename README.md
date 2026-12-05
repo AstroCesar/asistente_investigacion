@@ -70,7 +70,9 @@ En este equipo se habilitó Gemini 3.6 Flash solo para redactar, después de [co
 
 También se probó una [selección de evidencia para comparaciones](docs/seleccion_comparaciones_20261205.md), activada localmente con `RAG_COMPARACION_ASPECTOS=1`. Recuperó los pasajes de calibraciones que una consulta había omitido. El informe conserva las dos consultas reales, su control y los matices pendientes; el ejemplo mantiene la opción desactivada.
 
-La revisión posterior [separa el objeto de la propiedad preguntada](docs/alcance_objeto_propiedad_20261205.md). Corrigió una atribución causal que usaba un pasaje de distancia para explicar metalicidad. La comparación aún necesita recuperar mejor los valores de cada estudio y sus incertidumbres; el informe identifica ese límite.
+La revisión posterior [separa el objeto de la propiedad preguntada](docs/alcance_objeto_propiedad_20261205.md). Corrigió una atribución causal que usaba un pasaje de distancia para explicar metalicidad. En esa vuelta faltaban valores e incertidumbres de los estudios comparados.
+
+El [ajuste de resultados completos](docs/resultados_comparados_20261205.md) conserva esos valores, sus incertidumbres y los estudios citados, también cuando aparecen en la introducción. Se comprobó que llegaron al contexto de una consulta real; su respuesta quedó pendiente porque el proveedor agotó el tiempo de espera. La consulta de control respondió correctamente. Estos ensayos siguen separados del registro del bloque 41.
 
 ## Cómo detener
 

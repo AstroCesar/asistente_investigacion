@@ -21,3 +21,14 @@ python experimentos/comparaciones/ensayar_seleccion.py --entradas $ensayo.respal
 ```
 
 `--baseline-capturada` conserva como referencia la selección real de aquella versión. Siempre se comprueba que reconstruye los textos originales; no afirma que el ranking nuevo reproduzca el algoritmo antiguo. El [informe de alcance](../../docs/alcance_objeto_propiedad_20261205.md) registra los cambios y la cobertura pendiente.
+
+## Resultados e incertidumbres
+
+La vuelta siguiente conserva los pares de valor e incertidumbre junto a su atribución. Se puede repetir la selección con las dos trazas guardadas, sin consultar al proveedor:
+
+```powershell
+$ensayo = Get-Content ..\resultados_rag_actual.json -Raw | ConvertFrom-Json
+python experimentos/comparaciones/ensayar_seleccion.py --entradas $ensayo.respaldo --salida "$($ensayo.respaldo)\resultados_repetidos.json" --trazas traza_resultados.json traza_control.json --baseline-capturada
+```
+
+Los criterios sobre valores concretos pertenecen a la revisión de estos documentos; no están incorporados en el selector. El [informe de resultados](../../docs/resultados_comparados_20261205.md) distingue la selección comprobada de la respuesta que no pudo completar el proveedor.
