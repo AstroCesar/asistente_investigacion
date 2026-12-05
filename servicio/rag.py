@@ -20,6 +20,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from servicio import config, logica
 from servicio.fallos_proveedor import cuota_diaria
 from servicio.recuperacion import elegir_fuentes, unidades_documento, combinar
+from servicio import estructura
 
 RECETA_FRAGMENTOS = "tablas-por-objeto-v2"
 
@@ -55,6 +56,11 @@ class PlanConsulta(BaseModel):
     fuentes: list[str] = Field(default_factory=list)
     objetivo: str = "pasaje"
     exclusivo: bool = False
+    operacion: str = "leer"
+    elemento: str = "secciones"
+    secciones: list[str] = Field(default_factory=list)
+    limite: int = Field(default=20, ge=1, le=50)
+    vista: str = "completa"
 
 
 def normalizar_busqueda(texto: str) -> str:
@@ -116,6 +122,9 @@ def presentar_respuesta(salida: SalidaModelo, fragmentos: list[dict]) -> dict:
             vistos.add(evidencia.fragmento)
             evidencias.append({"fuente": fragmento["fuente"], "fragmento": evidencia.fragmento,
                                "extracto": fragmento["texto"]})
+            for campo in ("secciones", "version_documento", "tipo_evidencia"):
+                if campo in fragmento:
+                    evidencias[-1][campo] = fragmento[campo]
     return {"respuesta": html.unescape(salida.respuesta.strip()),
             "fuentes": sorted(set(citados)), "evidencias": evidencias}
 
@@ -306,15 +315,20 @@ class ProveedorGoogle:
             config=self.types.GenerateContentConfig(
                 temperature=0, max_output_tokens=850,
                 response_mime_type="application/json",
-                response_schema={"type": "OBJECT", "required": ["accion", "tema", "tipo_documento", "consultas", "fuentes", "objetivo", "exclusivo"],
+                response_schema={"type": "OBJECT", "required": ["accion", "tema", "tipo_documento", "consultas", "fuentes", "objetivo", "exclusivo", "operacion", "elemento", "secciones"],
                     "properties": {
-                        "accion": {"type": "STRING", "enum": ["contenido", "contar_documentos", "listar_documentos", "describir_documentos", "contar_autores", "listar_autores", "consultar_metadatos"]},
+                        "accion": {"type": "STRING", "enum": ["contenido", "estructura", "contar_documentos", "listar_documentos", "describir_documentos", "contar_autores", "listar_autores", "consultar_metadatos"]},
                         "tema": {"type": "STRING"},
                         "tipo_documento": {"type": "STRING", "enum": ["articulo", "tabla", "documento", "todos"]},
                         "consultas": {"type": "ARRAY", "items": {"type": "STRING"}},
                         "fuentes": {"type": "ARRAY", "items": {"type": "STRING"}},
                         "objetivo": {"type": "STRING", "enum": ["pasaje", "lista", "comparacion", "metodo"]},
                         "exclusivo": {"type": "BOOLEAN"},
+                        "operacion": {"type": "STRING", "enum": ["contar", "listar", "leer", "comparar"]},
+                        "elemento": {"type": "STRING", "enum": ["referencias", "secciones", "tablas"]},
+                        "secciones": {"type": "ARRAY", "items": {"type": "STRING"}},
+                        "limite": {"type": "INTEGER", "minimum": 1, "maximum": 50},
+                        "vista": {"type": "STRING", "enum": ["resumen", "completa"]},
                     }},
                 system_instruction=(
                     "Primero identifica la intención. Contar o listar papers, artículos, fuentes o archivos "
@@ -335,6 +349,20 @@ class ProveedorGoogle:
                     "intervalo, etc.) usa contenido, nunca contar_documentos. Listar objetos estudiados, "
                     "observaciones, muestras o resultados también usa contenido: no es una lista de archivos "
                     "ni una consulta bibliográfica. Interpreta errores de escritura. "
+                    "Para trabajar con la estructura de los archivos usa accion estructura: "
+                    "operacion contar o listar y elemento referencias, secciones o tablas. "
+                    "La bibliografía citada por un artículo son referencias, no archivos cargados ni autores. "
+                    "El programa cuenta las entradas completas; no calcules cantidades tú ni por fragmentos. "
+                    "Para leer o comparar secciones completas usa estructura con operacion leer o comparar, "
+                    "elemento secciones y secciones con categorías como resumen, metodos, resultados, "
+                    "conclusiones o bibliografia, o títulos explícitos del índice. "
+                    "Para comparar la cantidad de referencias usa estructura, comparar, referencias. "
+                    "Para identificar columnas o leer una tabla usa estructura, leer, tablas y su título "
+                    "en secciones si se conoce. Para una pregunta científica puntual conserva contenido. "
+                    "Si solo pregunta encabezados, columnas o unidades de una tabla, usa vista resumen; "
+                    "para consultar sus valores usa vista completa. "
+                    "En otras acciones deja secciones vacío. No confundas la cantidad de tablas con "
+                    "la cantidad de objetos o mediciones que contienen. "
                     "En fuentes indica los nombres de archivo del catálogo necesarios para responder. "
                     "Respeta las fuentes que pide el usuario, incluidas varias fuentes en una comparación. "
                     "No confundas fuentes mencionadas dentro de un paper con archivos del catálogo. "
@@ -381,6 +409,8 @@ class Catalogo:
         if not re.fullmatch(r"[a-z0-9][a-z0-9_-]{2,60}", nombre):
             raise ValueError("El catálogo debe tener entre 3 y 61 letras minúsculas, números o guiones")
         self.nombre, self.proveedor = nombre, proveedor
+        self.directorio_estructuras = directorio / "estructuras" / nombre
+        self.cache_estructuras = {}
         self.lock = RLock()
         self.cliente = chromadb.PersistentClient(
             path=str(directorio), settings=Settings(anonymized_telemetry=False)
@@ -417,6 +447,42 @@ class Catalogo:
             if temporal and temporal.exists():
                 temporal.unlink()
         self.activos = activos
+
+    def guardar_estructura(self, documento_id, huella, texto, trozos):
+        datos = estructura.leer(texto)
+        datos.update(documento_id=documento_id, huella=huella,
+                     fragmentos=[estructura.ubicaciones(t, datos["secciones"]) for t in trozos])
+        self.directorio_estructuras.mkdir(parents=True, exist_ok=True)
+        destino = self.directorio_estructuras / f"{documento_id}_{huella}.json"
+        temporal = None
+        try:
+            with tempfile.NamedTemporaryFile("w", dir=destino.parent, encoding="utf-8", delete=False) as archivo:
+                json.dump(datos, archivo, ensure_ascii=False)
+                temporal = Path(archivo.name)
+            os.replace(temporal, destino)
+        finally:
+            if temporal and temporal.exists():
+                temporal.unlink()
+        self.cache_estructuras[(documento_id, huella)] = datos
+
+    def leer_estructura(self, documento_id):
+        huella = self.activos.get(documento_id)
+        if not huella:
+            return None
+        clave = (documento_id, huella)
+        if clave not in self.cache_estructuras:
+            ruta = self.directorio_estructuras / f"{documento_id}_{huella}.json"
+            if not ruta.exists():
+                return None
+            try:
+                datos = json.loads(ruta.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                return None
+            if (datos.get("documento_id") != documento_id or datos.get("huella") != huella
+                    or datos.get("version") != estructura.VERSION):
+                return None
+            self.cache_estructuras[clave] = datos
+        return self.cache_estructuras[clave]
 
     def obtener(self, documento_id: str) -> dict | None:
         with self.lock:
@@ -461,6 +527,16 @@ class Catalogo:
                     "tipo": "articulo" if campos.get("doi") else "tabla" if campos.get("data_rows") else "documento",
                     "inicio": texto[:600],
                 })
+                organizada = self.leer_estructura(doc)
+                if organizada:
+                    documentos[-1]["estructura"] = {
+                        "referencias": organizada["bibliografia"]["cantidad"],
+                        "estado_bibliografia": organizada["bibliografia"]["estado"],
+                        "tablas": len(organizada["tablas"]),
+                        "secciones": len([s for s in organizada["secciones"] if s["nivel"] > 0]),
+                        "tipos_seccion": sorted({s["tipo"] for s in organizada["secciones"]}),
+                        "titulos_tablas": list(dict.fromkeys(t["titulo"] for t in organizada["tablas"])),
+                    }
         return documentos
 
     def consultar_inventario(self, plan: PlanConsulta, documentos: list[dict]) -> dict:
@@ -515,11 +591,14 @@ class Catalogo:
         documento_id = "DOC-" + hashlib.sha256(fuente.encode()).hexdigest()[:12]
         huella = hashlib.sha256(contenido + RECETA_FRAGMENTOS.encode()).hexdigest()
         with self.lock:
+            trozos = fragmentar(texto)
+            # La estructura usa la misma versión que el índice. Una carga idéntica
+            # puede prepararla para índices antiguos sin recalcular embeddings.
+            self.guardar_estructura(documento_id, huella, texto, trozos)
             previo = self.indice.get(where={"documento_id": documento_id}, include=["metadatas"])
             if (self.activos.get(documento_id) == huella and previo["ids"]
                     and all(m["huella"] == huella for m in previo["metadatas"])):
                 return self.obtener(documento_id)
-            trozos = fragmentar(texto)
             vectores = self.proveedor.vectores(trozos)
             ids = [f"{documento_id}-{huella}-{n}" for n in range(len(trozos))]
             self.indice.upsert(
@@ -544,6 +623,10 @@ class Catalogo:
             documentos = self.inventario()
             plan = self.proveedor.preparar_busqueda(pregunta, ambito=documentos) if hasattr(self.proveedor, "preparar_busqueda") else [pregunta]
             if isinstance(plan, PlanConsulta):
+                if plan.accion == "estructura":
+                    from servicio.consultas_estructura import consultar
+                    plan.pregunta = pregunta
+                    return consultar(self, plan, documentos)
                 if plan.accion != "contenido":
                     plan.pregunta = pregunta
                     return self.consultar_inventario(plan, documentos)
@@ -602,6 +685,10 @@ class Catalogo:
                     cubiertos.update((doc, n) for n in vecinos)
                 f = {"numero": len(fragmentos) + 1, "fuente": u["fuente"],
                      "titulo": u["titulo"], "texto": texto}
+                organizada = self.leer_estructura(doc)
+                if organizada:
+                    f["version_documento"] = self.activos[doc]
+                    f["secciones"] = estructura.ubicaciones(texto, organizada["secciones"])
                 if "tabla_completa" in u:
                     f["tabla_completa"] = u["tabla_completa"]
                 fragmentos.append(f)

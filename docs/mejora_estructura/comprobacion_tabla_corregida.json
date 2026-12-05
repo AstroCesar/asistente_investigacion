@@ -1,0 +1,29 @@
+{
+  "fecha_utc": "2026-12-05T02:29:35.276712+00:00",
+  "pregunta": "¿Qué columnas y unidades tiene la tabla Edad y metalicidad?",
+  "estado": 200,
+  "ms": 9726,
+  "cuerpo": {
+    "evidencias": [
+      {
+        "fuente": "observaciones.md",
+        "fragmento": 1,
+        "extracto": "[{\"titulo\": \"Edad y metalicidad\", \"columnas\": [\"Cluster Name\", \"Age [Gyr]\", \"err Age\", \"Reference for Metallicity\", \"Metallicity [Fe/H]\", \"err Met\"], \"estado\": \"identificada\", \"cantidad_filas\": 188}]",
+        "secciones": [
+          {
+            "id": "s4",
+            "titulo": "Edad y metalicidad",
+            "linea_inicio": 211,
+            "linea_fin": 404
+          }
+        ],
+        "version_documento": "15bec7ae964e4e0b2742127de5857d9387b60162ab37e7d82cf334e0aea3d504",
+        "tipo_evidencia": "estructura_local"
+      }
+    ],
+    "respuesta": "La tabla Edad y metalicidad tiene las columnas Cluster Name, Age [Gyr] (con la unidad Gyr), err Age, Reference for Metallicity, Metallicity [Fe/H] (con la unidad [Fe/H]) y err Met.",
+    "fuentes": [
+      "observaciones.md"
+    ]
+  }
+}

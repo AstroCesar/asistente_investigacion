@@ -36,22 +36,22 @@ Para volver a abrir un catálogo guardado, arranca con su mismo identificador. N
 
 ## 3. Comprobar dónde se va a cargar
 
-Abre http://127.0.0.1:8000/salud. Debe indicar:
+Abre http://127.0.0.1:8092/salud. Debe indicar:
 
 - `modelo_activo: real`.
 - El identificador del catálogo que acabas de elegir.
 - `estado: ok`.
 
-La salud confirma el estado local, pero no prueba que el proveedor tenga cuota ni que todas las consultas se resuelvan. La API de práctica del proyecto original puede usar otros puertos; los de este procedimiento son 8000 para la API y 8080 para la interfaz.
+La salud confirma el estado local, pero no prueba que el proveedor tenga cuota ni que todas las consultas se resuelvan. La API de práctica del proyecto original puede usar otros puertos; los de este procedimiento son 8092 para la API y 8093 para la interfaz.
 
 ## 4. Cargar y registrar los archivos
 
-En http://127.0.0.1:8000/docs, abre `POST /documentos`, pulsa `Try it out`, elige un archivo y pulsa `Execute`. Repite de a uno. La interfaz de preguntas todavía no incluye un cargador de carpetas o archivos.
+En http://127.0.0.1:8092/docs, abre `POST /documentos`, pulsa `Try it out`, elige un archivo y pulsa `Execute`. Repite de a uno. La interfaz de preguntas todavía no incluye un cargador de carpetas o archivos.
 
 También puedes usar PowerShell, sustituyendo la ruta del ejemplo:
 
 ```powershell
-curl.exe -F "archivo=@D:/Mis_estudios/cumulos/papers/articulo.md" http://127.0.0.1:8000/documentos
+curl.exe -F "archivo=@D:/Mis_estudios/cumulos/papers/articulo.md" http://127.0.0.1:8092/documentos
 ```
 
 En modo real, la carga completa devuelve HTTP 201, `estado: indexado`, su `documento_id`, el nombre en `fuente` y un número positivo de `fragmentos_indexados`. Registra esos datos. Cada fragmento es un pasaje: 200 fragmentos no significan 200 papers.

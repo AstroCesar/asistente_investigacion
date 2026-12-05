@@ -1,0 +1,27 @@
+[
+  {
+    "id": 1,
+    "estado": "satisfactoria",
+    "motivo": "Los tres conteos coinciden con las entradas de las bibliografías Markdown: 108, 118 y 87. No se cuentan fragmentos ni menciones de citas."
+  },
+  {
+    "id": 2,
+    "estado": "satisfactoria",
+    "motivo": "13, 15 y 14 autores, conforme a los metadatos de los tres artículos."
+  },
+  {
+    "id": 3,
+    "estado": "parcial",
+    "motivo": "Recupera las dos secciones de conclusiones y cita ambos CAPOS. El resumen conserva sus resultados centrales, pero simplifica la ausencia de anticorrelación Mg-Al como ausencia de correlación. No se considera una comparación científica plenamente precisa."
+  },
+  {
+    "id": 4,
+    "estado": "satisfactoria tras corrección",
+    "motivo": "El primer intento no resolvió la fuente porque el título de tabla no estaba en el título del archivo. La selección ahora consulta los títulos internos. La respuesta generada posterior interpretaba [Fe/H] como unidad; la lectura de esquemas se resolvió localmente y conserva las seis columnas textuales sin añadir unidades."
+  },
+  {
+    "id": 5,
+    "estado": "satisfactoria",
+    "motivo": "No inventa una sección de ensayos clínicos en el artículo seleccionado ni le atribuye fuentes. Se mejoró el aviso para distinguir cero coincidencias de un documento sin encabezados."
+  }
+]

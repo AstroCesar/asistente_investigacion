@@ -1,0 +1,31 @@
+{
+  "fecha_utc": "2026-12-05T02:33:14.056753+00:00",
+  "pregunta": "¿Qué columnas y unidades tiene la tabla Edad y metalicidad?",
+  "estado": 200,
+  "ms": 8535,
+  "cuerpo": {
+    "evidencias": [
+      {
+        "fuente": "observaciones.md",
+        "fragmento": 1,
+        "tipo_evidencia": "estructura_local",
+        "cantidad": 1,
+        "coleccion": "tablas",
+        "version_documento": "15bec7ae964e4e0b2742127de5857d9387b60162ab37e7d82cf334e0aea3d504",
+        "secciones": [
+          {
+            "id": "s4",
+            "titulo": "Edad y metalicidad",
+            "linea_inicio": 211,
+            "linea_fin": 404
+          }
+        ],
+        "extracto": "| Cluster Name | Age [Gyr] | err Age | Reference for Metallicity | Metallicity [Fe/H] | err Met |\n| --- | --- | --- | --- | --- | --- |"
+      }
+    ],
+    "respuesta": "- Catálogo de cúmulos globulares (sin año): 1 tabla en la selección solicitada.\n  Tabla: Edad y metalicidad\n  - Cluster Name\n  - Age [Gyr]\n  - err Age\n  - Reference for Metallicity\n  - Metallicity [Fe/H]\n  - err Met\nSe conservan los encabezados originales; no se atribuyen unidades adicionales a sus símbolos.",
+    "fuentes": [
+      "observaciones.md"
+    ]
+  }
+}

@@ -1,7 +1,5 @@
-# Estado del Bloque 41 en la revisión local
+# Antecedente del Bloque 41
 
-La ejecución registrada sobre el commit local `50dc619` cumplió 14/14 escenarios en cada una de dos corridas HTTP independientes. El verificador de ejecución dio 5/5 y la batería aislada dio 201 pruebas aprobadas y 3 omitidas.
+La ejecución formal de `50dc619` y su registro se conservan en la copia `_cierre_b41_20261204_63e6070f`. Esta rama añade código y usa otro catálogo y puertos. El registro heredado describe aquella ejecución; no acredita automáticamente esta versión.
 
-Las notas manuales identifican el RAG y el proveedor reales, las dos fuentes simuladas y el respaldo desactivado. Los detalles están en [el registro](registro_ejecucion.md) y [la revisión del cierre](revision_cierre_b41.md).
-
-La lectura de este nuevo registro por otra persona queda pendiente. También corresponde repetir la evaluación científica antes de promover la nueva selección de fuentes al catálogo de papers. No se publicó esta revisión.
+La mejora actual se documenta en [la revisión del lector](mejora_estructura.md). No se publicó ni se reemplazó el cierre anterior.

@@ -104,3 +104,11 @@ En el laboratorio real, la respuesta de carga debe indicar `estado: indexado` y 
 Los modos simulado y de respaldo siguen siendo rutas de práctica. Si ves `estado: en_memoria` o `fragmentos_indexados: 0`, comprueba qué modo está activo antes de usar esta guía como evidencia de una indexación real.
 
 Por último, realiza las comprobaciones del [procedimiento](procedimiento_catalogos.md) y guarda [su registro](plantillas/registro_catalogo.md). Preparar bien los archivos facilita la búsqueda; revisar sus respuestas permite detectar las limitaciones que todavía tenga ese catálogo.
+
+## Bibliografía y estructura del documento
+
+La revisión estructurada conserva los encabezados Markdown, las tablas y las entradas bibliográficas. Para que el conteo sea identificable, la bibliografía debe estar en una sección como `## References`, `## Bibliografía` o `## Referencias bibliográficas`, con una viñeta o número por entrada. Una entrada puede continuar en varias líneas. Las líneas de una misma referencia no se cuentan como referencias diferentes.
+
+El conteo corresponde a las entradas presentes en el Markdown, no a las menciones de citas en el cuerpo ni a una comprobación independiente del PDF original. Se conservan las entradas repetidas del archivo; no se presentan como obras únicas. Una bibliografía ausente, declarada incompleta o sin delimitación reconocible queda pendiente de revisión y no recibe un total de cero.
+
+El archivo se puede cargar aunque su bibliografía no tenga ese formato. Su texto sigue disponible para recuperación; la app informa que no dispone de un conteo estructurado fiable. La sección siguiente a la bibliografía, como un apéndice, se conserva separada.
