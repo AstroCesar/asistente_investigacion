@@ -12,3 +12,12 @@ python experimentos/comparaciones/ensayar_seleccion.py --entradas $ensayo.respal
 Se necesitan `traza_metalicidades.json`, `traza_control.json` y `ventanas_documentos.json`, conservados fuera de Git. El archivo de salida contiene los contextos y las selecciones; sus textos pertenecen al catálogo del ensayo. No debe confundirse una reproducción con una consulta nueva desde la app.
 
 Para otro catálogo o pregunta se preparan trazas y criterios de sus propios documentos. El selector del servicio no incorpora las respuestas de estos casos. El [informe](../../docs/seleccion_comparaciones_20261205.md) identifica lo que mejoró, los intentos descartados y las limitaciones que permanecen.
+
+Para reproducir la revisión de objeto y propiedad, con una selección anterior ya capturada:
+
+```powershell
+$ensayo = Get-Content ..\alcance_rag_actual.json -Raw | ConvertFrom-Json
+python experimentos/comparaciones/ensayar_seleccion.py --entradas $ensayo.respaldo --salida "$($ensayo.respaldo)\alcance_repetido.json" --trazas traza_objeto_propiedad.json traza_control.json --baseline-capturada
+```
+
+`--baseline-capturada` conserva como referencia la selección real de aquella versión. Siempre se comprueba que reconstruye los textos originales; no afirma que el ranking nuevo reproduzca el algoritmo antiguo. El [informe de alcance](../../docs/alcance_objeto_propiedad_20261205.md) registra los cambios y la cobertura pendiente.

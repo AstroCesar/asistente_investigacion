@@ -36,7 +36,8 @@ def reconstruir(seleccion, traza, ventanas):
                 vecinos.append(ordinal + 1)
             texto = "\n\n".join(ventanas[doc][str(n)] for n in vecinos)
             cubiertos.update((doc, n) for n in vecinos)
-        f = {"fuente": u["fuente"], "texto": texto}
+        f = {"fuente": u["fuente"], "texto": texto, "titulo": u.get("titulo", ""),
+             "seccion_titulo": u.get("seccion_titulo", "")}
         for campo in ("foco", "aspecto_comparacion"):
             if u.get(campo):
                 f[campo] = u[campo]
@@ -44,7 +45,7 @@ def reconstruir(seleccion, traza, ventanas):
     return fragmentos_para_modelo(resumenes + resultado)
 
 
-def comparar(traza, corpus):
+def comparar(traza, corpus, baseline_capturada=False):
     e = etapas(traza)
     assert e["catalogo"]["versiones_activas"] == corpus["versiones_activas"], "Cambió la versión del catálogo"
     original = e["entrada_modelo"]["fragmentos"]
@@ -60,15 +61,22 @@ def comparar(traza, corpus):
         "prioridades": {u["documento_id"] for u in unidades if u["fuente"] in d["propuestas"]},
         "necesidades": e["fuentes_candidatas"]["necesidades"], "rankings_necesidades": d["rankings_necesidades"],
     }
-    anterior = combinar(deepcopy(unidades), d["rankings"], d["consultas"], **opciones)
-    nueva = combinar(deepcopy(unidades), d["rankings"], d["consultas"], **opciones, comparacion_por_aspectos=True)
-    assert [u["id"] for u in anterior] == [u["id"] for u in e["seleccion"]], "El ranking anterior no se reprodujo"
+    if not baseline_capturada:
+        anterior = combinar(deepcopy(unidades), d["rankings"], d["consultas"], **opciones)
+        assert [u["id"] for u in anterior] == [u["id"] for u in e["seleccion"]], "El ranking anterior no se reprodujo"
+    tema = e["plan"].get("tema", "")
+    nueva = combinar(deepcopy(unidades), d["rankings"], d["consultas"], **opciones,
+                     comparacion_por_aspectos=True, tema=tema)
     contexto = reconstruir(nueva, traza, corpus["ventanas"])
+    if d["objetivo"] == "comparacion":
+        from servicio.comparacion import filtrar_propiedad
+        contexto = filtrar_propiedad(contexto, d["consultas"], tema)
     return {
         "traza_id": traza["id"], "pregunta": traza["pregunta"], "objetivo": d["objetivo"],
         "antes": {"seleccion": e["seleccion"], "contexto": original},
         "despues": {"seleccion": nueva, "contexto": contexto},
         "contexto_real_reproducido": True,
+        "baseline_capturada": baseline_capturada,
         "mismo_control": pares(original) == pares(contexto),
         "pasajes": {"antes": len(original), "despues": len(contexto)},
         "caracteres": {"antes": sum(len(f["texto"]) for f in original),
@@ -80,13 +88,15 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--entradas", type=Path, required=True)
     parser.add_argument("--salida", type=Path, required=True)
+    parser.add_argument("--trazas", nargs="+", default=["traza_metalicidades.json", "traza_control.json"])
+    parser.add_argument("--baseline-capturada", action="store_true")
     args = parser.parse_args(argv)
     corpus = json.loads((args.entradas / "ventanas_documentos.json").read_text(encoding="utf-8-sig"))
     resultados = []
-    for nombre in ("traza_metalicidades.json", "traza_control.json"):
+    for nombre in args.trazas:
         ruta = args.entradas / nombre
         traza = json.loads(ruta.read_text(encoding="utf-8-sig"))
-        resultado = comparar(traza, corpus)
+        resultado = comparar(traza, corpus, args.baseline_capturada)
         resultado["archivo_sha256"] = hashlib.sha256(ruta.read_bytes()).hexdigest()
         resultados.append(resultado)
     args.salida.write_text(json.dumps({"sin_llamadas_al_proveedor": True, "resultados": resultados},

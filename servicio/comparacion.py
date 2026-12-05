@@ -24,8 +24,25 @@ def _frases(texto):
     return list(re.finditer(r".+?(?:(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚ¿])|\n\s*\n|\Z)", texto, re.S))
 
 
-def _anclas(consultas, opciones, terminos):
-    formulaciones = [set(terminos(q)) - GENERICOS for q in consultas[:2]]
+def objetos_consulta(consultas):
+    """Identificadores alfanuméricos, incluidos compuestos con guiones o espacios."""
+    from servicio.recuperacion import normalizar, terminos
+
+    objetos = set()
+    patron = r"\b[A-Za-z][A-Za-z0-9]*(?:[-_][A-Za-z0-9]+)+\b|\b[A-Z][A-Za-z]*(?:[ _-]+[A-Z][A-Za-z]*)?[ _-]*\d+[A-Za-z]?\b|\b[A-Za-z]+\d+[A-Za-z]*\b"
+    for consulta in consultas:
+        objetos.update(" ".join(terminos(m.group())) for m in re.finditer(patron, consulta) if re.search(r"\d", m.group()))
+    # Una forma compuesta contiene a veces otra más corta; conserva la completa.
+    return {o for o in objetos if not any(o != otro and re.search(rf"\b{re.escape(o)}\b", otro) for otro in objetos)}
+
+
+def _anclas(consultas, opciones, terminos, tema=""):
+    objetos = objetos_consulta(consultas)
+    tokens_objeto = {t for o in objetos for t in o.split()}
+    declaradas = set(terminos(tema)) - GENERICOS - tokens_objeto
+    if declaradas:
+        return declaradas
+    formulaciones = [set(terminos(q)) - GENERICOS - tokens_objeto for q in consultas[:2]]
     comunes = set.intersection(*formulaciones) if len(formulaciones) > 1 else set()
     if not comunes:
         return set()
@@ -37,6 +54,26 @@ def _anclas(consultas, opciones, terminos):
         return set()
     mejor = max(math.log(1 + len(opciones) / frecuencia[t]) for t in presentes)
     return {t for t in presentes if math.log(1 + len(opciones) / frecuencia[t]) >= mejor * .9}
+
+
+def filtrar_propiedad(opciones, consultas, tema=""):
+    """El objeto delimita la fuente; la propiedad delimita lo que puede apoyar el pasaje."""
+    from servicio.recuperacion import terminos, normalizar, claves_consulta
+
+    anclas = _anclas(consultas, opciones, terminos, tema)
+    if not anclas:
+        return opciones
+    objetos = objetos_consulta(consultas)
+    pertinentes = []
+    for u in opciones:
+        apartado = u.get("seccion_titulo", "") or " ".join(s.get("titulo", "") for s in u.get("secciones", []))
+        alcance = normalizar(" ".join([u.get("titulo", ""), apartado, u["texto"]]))
+        patrones = [r"\b" + r"\s*".join(re.escape(c) for c in o.replace(" ", "")) + r"\b" for o in objetos]
+        mismo_objeto = not objetos or any(re.search(p, alcance) for p in patrones)
+        propiedad = claves_consulta(u["texto"] + " " + apartado, u.get("siglas", {}))
+        if mismo_objeto and propiedad & anclas:
+            pertinentes.append(u)
+    return pertinentes
 
 
 def _ventana(unidad, anclas, aspecto, terminos):
@@ -91,7 +128,7 @@ def _foco_tema(unidad, anclas, terminos):
     return unidad["texto"][frases[n].start():frases[min(n + 1, len(frases) - 1)].end()].strip()
 
 
-def priorizar(opciones, consultas, necesidades, scores, limite):
+def priorizar(opciones, consultas, necesidades, scores, limite, tema=""):
     """Devuelve None cuando corresponde conservar la ruta anterior."""
     from servicio.recuperacion import terminos, normalizar
 
@@ -104,7 +141,7 @@ def priorizar(opciones, consultas, necesidades, scores, limite):
     if not any(re.search(r"\b(?:compar|method|calibr|uncertain|limit|error|systematic|metod|incertid)\w*", n.lower())
                for n in necesidades):
         return None
-    anclas = _anclas(consultas, opciones, terminos)
+    anclas = _anclas(consultas, opciones, terminos, tema)
     if not anclas:
         return None
     elegidas = []

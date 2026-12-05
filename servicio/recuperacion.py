@@ -339,7 +339,7 @@ def presupuestos(documentos, limite_por_fuente, prioridades=()):
 
 def combinar(unidades, rankings, consultas, objetivo="pasaje", limite_por_fuente=5, tablas_preferidas=None,
              secciones_cubiertas=None, prioridades=(), necesidades=(), rankings_necesidades=None,
-             comparacion_por_aspectos=False):
+             comparacion_por_aspectos=False, tema=""):
     """Mezcla rankings y reserva espacio para cada documento solicitado."""
     lexical = puntuar_palabras(unidades, consultas)
     por_doc = {}
@@ -360,6 +360,9 @@ def combinar(unidades, rankings, consultas, objetivo="pasaje", limite_por_fuente
                     u["grupo_contexto"] = u.get("seccion") if u.get("seccion") in nuevas else sorted(nuevas)[0]
                 pendientes.append(u)
             opciones = pendientes
+        if comparacion_por_aspectos and objetivo == "comparacion":
+            from servicio.comparacion import filtrar_propiedad
+            opciones = filtrar_propiedad(opciones, consultas, tema)
         if objetivo == "lista" and tablas_preferidas is not None:
             opciones = [u for u in opciones if not u.get("tabla_completa") or u["id"] in tablas_preferidas]
         ids = {u["id"] for u in opciones}
@@ -383,7 +386,7 @@ def combinar(unidades, rankings, consultas, objetivo="pasaje", limite_por_fuente
         prioritarios = None
         if comparacion_por_aspectos and objetivo == "comparacion":
             from servicio.comparacion import priorizar
-            prioritarios = priorizar(opciones, consultas, necesidades, scores_semanticos, cupos[doc])
+            prioritarios = priorizar(opciones, consultas, necesidades, scores_semanticos, cupos[doc], tema)
         if prioritarios is None:
             prioritarios = cubrir_necesidades(opciones, necesidades, rankings_necesidades or {}, cupos[doc],
                                              consultas[0] if consultas else "")
