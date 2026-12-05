@@ -1,6 +1,6 @@
 # Plan de pruebas parciales
 
-Esta tabla cubre las piezas que intervienen en la API de práctica y las partes reutilizables del RAG del Gate 2. Son dos recorridos separados hoy: cargar un archivo en la API **no** lo incorpora todavía a Chroma. Las pruebas de abajo comprueban cada pieza sin red, Docker, claves reales ni índice persistente.
+Esta tabla nació con la API de práctica y las partes reutilizables del RAG del Gate 2, que entonces eran dos recorridos separados. En el laboratorio posterior, la carga ya se conecta a un catálogo persistente. Se conserva la comprobación histórica del bloque 39 y se añade la pieza nueva de contexto por párrafos. Las pruebas parciales comprueban cada pieza sin red, Docker, claves reales ni índice persistente.
 
 | Componente | Entrada | Salida | Doble | Archivo | Defecto introducido | Detectado |
 |---|---|---|---|---|---|---|
@@ -13,6 +13,7 @@ Esta tabla cubre las piezas que intervienen en la API de práctica y las partes 
 | filtro de inyección (`filtrar_documentos_sospechosos`) | documentos recuperados | dos listas: limpios y descartados | documentos escritos en la prueba | tests/parciales/test_filtro.py | dejar pasar un documento sospechoso | sí |
 | salida del modelo (`texto_respuesta`, `citar_respuesta`) | contenido generado y mapa de citas | texto limpio y respuesta con fuentes válidas o `None` | contenido simulado | tests/parciales/test_salida.py | repetir la fuente por cada cita | sí |
 | consulta RAG del Gate 2 (`servicio_rag.responder`) | pregunta, índice, embeddings y modelo | diccionario de respuesta, fuentes y auditoría; abstención segura | índice, embeddings y modelo falsos | tests/parciales/test_consulta_rag.py | llamar al modelo aunque no haya fragmento con fuente | sí |
+| contexto por párrafos (`expandir_contexto`) | fragmentos, estructuras de su misma versión y límites | párrafos literales con fuente y ubicación, o contexto anterior si no puede ampliarlo con seguridad | documentos escritos en la prueba | tests/parciales/test_contexto_parrafos.py | devolver solo la semilla y perder el resto del párrafo | sí |
 
 Ejecuté un defecto por fila sobre una copia mínima con `verificar_defectos.py`. Todos dieron `DETECTADO` con código de salida 0. Estos son los comandos para repetirlos desde la raíz del repositorio:
 
@@ -26,9 +27,10 @@ python verificar_defectos.py recuperacion.py 'citas[numero] = fuente' 'citas[num
 python verificar_defectos.py logging_rag.py 'if patrones:' 'if False:' tests/parciales/test_filtro.py
 python verificar_defectos.py servicio_rag.py 'fuentes = sorted({citas[numero] for numero in numeros})' 'fuentes = [citas[numero] for numero in numeros]' tests/parciales/test_salida.py
 python verificar_defectos.py servicio_rag.py 'if not con_fuente:' 'if False:' tests/parciales/test_consulta_rag.py
+python verificar_defectos.py servicio/contexto_parrafos.py 'padre = texto[inicio:fin]' 'padre = m.group(0)' tests/parciales/test_contexto_parrafos.py
 ```
 
-## Comprobación final
+## Comprobación del bloque 39, antes de añadir la pieza nueva
 
 Desde la raíz del proyecto, `python verificar_parciales.py` terminó con **5 de 5 comprobaciones cumplidas**: nueve componentes, nueve archivos con al menos tres pruebas y una de contrato, 38 pruebas parciales aprobadas y nueve defectos detectados. El script de defectos prueba primero la copia sin mutación; solo informa `DETECTADO` cuando esa base pasa y la versión modificada falla por aserciones.
 
@@ -36,4 +38,10 @@ Corrí `python -m pytest tests/parciales -q` dos veces: sin `API_KEY` y con `API
 
 La carga de `.env` del cliente antiguo ahora ocurre al preparar una petición a Gemini, no al importar el módulo. Así, estas pruebas pueden importar `servicio_rag.py` sin leer la clave del equipo. La prueba del orquestador sustituye índice, embeddings, modelo, filtro, contexto y validación de citas; cada una de esas piezas tiene sus propias pruebas donde corresponde. El ejemplo del curso nombra `servicio/cadena.py`, `estado_envio`, `diagnostico.py` y un módulo `contratos.py`; no son archivos de esta arquitectura. Aquí los contratos se comprueban con las funciones `test_contrato*` de los nueve componentes.
 
-El RAG aún trabaja con su corpus fijo; la conexión entre `POST /documentos` y un índice propio persistente corresponde a la integración posterior. Esta tabla no presenta esa conexión como terminada. Estas pruebas tampoco demuestran que una afirmación del modelo sea verdadera: comprueban la forma de los datos, las citas permitidas y las decisiones de cada pieza. La comprobación del respaldo científico corresponde a las pruebas de integración y evaluación.
+En aquella etapa, el RAG trabajaba con su corpus fijo y la conexión entre `POST /documentos` y un índice propio persistente correspondía a la integración posterior. Las cifras históricas describen ese código. Estas pruebas tampoco demuestran que una afirmación del modelo sea verdadera: comprueban la forma de los datos, las citas permitidas y las decisiones de cada pieza. La comprobación del respaldo científico corresponde a las pruebas de integración y evaluación.
+
+## Ampliación del laboratorio: contexto por párrafos
+
+La pieza nueva tiene dieciséis pruebas parciales, incluida una de contrato. Comprueban texto literal y ubicación, fuente y versión, preservación de advertencias, alcance de la propiedad comparada, ambigüedad, límites, tablas y duplicados. El defecto provocado recorta el párrafo a la semilla: la copia sin defecto pasa y ocho pruebas fallan tras introducirlo. El verificador lo detectó con código de salida 0.
+
+Otras dos pruebas de integración utilizan un índice temporal y un proveedor falso. Comprueban las opciones activada y desactivada, la conservación de documentos y la ausencia de llamadas adicionales de generación o embeddings de documentos. La opción sigue desactivada en la aplicación que está funcionando; su respuesta con proveedor real está pendiente por cuota diaria agotada. El cierre conservado del bloque 41 no se modificó.

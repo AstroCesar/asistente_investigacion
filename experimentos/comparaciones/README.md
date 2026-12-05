@@ -32,3 +32,14 @@ python experimentos/comparaciones/ensayar_seleccion.py --entradas $ensayo.respal
 ```
 
 Los criterios sobre valores concretos pertenecen a la revisión de estos documentos; no están incorporados en el selector. El [informe de resultados](../../docs/resultados_comparados_20261205.md) distingue la selección comprobada de la respuesta que no pudo completar el proveedor.
+
+## Contexto por párrafos
+
+Se conservan la selección y los embeddings anteriores. El ensayo intenta recuperar el párrafo literal de cada pasaje, con su fuente, versión y apartado. No genera texto ni respuestas:
+
+```powershell
+$ensayo = Get-Content ..\parrafos_rag_actual.json -Raw | ConvertFrom-Json
+python experimentos/comparaciones/ensayar_parrafos.py --entradas $ensayo.respaldo --salida "$($ensayo.respaldo)\parrafos_repetidos.json"
+```
+
+Necesita `estructuras.json`, `ventanas_documentos.json` y `trazas_anteriores.jsonl`, conservados en ese respaldo. La reproducción comprueba primero el contexto anterior y después las ubicaciones literales de los párrafos. No equivale a probar la respuesta científica del modelo. La opción `RAG_CONTEXTO_PARRAFOS` permanece en `0` hasta esa prueba.

@@ -31,6 +31,7 @@ Si no tienes configuración, copia `.env.example` como `.env` con `Copy-Item .en
 | `ENTORNO` | Configuración de entorno, por defecto `desarrollo`. |
 | `RAG_CATALOGO` | Catálogo activo; esta copia utiliza `cumulos-prototipo` en su propio volumen. |
 | `RAG_COMPARACION_ASPECTOS` | `1` activa el ensayo de selección por aspectos; `0` conserva la selección anterior. No modifica los documentos ni los vectores. |
+| `RAG_CONTEXTO_PARRAFOS` | `1` prueba párrafos completos de la misma fuente y versión; por defecto `0`. La prueba con proveedor real sigue pendiente; no cambia los embeddings de documentos. |
 | `TRAZAS_HABILITADAS` | Esta composición usa `1` para guardar el diagnóstico local de cada consulta. |
 | `TRAZAS_DIRECTORIO` | `/datos_rag/trazas`, dentro del volumen; conserva los registros al apagar normalmente. |
 
@@ -73,6 +74,8 @@ También se probó una [selección de evidencia para comparaciones](docs/selecci
 La revisión posterior [separa el objeto de la propiedad preguntada](docs/alcance_objeto_propiedad_20261205.md). Corrigió una atribución causal que usaba un pasaje de distancia para explicar metalicidad. En esa vuelta faltaban valores e incertidumbres de los estudios comparados.
 
 El [ajuste de resultados completos](docs/resultados_comparados_20261205.md) conserva esos valores, sus incertidumbres y los estudios citados, también cuando aparecen en la introducción. Se comprobó que llegaron al contexto de una consulta real; su respuesta quedó pendiente porque el proveedor agotó el tiempo de espera. La consulta de control respondió correctamente. Estos ensayos siguen separados del registro del bloque 41.
+
+El [ensayo de párrafos completos](docs/contexto_parrafos_20261205.md) compara esa selección con bloques literales del documento. Tiene contrato y pruebas parciales según la pauta del curso. Sigue desactivado: al repetir la consulta pendiente, el proveedor informó que se había agotado la cuota diaria. Las comprobaciones siguientes se hicieron con textos guardados y un proveedor falso.
 
 ## Cómo detener
 

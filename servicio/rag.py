@@ -812,6 +812,8 @@ class Catalogo:
                     cubiertos.update((doc, n) for n in vecinos)
                 f = {"numero": len(fragmentos) + 1, "fuente": u["fuente"],
                      "titulo": u["titulo"], "texto": texto}
+                if os.getenv("RAG_CONTEXTO_PARRAFOS", "0") == "1" and not u["es_tabla"]:
+                    f["semilla_parrafo"] = u.get("foco") or u["texto"]
                 if u.get("foco"):
                     f["foco"] = u["foco"]
                 if u.get("aspecto_comparacion"):
@@ -837,6 +839,16 @@ class Catalogo:
                 if texto:
                     resumenes.append({"numero": 0, "fuente": doc["fuente"], "titulo": doc["titulo"], "texto": texto})
             fragmentos = resumenes + fragmentos
+            if os.getenv("RAG_CONTEXTO_PARRAFOS", "0") == "1":
+                from servicio.contexto_parrafos import expandir_contexto
+                estructuras = {(d["fuente"], self.activos[d["documento_id"]]):
+                               self.leer_estructura(d["documento_id"]) for d in documentos}
+                propiedad = (plan.tema if isinstance(plan, PlanConsulta) else "") if objetivo == "comparacion" else None
+                fragmentos = expandir_contexto(fragmentos, estructuras, propiedad=propiedad)
+                trazas.anotar("contexto_parrafos", {
+                    "parrafos": sum("contexto_parrafo" in f for f in fragmentos),
+                    "pasajes": len(fragmentos), "reindexado": False,
+                })
             if objetivo == "comparacion" and os.getenv("RAG_COMPARACION_ASPECTOS", "0") == "1":
                 from servicio.comparacion import filtrar_propiedad
                 fragmentos = filtrar_propiedad(fragmentos, consultas,
