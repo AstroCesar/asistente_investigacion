@@ -338,7 +338,8 @@ def presupuestos(documentos, limite_por_fuente, prioridades=()):
 
 
 def combinar(unidades, rankings, consultas, objetivo="pasaje", limite_por_fuente=5, tablas_preferidas=None,
-             secciones_cubiertas=None, prioridades=(), necesidades=(), rankings_necesidades=None):
+             secciones_cubiertas=None, prioridades=(), necesidades=(), rankings_necesidades=None,
+             comparacion_por_aspectos=False):
     """Mezcla rankings y reserva espacio para cada documento solicitado."""
     lexical = puntuar_palabras(unidades, consultas)
     por_doc = {}
@@ -369,6 +370,7 @@ def combinar(unidades, rankings, consultas, objetivo="pasaje", limite_por_fuente
             for posicion, id_ in enumerate(locales, 1):
                 # Las reformulaciones no multiplican el peso de un canal entero.
                 scores[id_] += 1 / ((60 + posicion) * len(locales_por_consulta))
+        scores_semanticos = scores.copy()
         orden_palabras = sorted(opciones, key=lambda u: (-lexical[u["id"]], u["ordinal"]))
         for posicion, u in enumerate(orden_palabras, 1):
             if lexical[u["id"]] > 0:
@@ -378,8 +380,13 @@ def combinar(unidades, rankings, consultas, objetivo="pasaje", limite_por_fuente
             tablas = [u for u in orden_palabras if u.get("tabla_completa") and
                       (u["id"] in tablas_preferidas if tablas_preferidas is not None else lexical[u["id"]] > 0)]
             orden = tablas[:2] + [u for u in orden if u not in tablas[:2]]
-        prioritarios = cubrir_necesidades(opciones, necesidades, rankings_necesidades or {}, cupos[doc],
-                                         consultas[0] if consultas else "")
+        prioritarios = None
+        if comparacion_por_aspectos and objetivo == "comparacion":
+            from servicio.comparacion import priorizar
+            prioritarios = priorizar(opciones, consultas, necesidades, scores_semanticos, cupos[doc])
+        if prioritarios is None:
+            prioritarios = cubrir_necesidades(opciones, necesidades, rankings_necesidades or {}, cupos[doc],
+                                             consultas[0] if consultas else "")
         elegidas.append(seleccionar_diverso(orden, cupos[doc], prioritarios))
     # Intercala fuentes: una fuente no puede ocupar todo el contexto.
     return [grupo[n] for n in range(max(cupos.values(), default=0)) for grupo in elegidas if n < len(grupo)]

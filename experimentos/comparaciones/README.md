@@ -1,0 +1,14 @@
+# Repetir la selección sin gastar llamadas al modelo
+
+Este ejecutor usa una traza real y las ventanas de las versiones activas. Comprueba primero que puede reconstruir exactamente los textos recibidos por el modelo y el ranking anterior. Después activa el selector por aspectos sobre los mismos candidatos y rankings. No llama al proveedor ni consulta Chroma.
+
+Desde la raíz de esta copia, con las dependencias de desarrollo instaladas:
+
+```powershell
+$ensayo = Get-Content ..\comparacion_evidencias_actual.json -Raw | ConvertFrom-Json
+python experimentos/comparaciones/ensayar_seleccion.py --entradas $ensayo.respaldo --salida "$($ensayo.respaldo)\seleccion_repetida.json"
+```
+
+Se necesitan `traza_metalicidades.json`, `traza_control.json` y `ventanas_documentos.json`, conservados fuera de Git. El archivo de salida contiene los contextos y las selecciones; sus textos pertenecen al catálogo del ensayo. No debe confundirse una reproducción con una consulta nueva desde la app.
+
+Para otro catálogo o pregunta se preparan trazas y criterios de sus propios documentos. El selector del servicio no incorpora las respuestas de estos casos. El [informe](../../docs/seleccion_comparaciones_20261205.md) identifica lo que mejoró, los intentos descartados y las limitaciones que permanecen.

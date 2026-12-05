@@ -775,6 +775,7 @@ class Catalogo:
                                  limite_por_fuente=max(1, min(5, 20 // max(1, len(documentos)))),
                                  tablas_preferidas=preferidas, secciones_cubiertas=secciones_cubiertas,
                                  necesidades=necesidades, rankings_necesidades=rankings_necesidades,
+                                 comparacion_por_aspectos=os.getenv("RAG_COMPARACION_ASPECTOS", "0") == "1",
                                  prioridades={d["documento_id"] for d in documentos if d["fuente"] in propuestas})
             trazas.anotar("seleccion", seleccion)
             fragmentos, cubiertos = [], set()
@@ -795,6 +796,8 @@ class Catalogo:
                      "titulo": u["titulo"], "texto": texto}
                 if u.get("foco"):
                     f["foco"] = u["foco"]
+                if u.get("aspecto_comparacion"):
+                    f["aspecto_comparacion"] = u["aspecto_comparacion"]
                 organizada = self.leer_estructura(doc)
                 if organizada:
                     f["version_documento"] = self.activos[doc]

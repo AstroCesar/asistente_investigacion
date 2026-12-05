@@ -13,6 +13,7 @@ def pytest_configure(config):
     _entorno.setenv("RAG_HABILITADO", "0")
     _entorno.setenv("TRAZAS_HABILITADAS", "0")
     _entorno.setenv("MODEL_RESPUESTA", "")
+    _entorno.setenv("RAG_COMPARACION_ASPECTOS", "0")
 
 
 def pytest_unconfigure(config):

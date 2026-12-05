@@ -14,7 +14,7 @@ Sigue pendiente la lectura de ese registro por un compañero sin ayuda del autor
 
 La carpeta `_mejora_estructura_rag_20261204`, disponible en 8093, tiene su propia rama, imágenes y volumen. Conserva los tres papers y la tabla con 704 fragmentos. Las trazas de cada consulta ayudan a revisar las respuestas científicas; no sustituyen la evidencia del curso.
 
-Una repetición satisfactoria no convierte en aprobadas las respuestas anteriores ni garantiza preguntas futuras. Tras separar el modelo de respuesta, las últimas pruebas técnicas de esta copia son 277 aprobadas y 3 omitidas. No son las cifras del registro conservado del bloque 41. El candidato Gemini 3.8 permanece sin activar por errores del proveedor y demora; los resultados están en `docs/comparacion_generacion_20261205.md`.
+Una repetición satisfactoria no convierte en aprobadas las respuestas anteriores ni garantiza preguntas futuras. Tras revisar la selección de comparaciones, las últimas pruebas técnicas de esta copia son 289 aprobadas y 3 omitidas. No son las cifras del registro conservado del bloque 41. El candidato Gemini 3.8 permanece sin activar por errores del proveedor y demora; los resultados están en `docs/comparacion_generacion_20261205.md`. El ajuste de selección y sus dos consultas reales se describen en `docs/seleccion_comparaciones_20261205.md`.
 
 ## Antes de entregar
 

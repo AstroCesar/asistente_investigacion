@@ -30,6 +30,7 @@ Si no tienes configuración, copia `.env.example` como `.env` con `Copy-Item .en
 | `PERMITIR_RESPALDO` | Mantener desactivado para esta prueba; el respaldo simulado no sustituye una consulta al catálogo. |
 | `ENTORNO` | Configuración de entorno, por defecto `desarrollo`. |
 | `RAG_CATALOGO` | Catálogo activo; esta copia utiliza `cumulos-prototipo` en su propio volumen. |
+| `RAG_COMPARACION_ASPECTOS` | `1` activa el ensayo de selección por aspectos; `0` conserva la selección anterior. No modifica los documentos ni los vectores. |
 | `TRAZAS_HABILITADAS` | Esta composición usa `1` para guardar el diagnóstico local de cada consulta. |
 | `TRAZAS_DIRECTORIO` | `/datos_rag/trazas`, dentro del volumen; conserva los registros al apagar normalmente. |
 
@@ -66,6 +67,8 @@ Cada consulta aceptada guarda también su plan, candidatos, contexto enviado al 
 El modelo que redacta puede probarse por separado, sin cambiar la búsqueda ni reconstruir el catálogo. El [ensayo de generación](experimentos/generacion/README.md) explica la comparación con contextos guardados y cómo volver al modelo anterior. Una respuesta con formato válido todavía necesita revisión de su contenido científico.
 
 En este equipo se habilitó Gemini 3.6 Flash solo para redactar, después de [comparar dos preguntas con el mismo contexto](docs/ensayo_gemini36_20261205.md). La búsqueda conserva Flash-Lite. Es una prueba local; el ejemplo `.env.example` mantiene `MODEL_RESPUESTA` vacío para permitir regresar al comportamiento anterior.
+
+También se probó una [selección de evidencia para comparaciones](docs/seleccion_comparaciones_20261205.md), activada localmente con `RAG_COMPARACION_ASPECTOS=1`. Recuperó los pasajes de calibraciones que una consulta había omitido. El informe conserva las dos consultas reales, su control y los matices pendientes; el ejemplo mantiene la opción desactivada.
 
 ## Cómo detener
 
