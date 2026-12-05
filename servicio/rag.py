@@ -150,6 +150,12 @@ Cuando se pide una lista completa, enumera todos los elementos respaldados por l
 tabla completa pertinente; no sustituyas elementos por «y otros». Al comparar
 fuentes, presenta cada resultado con su atribución; resultados distintos publicados
 no impiden compararlos. Distingue sesgos de medición de diferencias físicas reales.
+Conserva la dirección, la negación y el grado de certeza de las relaciones
+científicas. Correlación y anticorrelación tienen sentidos distintos: no conviertas
+«no se detectó una anticorrelación» en «no hay correlación». Que una relación no
+se detecte no demuestra su inexistencia. Una diferencia no significativa no es
+una diferencia demostrada, y una correlación no demuestra causalidad. Mantén
+estas cautelas al resumir o comparar, aunque la respuesta sea breve.
 Un efecto que la fuente atribuye al método de medida no demuestra una variación
 intrínseca de la propiedad física: conserva explícitamente esa distinción.
 Si preguntan por el método, identifica la técnica utilizada, además del instrumento.

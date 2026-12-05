@@ -2,6 +2,8 @@
 
 Estado: **prototipo disponible para prueba**, en una copia local sin remoto. La mejora está en `_mejora_estructura_rag_20261204`, rama `mejora-estructura`. El proyecto original, el laboratorio de 8091 y el cierre B41 se conservan.
 
+Actualización del 5 de diciembre: el matiz pendiente entre correlación y anticorrelación se comprobó en [una repetición específica](precision_cientifica_20261205.md). La tabla de cinco preguntas de abajo conserva la revisión inicial.
+
 ## Qué se añadió
 
 - Un lector de Markdown que conserva secciones, rutas de encabezados, tablas, columnas, filas y bibliografía. No consulta un modelo para preparar esa estructura.
@@ -58,6 +60,6 @@ Los títulos de sección y sus posiciones se conservan; las categorías como mé
 
 Las listas declaran cuando muestran solo una parte. Las lecturas completas tienen un límite explícito de tamaño. Las tablas conservan sus valores, signos y unidades textuales; no se implementaron nuevas estadísticas sobre ellas.
 
-La interpretación científica generada todavía necesita revisión: la comparación de conclusiones dejó un matiz pendiente. No se presenta esta mejora como garantía de respuesta correcta a toda pregunta. No hay historial conversacional, gestión de usuarios ni selector visual de catálogos.
+La interpretación científica generada todavía necesita revisión: el matiz de la comparación inicial se atendió posteriormente en una repetición específica, documentada en la actualización del 5 de diciembre. No se presenta esta mejora como garantía de respuesta correcta a toda pregunta. No hay historial conversacional, gestión de usuarios ni selector visual de catálogos.
 
 El siguiente paso es probar la app con tus preguntas y revisar los fallos que aparezcan por capacidad: selección de fuente, operación, evidencia o interpretación. Se conserva el resultado parcial en lugar de forzar una aprobación completa.

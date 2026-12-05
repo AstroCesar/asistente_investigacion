@@ -1,0 +1,10 @@
+{
+  "misma_pregunta": true,
+  "mismas_fuentes_y_pasajes": true,
+  "fuentes": [
+    "fernandez_trincado_2022_tonantzintla_2.md",
+    "geisler_2025_capos.md"
+  ],
+  "resultado": "Se conserva la ausencia observada de anticorrelación Mg-Al y la falta de significación estadística de la diferencia Si/Fe en esta respuesta.",
+  "alcance": "Una repetición del caso pendiente; no equivale a una evaluación general de todos los resúmenes."
+}
