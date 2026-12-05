@@ -18,6 +18,8 @@ Una repetición satisfactoria no convierte en aprobadas las respuestas anteriore
 
 ## Antes de entregar
 
+La prueba posterior con Gemini 3.6 cambió solo la opción local de redacción del laboratorio. Respondió dos consultas de contexto fijo sin errores; no certifica todas las preguntas ni una ejecución completa del curso. Su registro está en `docs/ensayo_gemini36_20261205.md`. La versión conservada del bloque 41 sigue independiente.
+
 1. Elegir qué versión se entregará. Las mejoras que no estén suficientemente comprobadas pueden seguir en el laboratorio.
 2. Si se incorpora código nuevo a la entrega, confirmarlo y volver a ejecutar sus escenarios y `verificar_ejecucion.py`. Se necesita 5/5 antes de generar el registro.
 3. Ejecutar `registrar_ejecucion.py` con ese código. No editar lo que está entre las marcas automáticas.

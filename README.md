@@ -65,6 +65,8 @@ Cada consulta aceptada guarda también su plan, candidatos, contexto enviado al 
 
 El modelo que redacta puede probarse por separado, sin cambiar la búsqueda ni reconstruir el catálogo. El [ensayo de generación](experimentos/generacion/README.md) explica la comparación con contextos guardados y cómo volver al modelo anterior. Una respuesta con formato válido todavía necesita revisión de su contenido científico.
 
+En este equipo se habilitó Gemini 3.6 Flash solo para redactar, después de [comparar dos preguntas con el mismo contexto](docs/ensayo_gemini36_20261205.md). La búsqueda conserva Flash-Lite. Es una prueba local; el ejemplo `.env.example` mantiene `MODEL_RESPUESTA` vacío para permitir regresar al comportamiento anterior.
+
 ## Cómo detener
 
 ```powershell

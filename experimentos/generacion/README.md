@@ -2,7 +2,9 @@
 
 Esta prueba cambia una sola pieza: el modelo que lee los pasajes y prepara la respuesta. La interpretación de la pregunta, la selección de tablas, la recuperación y los embeddings se mantienen. El reranker descartado no interviene.
 
-**Estado: separación instalada; Gemini 3.8 no activado.** En esta comparación el candidato tuvo tres errores del proveedor y una respuesta de 50,5 segundos. Se mantiene el modelo anterior. El resultado completo está en [el informe](../../docs/comparacion_generacion_20261205.md).
+**Estado actual: Gemini 3.6 habilitado como prueba local, solo para redactar.** Respondió las dos preguntas del ensayo en 13,5 y 10,5 segundos. Los resultados y límites están en [el ensayo de 3.6](../../docs/ensayo_gemini36_20261205.md).
+
+Gemini 3.8 sigue sin activar: su comparación anterior tuvo tres errores del proveedor y una respuesta de 50,5 segundos. Ese resultado se conserva en [el primer informe](../../docs/comparacion_generacion_20261205.md).
 
 ## Cómo está separado
 
@@ -22,7 +24,7 @@ Desde la raíz de esta copia, con las dependencias de `requirements-rag.txt` dis
 
 ```powershell
 $ensayo = Get-Content ..\modelo_respuesta_actual.json -Raw | ConvertFrom-Json
-python experimentos/generacion/comparar.py --entradas $ensayo.respaldo --salida "$($ensayo.respaldo)\comparacion_nueva.json"
+python experimentos/generacion/comparar.py --entradas $ensayo.respaldo --salida "$($ensayo.respaldo)\comparacion_nueva.json" --modelos gemini-3.5-flash-lite gemini-3.6-flash
 ```
 
 `--solo-acceso` consulta las fichas de los modelos sin generar respuestas. `--solo casos_y_limites` permite repetir únicamente la pregunta problemática. `--repeticiones 2` alterna el orden de los modelos en la segunda vuelta. Usa otro nombre de salida para conservar los intentos anteriores.
@@ -40,7 +42,7 @@ La configuración siguiente muestra cómo elegir un candidato después de compro
 Para usar un candidato ya comprobado, configura en el `.env` local:
 
 ```dotenv
-MODEL_RESPUESTA=gemini-3.8-flash
+MODEL_RESPUESTA=gemini-3.6-flash
 ```
 
 Para regresar al comportamiento anterior:

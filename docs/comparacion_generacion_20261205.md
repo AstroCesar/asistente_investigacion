@@ -2,6 +2,8 @@
 
 Fecha: 5 de diciembre de 2026. Trabajo local, sin publicación.
 
+Este informe conserva el ensayo de Gemini 3.8. Después se realizó [una comparación con Gemini 3.6](ensayo_gemini36_20261205.md), habilitado únicamente como prueba de redacción local. Las cifras de este primer ensayo no cambian.
+
 ## Decisión
 
 Se conserva Gemini 3.5 Flash-Lite en la app. Gemini 3.8 Flash queda como candidato experimental, sin activar: respondió una vez y falló tres veces entre las cuatro llamadas realizadas. La única respuesta que entregó tardó 50,5 segundos. No hay una comparación completa y estable que justifique reemplazar el modelo actual.
