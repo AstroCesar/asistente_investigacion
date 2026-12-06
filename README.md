@@ -77,6 +77,8 @@ El [ajuste de resultados completos](docs/resultados_comparados_20261205.md) cons
 
 El [ensayo de párrafos completos](docs/contexto_parrafos_20261205.md) compara esa selección con bloques literales del documento. Tiene contrato y pruebas parciales según la pauta del curso. Sigue desactivado: al repetir la consulta pendiente, el proveedor informó que se había agotado la cuota diaria. Las comprobaciones siguientes se hicieron con textos guardados y un proveedor falso.
 
+La [revisión del 6 de diciembre](docs/reanudacion_rag_20261206.md) encontró fallos 503/504 al generar con `gemini-3.6-flash`. En un diagnóstico aislado, `gemini-3.5-flash-lite` respondió y permitió detectar una aclaración que la app estaba descartando. Esa pérdida de texto se corrigió. El ensayo de párrafos permanece desactivado tras una regresión en la comparación controlada; no se cambió el modelo activo por ese resultado.
+
 ## Cómo detener
 
 ```powershell

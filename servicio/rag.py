@@ -145,7 +145,11 @@ def presentar_respuesta(salida: SalidaModelo, fragmentos: list[dict]) -> dict:
             for campo in ("secciones", "version_documento", "tipo_evidencia"):
                 if campo in fragmento:
                     evidencias[-1][campo] = fragmento[campo]
-    return {"respuesta": html.unescape(salida.respuesta.strip()),
+    texto = salida.respuesta.strip()
+    aclaracion = salida.aclaracion.strip()
+    if not salida.casos and aclaracion and normalizar_cita(aclaracion) not in normalizar_cita(texto):
+        texto += "\n\n" + aclaracion
+    return {"respuesta": html.unescape(texto),
             "fuentes": sorted(set(citados)), "evidencias": evidencias}
 
 

@@ -14,6 +14,7 @@ Esta tabla nació con la API de práctica y las partes reutilizables del RAG del
 | salida del modelo (`texto_respuesta`, `citar_respuesta`) | contenido generado y mapa de citas | texto limpio y respuesta con fuentes válidas o `None` | contenido simulado | tests/parciales/test_salida.py | repetir la fuente por cada cita | sí |
 | consulta RAG del Gate 2 (`servicio_rag.responder`) | pregunta, índice, embeddings y modelo | diccionario de respuesta, fuentes y auditoría; abstención segura | índice, embeddings y modelo falsos | tests/parciales/test_consulta_rag.py | llamar al modelo aunque no haya fragmento con fuente | sí |
 | contexto por párrafos (`expandir_contexto`) | fragmentos, estructuras de su misma versión y límites | párrafos literales con fuente y ubicación, o contexto anterior si no puede ampliarlo con seguridad | documentos escritos en la prueba | tests/parciales/test_contexto_parrafos.py | devolver solo la semilla y perder el resto del párrafo | sí |
+| presentación del RAG actual (`presentar_respuesta`) | respuesta estructurada y fragmentos citados | respuesta y aclaración conservadas con citas válidas; abstención cuando falta respaldo | salidas y documentos escritos en la prueba | tests/parciales/test_presentacion_rag.py | descartar la aclaración cuando no hay una lista de casos | sí |
 
 Ejecuté un defecto por fila sobre una copia mínima con `verificar_defectos.py`. Todos dieron `DETECTADO` con código de salida 0. Estos son los comandos para repetirlos desde la raíz del repositorio:
 
@@ -28,6 +29,7 @@ python verificar_defectos.py logging_rag.py 'if patrones:' 'if False:' tests/par
 python verificar_defectos.py servicio_rag.py 'fuentes = sorted({citas[numero] for numero in numeros})' 'fuentes = [citas[numero] for numero in numeros]' tests/parciales/test_salida.py
 python verificar_defectos.py servicio_rag.py 'if not con_fuente:' 'if False:' tests/parciales/test_consulta_rag.py
 python verificar_defectos.py servicio/contexto_parrafos.py 'padre = texto[inicio:fin]' 'padre = m.group(0)' tests/parciales/test_contexto_parrafos.py
+python verificar_defectos.py servicio/rag.py 'texto += "\n\n" + aclaracion' 'texto += ""' tests/parciales/test_presentacion_rag.py
 ```
 
 ## Comprobación del bloque 39, antes de añadir la pieza nueva
@@ -45,3 +47,9 @@ En aquella etapa, el RAG trabajaba con su corpus fijo y la conexión entre `POST
 La pieza nueva tiene dieciséis pruebas parciales, incluida una de contrato. Comprueban texto literal y ubicación, fuente y versión, preservación de advertencias, alcance de la propiedad comparada, ambigüedad, límites, tablas y duplicados. El defecto provocado recorta el párrafo a la semilla: la copia sin defecto pasa y ocho pruebas fallan tras introducirlo. El verificador lo detectó con código de salida 0.
 
 Otras dos pruebas de integración utilizan un índice temporal y un proveedor falso. Comprueban las opciones activada y desactivada, la conservación de documentos y la ausencia de llamadas adicionales de generación o embeddings de documentos. La opción sigue desactivada en la aplicación que está funcionando; su respuesta con proveedor real está pendiente por cuota diaria agotada. El cierre conservado del bloque 41 no se modificó.
+
+## Corrección del 6 de diciembre: aclaración sin lista de casos
+
+Un diagnóstico real mostró los valores solicitados dentro de `aclaracion`, pero el presentador solo conservaba ese campo cuando había casos enumerados. Se corrigió la presentación para conservarlo también en respuestas normales con citas válidas. No se convierte una respuesta vacía, sin evidencia o con citas inexistentes en una respuesta documentada.
+
+La pieza tiene siete pruebas parciales, incluida una de contrato. Al introducir en una copia el defecto de volver a descartar la aclaración, falló la prueba de contrato y el verificador informó `DETECTADO`. La comprobación de párrafos con generación real de ese día se registra aparte: no se activó tras observar una regresión científica.
