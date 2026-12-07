@@ -57,7 +57,7 @@ def usuario_comun() -> tuple[bool, str]:
 def sin_archivos_sobrantes() -> tuple[bool, str]:
     codigo, salida = docker("exec", NOMBRE, "ls", "-a", "/app")
     archivos = set(salida.split()) if codigo == 0 else set()
-    permitidos = {".", "..", "requirements.txt", "servicio"}
+    permitidos = {".", "..", "requirements.txt", "requirements-rag.txt", "servicio"}
     ok = codigo == 0 and "servicio" in archivos and archivos <= permitidos
     return ok, f"contenido de /app: {sorted(archivos)}"
 
