@@ -9,6 +9,7 @@ La API integra ahora la carga persistente de TXT/Markdown, la recuperación de C
 | API e interfaz | Contenedores reales | Peticiones HTTP y comunicación por nombre de servicio. |
 | Carga e índice | Archivos fragmentados, embeddings y Chroma persistente | Los pasajes se guardan en el catálogo activo. |
 | Preparación y respuesta | Cliente real de Gemini | Interpreta y responde con los pasajes recuperados durante esa corrida. |
+| Revisión de evidencia | Gemini comprueba cada parte antes de redactar; la aplicación valida las referencias | Distingue un dato respaldado, una respuesta parcial y la ausencia de respaldo en esa corrida. |
 | Datos de ensayo | Dos notas simuladas | Permiten comprobar escenarios repetibles; no son resultados científicos. |
 | Catálogo de papers | Archivos de ejemplo y evaluaciones aparte | No se carga automáticamente ni forma parte de los 14 escenarios del curso. |
 

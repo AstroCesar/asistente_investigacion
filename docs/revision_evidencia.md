@@ -1,6 +1,6 @@
 # Revisión de evidencia antes de redactar
 
-Estado inicial: implementación para prueba, 7 de diciembre de 2026. No se da por corregido E-13 hasta ejecutar la comprobación real.
+Comprobación del 7 de diciembre de 2026: dos corridas de 14/14, ejecución 5/5 y registro 6/6 en el código `51d8329`. La zona automática conserva la versión y sus componentes efectivos.
 
 ## Contrato
 
@@ -33,3 +33,7 @@ Son resultados de contextos fijos y no sustituyen los escenarios por HTTP ni una
 ## Preparación del cierre
 
 La imagen `asistente-investigacion/api:0.8-b41` pasó sus seis comprobaciones. Los archivos, configuración y secretos dieron 7/7 en el verificador de entrega, con 5/5 de secretos en cada imagen. La [ejecución previa](evaluaciones/revision_evidencia_20261207/ejecucion_previa.json) dio 14/14 en ambas corridas y verificador 5/5. La bitácora se actualizó y confirmó antes de generar el registro definitivo. El generador comprobará la opción activa en el contenedor y declarará el componente en su tabla automática.
+
+## Resultado del cierre
+
+El generador volvió a ejecutar la batería aislada y dos corridas HTTP independientes: 363 pruebas pasaron, tres contratos reales quedaron omitidos y los dos recorridos dieron 14/14. El verificador de ejecución terminó en 5/5 y el registro en 6/6. E-13 se abstuvo sin fuentes en ambas corridas. Se usaron veinte segundos entre preguntas, fuera de la latencia HTTP. El [intento anterior](evidencia_b41/revision_evidencia_429_20261207.md), con cinco segundos, encontró un 429 del proveedor y se conserva. El [registro](registro_ejecucion.md) explica qué fue real y qué no se probó. La lectura por un compañero sigue pendiente.

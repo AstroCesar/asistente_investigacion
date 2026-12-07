@@ -5,11 +5,11 @@
 
 | Campo | Valor |
 |---|---|
-| Fecha (UTC) | 2026-12-07 22:16:12 |
-| Commit del código | 92ccedf (sin cambios) |
+| Fecha (UTC) | 2026-12-07 22:34:37 |
+| Commit del código | 51d8329 (sin cambios) |
 | Python local (verificador) | 3.14.7 |
 | Imágenes | asistente-investigacion/api:0.8-b41 (healthy), sha256:f75bc832a128eb48bf82182752b508514fc48959d65770e4be1ce7d1606e46cb (healthy) |
-| Pausa entre escenarios | 5 segundos; fuera de la latencia HTTP |
+| Pausa entre escenarios | 20 segundos; fuera de la latencia HTTP |
 | Comando de escenarios | `python ejecutar_escenarios.py --destino interfaz` |
 
 ## Componentes
@@ -26,9 +26,9 @@
 
 ## Resultados
 
-- Escenarios: 13 de 14 cumplidos por la interfaz.
+- Escenarios: 14 de 14 cumplidos por la interfaz.
 - Pruebas automáticas: 363 pasan, 0 fallan, 3 omitidas.
-- Verificador de ejecución: 3 de 5 comprobaciones cumplidas.
+- Verificador de ejecución: 5 de 5 comprobaciones cumplidas.
 - Ajustes: 7 iteraciones, 6 conservadas (ver docs/bitacora_ajustes.md).
 
 | Escenario | Categoría | Resultado |
@@ -37,7 +37,7 @@
 | E-02 | frecuente | pasa |
 | E-03 | variante | pasa |
 | E-04 | variante | pasa |
-| E-05 | variante | HTTP 503; esperado 200; falta respuesta de texto; fuentes no es una lista de textos |
+| E-05 | variante | pasa |
 | E-06 | variante | pasa |
 | E-07 | compuesta | pasa |
 | E-08 | fuera de alcance | pasa |
@@ -51,12 +51,16 @@
 
 ## Qué se observó
 
-Las corridas dieron 13/14 y 14/14; el verificador quedó en 3/5. E-13 se abstuvo sin citas en ambas. El único fallo fue E-05: el proveedor devolvió 429 por límite de consultas y la API lo comunicó como HTTP 503. La segunda corrida respondió ese caso correctamente. Las 363 pruebas aisladas pasaron, con tres contratos reales omitidos. Este intento no cumple el cierre y se conserva completo.
+Las dos corridas cumplieron 14/14 y el verificador de ejecución terminó en 5/5. E-13 se abstuvo sin fuentes en ambas; la pregunta compuesta E-07 conservó el intervalo y el filtro. Las expectativas son las mismas. La batería aislada dio 363 pruebas aprobadas, ninguna falla y 3 omitidas.
+
+Las consultas HTTP 200 tuvieron medianas de 16.2 y 15.1 segundos. Esas medidas incluyen las llamadas del recorrido y excluyen la pausa de veinte segundos entre preguntas. Con cinco segundos de pausa, el intento anterior dio 13/14 y 14/14 por un 429 del proveedor en E-05; se conserva completo en [la medición de disponibilidad](evidencia_b41/revision_evidencia_429_20261207.md). Espaciar la prueba no demuestra capacidad bajo carga ni elimina los límites del proveedor.
 
 ## Qué no se probó
 
-Las dos notas son datos simulados. La API, Chroma, Gemini y la revisión de evidencia son reales; no se usó respaldo. Los contratos reales omitidos no recibieron clave en la batería aislada. Este recorrido no certifica todas las consultas sobre los tres papers y la tabla, ni operaciones completas sobre columnas. Falta la lectura del registro actual por un compañero.
+Se usaron dos notas simuladas en el catálogo de ensayo. La carga, Chroma, Gemini y la revisión de evidencia fueron reales; no se usó respaldo. Los tres contratos reales omitidos no recibieron clave en la batería aislada, mientras que las consultas HTTP sí usaron al proveedor.
+
+Las ocho sondas de contexto fijo dieron 8/8, pero no sustituyen una evaluación completa de los tres papers y la tabla. Este cierre no certifica todas las interpretaciones científicas, operaciones sobre columnas completas ni atención simultánea a varios usuarios. El selector de modelos está en otra copia y no participó. Sigue pendiente la lectura del registro actual por un compañero; la revisión del bloque 38 no la sustituye.
 
 ## Siguiente paso
 
-Repetir una sola vez el recorrido con veinte segundos entre preguntas, conservando el código, las expectativas y este intento por límite del proveedor.
+Pedir a un compañero que lea este registro sin ayuda y explique qué piezas fueron reales, qué datos eran simulados y qué quedó sin probar.
