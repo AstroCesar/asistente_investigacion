@@ -97,7 +97,7 @@ Completa la clave en tu equipo y conserva un `.env` existente. Obtén tu clave p
 | `TRAZAS_DIRECTORIO` | Directorio de trazas en el volumen: `/datos_rag/trazas`. |
 | `RAG_DIRECTORIO` | Directorio del índice persistente: `/datos_rag`, configurado en Compose. |
 | `RAG_HABILITADO` | Compose usa `1` para habilitar la ruta integrada. El modo activo sigue dependiendo de `MODELO`. |
-| `ESCENARIOS_PAUSA_SEGUNDOS` | Variable de la terminal para los verificadores del curso. El ejemplo usa cinco segundos entre consultas; no forma parte de la latencia HTTP. |
+| `ESCENARIOS_PAUSA_SEGUNDOS` | Variable de la terminal para los verificadores del curso. El ejemplo usa veinte segundos entre consultas para espaciar las solicitudes; no forma parte de la latencia HTTP y no garantiza evitar todos los límites del proveedor. |
 
 La interfaz llama a `http://api:8000` dentro de la red de Compose. En el navegador se usan las direcciones publicadas de abajo.
 
@@ -190,7 +190,7 @@ Los catorce escenarios del curso usan **dos notas simuladas**, con carga, recupe
 
 ```powershell
 $env:RAG_CATALOGO = "ensayo-b41"
-$env:ESCENARIOS_PAUSA_SEGUNDOS = "5"
+$env:ESCENARIOS_PAUSA_SEGUNDOS = "20"
 docker compose up -d --wait --wait-timeout 90
 python verificar_ejecucion.py
 if ($LASTEXITCODE -ne 0) { throw "Revisa la ejecución antes de generar el registro." }
@@ -198,7 +198,7 @@ python registrar_ejecucion.py
 python verificar_registro.py
 ```
 
-El verificador de ejecución debe terminar en **5/5** antes del registro. La pausa de cinco segundos reduce las solicitudes seguidas y se mide aparte de la latencia. El generador vuelve a medir y escribe entre las marcas automáticas. Completa debajo `Qué se observó`, `Qué no se probó` y un único `Siguiente paso`; luego el verificador del registro debe dar **6/6**. Las pruebas de estos scripts provocan defectos en copias temporales.
+El verificador de ejecución debe terminar en **5/5** antes del registro. La pausa de veinte segundos reduce las solicitudes seguidas y se mide aparte de la latencia. Una repetición anterior recibió un 429 del proveedor con cinco segundos de pausa; el intento completo se conserva en [su medición](docs/evidencia_b41/revision_evidencia_429_20261207.md). El generador vuelve a medir y escribe entre las marcas automáticas. Completa debajo `Qué se observó`, `Qué no se probó` y un único `Siguiente paso`; luego el verificador del registro debe dar **6/6**. Las pruebas de estos scripts provocan defectos en copias temporales.
 
 El resultado vigente y su commit están en [el registro de ejecución](docs/registro_ejecucion.md), junto a [los escenarios](escenarios.py), [la bitácora](docs/bitacora_ajustes.md) y [la declaración de respaldo](docs/respaldos.md). La lectura del nuevo registro por un compañero se documenta cuando ocurra; la revisión del bloque 38 no la sustituye.
 

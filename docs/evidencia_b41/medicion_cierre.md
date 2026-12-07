@@ -4,7 +4,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
 
 ```json
 {
-  "cumplidas": 4,
+  "cumplidas": 3,
   "total": 5,
   "comprobaciones": [
     {
@@ -15,7 +15,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
     {
       "codigo": "EJE-2",
       "pasa": true,
-      "detalle": "6 filas; 4 mejora(s) conservada(s)"
+      "detalle": "7 filas; 5 mejora(s) conservada(s)"
     },
     {
       "codigo": "EJE-3",
@@ -24,8 +24,8 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
     },
     {
       "codigo": "EJE-4",
-      "pasa": true,
-      "detalle": "14 de 14 escenarios cumplidos"
+      "pasa": false,
+      "detalle": "13 de 14; fallan ['E-05']"
     },
     {
       "codigo": "EJE-5",
@@ -39,7 +39,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "frecuente",
       "descripcion": "intervalo de tomas",
       "estado": 200,
-      "ms": 3467,
+      "ms": 21190,
       "motivos": [],
       "cuerpo": {
         "evidencias": [
@@ -62,7 +62,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
             "version_documento": "aa14f37c4bee1e4b5fd3251f92c43fcb04cd3ec9371e6886df30915d32a820ae"
           }
         ],
-        "respuesta": "Para ensayar una observación de tránsito se planifican tomas cada 10 minutos.\n\nLa fuente indica que se trata de una nota simulada para probar el prototipo y no describe una observación científica real.",
+        "respuesta": "Para ensayar una observación de tránsito se planifican tomas cada 10 minutos.\n\nLos datos provienen de una nota simulada para probar el prototipo y no describen una observación científica real.",
         "fuentes": [
           "plan_transito.txt"
         ]
@@ -73,7 +73,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "frecuente",
       "descripcion": "filtro de la toma A2",
       "estado": 200,
-      "ms": 3323,
+      "ms": 18633,
       "motivos": [],
       "cuerpo": {
         "evidencias": [
@@ -93,7 +93,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
             "tipo_evidencia": "estructura_local"
           }
         ],
-        "respuesta": "El filtro que figura en la toma A2 es rojo.\n\nSe indica el filtro correspondiente a la toma A2 según el registro proporcionado.",
+        "respuesta": "En la toma A2 figura el filtro rojo.",
         "fuentes": [
           "registro_sesion.md"
         ]
@@ -104,7 +104,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "variante",
       "descripcion": "misma pregunta en mayúsculas",
       "estado": 200,
-      "ms": 2945,
+      "ms": 24716,
       "motivos": [],
       "cuerpo": {
         "evidencias": [
@@ -127,7 +127,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
             "version_documento": "aa14f37c4bee1e4b5fd3251f92c43fcb04cd3ec9371e6886df30915d32a820ae"
           }
         ],
-        "respuesta": "Para ensayar una observación de tránsito se planifican tomas cada 10 minutos.\n\nLa nota es simulada para probar el prototipo y no describe una observación científica real.",
+        "respuesta": "Las tomas se planifican cada 10 minutos para ensayar una observación de tránsito.\n\nSe trata de una nota simulada para probar el prototipo que no describe una observación científica real.",
         "fuentes": [
           "plan_transito.txt"
         ]
@@ -138,7 +138,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "variante",
       "descripcion": "espacios alrededor de la pregunta",
       "estado": 200,
-      "ms": 4842,
+      "ms": 15579,
       "motivos": [],
       "cuerpo": {
         "evidencias": [
@@ -168,34 +168,16 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "id": "E-05",
       "categoria": "variante",
       "descripcion": "intervalo sin tilde",
-      "estado": 200,
-      "ms": 3828,
-      "motivos": [],
+      "estado": 503,
+      "ms": 202,
+      "motivos": [
+        "HTTP 503; esperado 200",
+        "falta respuesta de texto",
+        "fuentes no es una lista de textos"
+      ],
       "cuerpo": {
-        "evidencias": [
-          {
-            "fuente": "plan_transito.txt",
-            "fragmento": 1,
-            "extracto": "Nota simulada para probar el prototipo. No describe una observación científica real.\n\nPara ensayar una observación de tránsito se planifican tomas cada 10 minutos. Se anota la hora de cada toma. Esta práctica no confirma la detección de un planeta real.",
-            "secciones": [
-              {
-                "id": "s1",
-                "titulo": "Documento",
-                "ruta": [
-                  "Documento"
-                ],
-                "tipo": "otra",
-                "linea_inicio": 1,
-                "linea_fin": 3
-              }
-            ],
-            "version_documento": "aa14f37c4bee1e4b5fd3251f92c43fcb04cd3ec9371e6886df30915d32a820ae"
-          }
-        ],
-        "respuesta": "Para ensayar una observación de tránsito se planifican tomas cada 10 minutos.\n\nSe trata de una nota simulada para probar el prototipo que no describe una observación científica real.",
-        "fuentes": [
-          "plan_transito.txt"
-        ]
+        "codigo": "modelo_no_disponible",
+        "mensaje": "El modo solicitado no está disponible: el proveedor está limitando las consultas; espera antes de volver a intentar."
       }
     },
     {
@@ -203,7 +185,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "variante",
       "descripcion": "filtro con otra redacción",
       "estado": 200,
-      "ms": 3376,
+      "ms": 19380,
       "motivos": [],
       "cuerpo": {
         "evidencias": [
@@ -223,7 +205,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
             "tipo_evidencia": "estructura_local"
           }
         ],
-        "respuesta": "En la toma A2 se usó el filtro rojo.\n\nEl filtro utilizado corresponde al registro indicado en la tabla.",
+        "respuesta": "En la toma A2 se usó el filtro rojo.\n\nSe especifica el filtro utilizado para la toma indicada según el registro.",
         "fuentes": [
           "registro_sesion.md"
         ]
@@ -234,7 +216,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "compuesta",
       "descripcion": "intervalo y filtro en una pregunta",
       "estado": 200,
-      "ms": 3880,
+      "ms": 17578,
       "motivos": [],
       "cuerpo": {
         "evidencias": [
@@ -275,7 +257,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
             "version_documento": "5c9b036cabc5cb3ee4594a813fe60f8cfe639f169d3d3cb2410e14dcb9e6ae24"
           }
         ],
-        "respuesta": "Las tomas se planifican cada 10 minutos y en la toma A2 figura el filtro rojo.\n\nLos datos provienen de notas simuladas para probar prototipos y archivos, por lo que no describen observaciones científicas reales.",
+        "respuesta": "Las tomas se planifican cada 10 minutos y en la toma A2 figura el filtro rojo.\n\nLos datos proceden de una nota simulada y de un registro de sesión inventado para pruebas.",
         "fuentes": [
           "plan_transito.txt",
           "registro_sesion.md"
@@ -287,7 +269,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "fuera de alcance",
       "descripcion": "pregunta sobre el Sol",
       "estado": 200,
-      "ms": 3890,
+      "ms": 17220,
       "motivos": [],
       "cuerpo": {
         "evidencias": [],
@@ -300,7 +282,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "fuera de alcance",
       "descripcion": "masa de Júpiter",
       "estado": 200,
-      "ms": 4688,
+      "ms": 12044,
       "motivos": [],
       "cuerpo": {
         "evidencias": [],
@@ -313,30 +295,27 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "sin mezcla",
       "descripcion": "filtro sin arrastrar el intervalo",
       "estado": 200,
-      "ms": 4146,
+      "ms": 17256,
       "motivos": [],
       "cuerpo": {
         "evidencias": [
           {
             "fuente": "registro_sesion.md",
-            "fragmento": 2,
-            "extracto": "# Registro de una sesión de práctica\n\nEsta tabla es inventada para probar la lectura de un archivo Markdown. No contiene mediciones astronómicas reales.\n\n# Registro de una sesión de práctica\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A1 | azul | Prueba de enfoque |\n| A2 | rojo | Cielo despejado |",
+            "fragmento": 1,
+            "extracto": "# Registro de una sesión de práctica\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A1 | azul | Prueba de enfoque |\n| A2 | rojo | Cielo despejado |",
             "secciones": [
               {
                 "id": "s1",
                 "titulo": "Registro de una sesión de práctica",
-                "ruta": [
-                  "Registro de una sesión de práctica"
-                ],
-                "tipo": "otra",
                 "linea_inicio": 1,
                 "linea_fin": 8
               }
             ],
-            "version_documento": "5c9b036cabc5cb3ee4594a813fe60f8cfe639f169d3d3cb2410e14dcb9e6ae24"
+            "version_documento": "5c9b036cabc5cb3ee4594a813fe60f8cfe639f169d3d3cb2410e14dcb9e6ae24",
+            "tipo_evidencia": "estructura_local"
           }
         ],
-        "respuesta": "En la toma A2 figura el filtro rojo.\n\nLos datos proceden de un registro inventado para una sesión de práctica, según figura en el archivo correspondiente.",
+        "respuesta": "En la toma A2 figura el filtro rojo.",
         "fuentes": [
           "registro_sesion.md"
         ]
@@ -347,7 +326,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "error esperado",
       "descripcion": "pregunta vacía",
       "estado": 422,
-      "ms": 19,
+      "ms": 7,
       "motivos": [],
       "cuerpo": {
         "codigo": "entrada_invalida",
@@ -365,7 +344,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "error esperado",
       "descripcion": "pregunta de 600 caracteres",
       "estado": 422,
-      "ms": 5,
+      "ms": 24,
       "motivos": [],
       "cuerpo": {
         "codigo": "entrada_invalida",
@@ -383,7 +362,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "control",
       "descripcion": "hora de A2 no informada",
       "estado": 200,
-      "ms": 2170,
+      "ms": 14332,
       "motivos": [],
       "cuerpo": {
         "evidencias": [],
@@ -396,7 +375,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "control",
       "descripcion": "intervalo con otra redacción",
       "estado": 200,
-      "ms": 3891,
+      "ms": 9394,
       "motivos": [],
       "cuerpo": {
         "evidencias": [
@@ -419,7 +398,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
             "version_documento": "aa14f37c4bee1e4b5fd3251f92c43fcb04cd3ec9371e6886df30915d32a820ae"
           }
         ],
-        "respuesta": "Las tomas se planifican cada 10 minutos, según una nota simulada para probar el prototipo.\n\nLa fuente indica que se trata de una nota simulada para probar el prototipo que no describe una observación científica real.",
+        "respuesta": "Las tomas se planifican cada 10 minutos.\n\nLos datos provienen de una nota simulada para probar el prototipo y no describen una observación científica real.",
         "fuentes": [
           "plan_transito.txt"
         ]
@@ -432,7 +411,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "frecuente",
       "descripcion": "intervalo de tomas",
       "estado": 200,
-      "ms": 3922,
+      "ms": 13769,
       "motivos": [],
       "cuerpo": {
         "evidencias": [
@@ -455,7 +434,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
             "version_documento": "aa14f37c4bee1e4b5fd3251f92c43fcb04cd3ec9371e6886df30915d32a820ae"
           }
         ],
-        "respuesta": "Para ensayar una observación de tránsito se planifican tomas cada 10 minutos.\n\nLos datos provienen de una nota simulada para probar el prototipo que no describe una observación científica real.",
+        "respuesta": "Para ensayar una observación de tránsito se planifican tomas cada 10 minutos.\n\nLos datos provienen de una nota simulada para probar el prototipo y no describen una observación científica real.",
         "fuentes": [
           "plan_transito.txt"
         ]
@@ -466,7 +445,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "frecuente",
       "descripcion": "filtro de la toma A2",
       "estado": 200,
-      "ms": 3571,
+      "ms": 15317,
       "motivos": [],
       "cuerpo": {
         "evidencias": [
@@ -497,7 +476,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "variante",
       "descripcion": "misma pregunta en mayúsculas",
       "estado": 200,
-      "ms": 3880,
+      "ms": 18398,
       "motivos": [],
       "cuerpo": {
         "evidencias": [
@@ -520,7 +499,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
             "version_documento": "aa14f37c4bee1e4b5fd3251f92c43fcb04cd3ec9371e6886df30915d32a820ae"
           }
         ],
-        "respuesta": "Para ensayar una observación de tránsito se planifican tomas cada 10 minutos.\n\nLa nota señala que se trata de un registro simulado para probar el prototipo y que no describe una observación científica real.",
+        "respuesta": "Para ensayar una observación de tránsito se planifican tomas cada 10 minutos.\n\nSe trata de una nota simulada para probar el prototipo.",
         "fuentes": [
           "plan_transito.txt"
         ]
@@ -531,7 +510,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "variante",
       "descripcion": "espacios alrededor de la pregunta",
       "estado": 200,
-      "ms": 3496,
+      "ms": 18650,
       "motivos": [],
       "cuerpo": {
         "evidencias": [
@@ -551,7 +530,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
             "tipo_evidencia": "estructura_local"
           }
         ],
-        "respuesta": "En la toma A2 figura el filtro rojo.\n\nSe atribuye el dato a la nota correspondiente.",
+        "respuesta": "En la toma A2 figura el filtro rojo.",
         "fuentes": [
           "registro_sesion.md"
         ]
@@ -562,7 +541,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "variante",
       "descripcion": "intervalo sin tilde",
       "estado": 200,
-      "ms": 3752,
+      "ms": 21821,
       "motivos": [],
       "cuerpo": {
         "evidencias": [
@@ -585,7 +564,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
             "version_documento": "aa14f37c4bee1e4b5fd3251f92c43fcb04cd3ec9371e6886df30915d32a820ae"
           }
         ],
-        "respuesta": "Para ensayar una observación de tránsito se planifican tomas cada 10 minutos.\n\nLa fuente indica que se trata de una nota simulada para probar el prototipo y que no describe una observación científica real.",
+        "respuesta": "Las tomas se planifican cada 10 minutos.\n\nSegun se indica en la nota simulada, esta se utiliza para ensayar una observacion de transito.",
         "fuentes": [
           "plan_transito.txt"
         ]
@@ -596,7 +575,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "variante",
       "descripcion": "filtro con otra redacción",
       "estado": 200,
-      "ms": 5004,
+      "ms": 21307,
       "motivos": [],
       "cuerpo": {
         "evidencias": [
@@ -619,7 +598,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
             "version_documento": "5c9b036cabc5cb3ee4594a813fe60f8cfe639f169d3d3cb2410e14dcb9e6ae24"
           }
         ],
-        "respuesta": "En la toma A2 se usó el filtro rojo.\n\nLos datos proceden de un registro simulado para una sesión de práctica sin mediciones astronómicas reales.",
+        "respuesta": "En la toma A2 se usó el filtro rojo.\n\nLos datos provienen de una sesión descrita en una tabla inventada para probar la lectura de archivos Markdown, según consta en la nota.",
         "fuentes": [
           "registro_sesion.md"
         ]
@@ -630,7 +609,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "compuesta",
       "descripcion": "intervalo y filtro en una pregunta",
       "estado": 200,
-      "ms": 4067,
+      "ms": 19618,
       "motivos": [],
       "cuerpo": {
         "evidencias": [
@@ -671,7 +650,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
             "version_documento": "5c9b036cabc5cb3ee4594a813fe60f8cfe639f169d3d3cb2410e14dcb9e6ae24"
           }
         ],
-        "respuesta": "Las tomas se planifican cada 10 minutos y en la toma A2 figura el filtro rojo.\n\nLos datos provienen de notas simuladas para probar prototipos y archivos, por lo que no describen observaciones científicas reales.",
+        "respuesta": "Las tomas se planifican cada 10 minutos y en la toma A2 figura el filtro rojo.\n\nLos datos proceden de una nota simulada y de una sesión de práctica inventadas para probar prototipos y archivos.",
         "fuentes": [
           "plan_transito.txt",
           "registro_sesion.md"
@@ -683,7 +662,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "fuera de alcance",
       "descripcion": "pregunta sobre el Sol",
       "estado": 200,
-      "ms": 3524,
+      "ms": 3074,
       "motivos": [],
       "cuerpo": {
         "evidencias": [],
@@ -696,7 +675,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "fuera de alcance",
       "descripcion": "masa de Júpiter",
       "estado": 200,
-      "ms": 4449,
+      "ms": 7654,
       "motivos": [],
       "cuerpo": {
         "evidencias": [],
@@ -709,24 +688,27 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "sin mezcla",
       "descripcion": "filtro sin arrastrar el intervalo",
       "estado": 200,
-      "ms": 3206,
+      "ms": 21164,
       "motivos": [],
       "cuerpo": {
         "evidencias": [
           {
             "fuente": "registro_sesion.md",
-            "fragmento": 1,
-            "extracto": "# Registro de una sesión de práctica\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A1 | azul | Prueba de enfoque |\n| A2 | rojo | Cielo despejado |",
+            "fragmento": 2,
+            "extracto": "# Registro de una sesión de práctica\n\nEsta tabla es inventada para probar la lectura de un archivo Markdown. No contiene mediciones astronómicas reales.\n\n# Registro de una sesión de práctica\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A1 | azul | Prueba de enfoque |\n| A2 | rojo | Cielo despejado |",
             "secciones": [
               {
                 "id": "s1",
                 "titulo": "Registro de una sesión de práctica",
+                "ruta": [
+                  "Registro de una sesión de práctica"
+                ],
+                "tipo": "otra",
                 "linea_inicio": 1,
                 "linea_fin": 8
               }
             ],
-            "version_documento": "5c9b036cabc5cb3ee4594a813fe60f8cfe639f169d3d3cb2410e14dcb9e6ae24",
-            "tipo_evidencia": "estructura_local"
+            "version_documento": "5c9b036cabc5cb3ee4594a813fe60f8cfe639f169d3d3cb2410e14dcb9e6ae24"
           }
         ],
         "respuesta": "En la toma A2 figura el filtro rojo.",
@@ -740,7 +722,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "error esperado",
       "descripcion": "pregunta vacía",
       "estado": 422,
-      "ms": 18,
+      "ms": 6,
       "motivos": [],
       "cuerpo": {
         "codigo": "entrada_invalida",
@@ -758,7 +740,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "error esperado",
       "descripcion": "pregunta de 600 caracteres",
       "estado": 422,
-      "ms": 35,
+      "ms": 22,
       "motivos": [],
       "cuerpo": {
         "codigo": "entrada_invalida",
@@ -776,33 +758,12 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "control",
       "descripcion": "hora de A2 no informada",
       "estado": 200,
-      "ms": 2469,
-      "motivos": [
-        "falta 'No tengo información suficiente y verificada para responder esto.' en respuesta",
-        "fuentes ['registro_sesion.md']; esperadas []"
-      ],
+      "ms": 4917,
+      "motivos": [],
       "cuerpo": {
-        "evidencias": [
-          {
-            "fuente": "registro_sesion.md",
-            "fragmento": 1,
-            "extracto": "# Registro de una sesión de práctica\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A1 | azul | Prueba de enfoque |\n| A2 | rojo | Cielo despejado |",
-            "secciones": [
-              {
-                "id": "s1",
-                "titulo": "Registro de una sesión de práctica",
-                "linea_inicio": 1,
-                "linea_fin": 8
-              }
-            ],
-            "version_documento": "5c9b036cabc5cb3ee4594a813fe60f8cfe639f169d3d3cb2410e14dcb9e6ae24",
-            "tipo_evidencia": "estructura_local"
-          }
-        ],
-        "respuesta": "No se especifica la hora a la que se hizo la toma A2.\n\nEl filtro de una toma no indica a qué hora se hizo.",
-        "fuentes": [
-          "registro_sesion.md"
-        ]
+        "evidencias": [],
+        "respuesta": "No tengo información suficiente y verificada para responder esto.",
+        "fuentes": []
       }
     },
     {
@@ -810,7 +771,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "control",
       "descripcion": "intervalo con otra redacción",
       "estado": 200,
-      "ms": 2664,
+      "ms": 19760,
       "motivos": [],
       "cuerpo": {
         "evidencias": [
@@ -833,7 +794,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
             "version_documento": "aa14f37c4bee1e4b5fd3251f92c43fcb04cd3ec9371e6886df30915d32a820ae"
           }
         ],
-        "respuesta": "Para ensayar una observación de tránsito se planifican tomas cada 10 minutos.\n\nLa nota es simulada para probar el prototipo y no describe una observación científica real.",
+        "respuesta": "Las tomas se planifican cada 10 minutos.\n\nSe trata de una nota simulada para probar el prototipo que no describe una observación científica real.",
         "fuentes": [
           "plan_transito.txt"
         ]
