@@ -30,6 +30,11 @@ def modelo_respuesta(modelo_base: str) -> str:
     return os.getenv("MODEL_RESPUESTA", "").strip() or modelo_base
 
 
+def revisar_evidencia() -> bool:
+    """El ensayo se puede retirar sin cambiar el índice ni el modelo elegido."""
+    return os.getenv("RAG_VERIFICAR_EVIDENCIA", "0") == "1"
+
+
 def clave_modelo() -> str:
     """Entrega la clave al componente que la necesite, nunca al importar."""
     clave = os.getenv("API_KEY", "").strip()

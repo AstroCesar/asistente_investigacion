@@ -15,6 +15,7 @@ Esta tabla nació con la API de práctica y las partes reutilizables del RAG del
 | consulta RAG del Gate 2 (`servicio_rag.responder`) | pregunta, índice, embeddings y modelo | diccionario de respuesta, fuentes y auditoría; abstención segura | índice, embeddings y modelo falsos | tests/parciales/test_consulta_rag.py | llamar al modelo aunque no haya fragmento con fuente | sí |
 | contexto por párrafos (`expandir_contexto`) | fragmentos, estructuras de su misma versión y límites | párrafos literales con fuente y ubicación, o contexto anterior si no puede ampliarlo con seguridad | documentos escritos en la prueba | tests/parciales/test_contexto_parrafos.py | devolver solo la semilla y perder el resto del párrafo | sí |
 | presentación del RAG actual (`presentar_respuesta`) | respuesta estructurada y fragmentos citados | respuesta y aclaración conservadas con citas válidas; abstención cuando falta respaldo | salidas y documentos escritos en la prueba | tests/parciales/test_presentacion_rag.py | descartar la aclaración cuando no hay una lista de casos | sí |
+| revisión previa de evidencia (`revision_evidencia.evaluar`) | pregunta y fragmentos preparados | partes respaldadas o ausentes y referencias válidas; error técnico si el contrato falla | proveedor simulado y datos de sensor | tests/parciales/test_revision_evidencia.py | aceptar una referencia fuera del conjunto recibido | sí |
 
 Ejecuté un defecto por fila sobre una copia mínima con `verificar_defectos.py`. Todos dieron `DETECTADO` con código de salida 0. Estos son los comandos para repetirlos desde la raíz del repositorio:
 
@@ -53,3 +54,7 @@ Otras dos pruebas de integración utilizan un índice temporal y un proveedor fa
 Un diagnóstico real mostró los valores solicitados dentro de `aclaracion`, pero el presentador solo conservaba ese campo cuando había casos enumerados. Se corrigió la presentación para conservarlo también en respuestas normales con citas válidas. No se convierte una respuesta vacía, sin evidencia o con citas inexistentes en una respuesta documentada.
 
 La pieza tiene siete pruebas parciales, incluida una de contrato. Al introducir en una copia el defecto de volver a descartar la aclaración, falló la prueba de contrato y el verificador informó `DETECTADO`. La comprobación de párrafos con generación real de ese día se registra aparte: no se activó tras observar una regresión científica.
+
+## Ampliación: revisión de evidencia
+
+Se añadieron veinte casos aislados del nuevo componente. La prueba de contrato comprueba estados coherentes, partes originales y referencias válidas. El SDK se sustituye por un proveedor falso; no se leen claves ni se necesita red. Al retirar la comprobación de rango de referencias, la copia base pasó y el defecto fue detectado por `test_referencia_inexistente_rechazada_antes_de_redactar`.

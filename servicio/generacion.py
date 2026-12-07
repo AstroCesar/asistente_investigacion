@@ -35,9 +35,11 @@ def configuracion(tipos, instruccion):
     )
 
 
-def generar(cliente, tipos, *, modelo, pregunta, fragmentos, instruccion):
+def generar(cliente, tipos, *, modelo, pregunta, fragmentos, instruccion, revision=None):
     """Una llamada; devuelve la respuesta del SDK para validarla en el servicio."""
     datos = {"pregunta": pregunta, "fragmentos": fragmentos}
+    if revision is not None:
+        datos["revision_evidencia"] = revision
     opciones = configuracion(tipos, instruccion)
     trazas.anotar("entrada_modelo", {
         **datos, "modelo": modelo, "instruccion": instruccion,

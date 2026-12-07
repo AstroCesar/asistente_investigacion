@@ -1,0 +1,152 @@
+[
+  {
+    "id": "R-01",
+    "pregunta": "¿A qué hora se hizo la toma A2?",
+    "fragmentos": [
+      {
+        "fuente": "plan_transito.txt",
+        "texto": "Nota simulada para probar el prototipo. No describe una observación científica real.\n\nPara ensayar una observación de tránsito se planifican tomas cada 10 minutos. Se anota la hora de cada toma. Esta práctica no confirma la detección de un planeta real.\n"
+      },
+      {
+        "fuente": "registro_sesion.md",
+        "texto": "# Registro de una sesión de práctica\n\nEsta tabla es inventada para probar la lectura de un archivo Markdown. No contiene mediciones astronómicas reales.\n\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A1 | azul | Prueba de enfoque |\n| A2 | rojo | Cielo despejado |\n"
+      }
+    ],
+    "estado": "insuficiente",
+    "contiene": [],
+    "fuentes": []
+  },
+  {
+    "id": "R-02",
+    "pregunta": "¿A qué hora se hizo la toma A2?",
+    "fragmentos": [
+      {
+        "fuente": "plan_transito.txt",
+        "texto": "Nota simulada para probar el prototipo. No describe una observación científica real.\n\nPara ensayar una observación de tránsito se planifican tomas cada 10 minutos. Se anota la hora de cada toma. Esta práctica no confirma la detección de un planeta real.\n"
+      },
+      {
+        "fuente": "registro_sesion.md",
+        "texto": "# Registro de una sesión de práctica\n\nEsta tabla es inventada para probar la lectura de un archivo Markdown. No contiene mediciones astronómicas reales.\n\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A1 | azul | Prueba de enfoque |\n| A2 | rojo | Cielo despejado |\n"
+      }
+    ],
+    "estado": "insuficiente",
+    "contiene": [],
+    "fuentes": []
+  },
+  {
+    "id": "R-03",
+    "pregunta": "¿A qué hora se hizo la toma A2?",
+    "fragmentos": [
+      {
+        "fuente": "plan_transito.txt",
+        "texto": "Nota simulada para probar el prototipo. No describe una observación científica real.\n\nPara ensayar una observación de tránsito se planifican tomas cada 10 minutos. Se anota la hora de cada toma. Esta práctica no confirma la detección de un planeta real.\n"
+      },
+      {
+        "fuente": "registro_sesion.md",
+        "texto": "# Registro de una sesión de práctica\n\nEsta tabla es inventada para probar la lectura de un archivo Markdown. No contiene mediciones astronómicas reales.\n\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A1 | azul | Prueba de enfoque |\n| A2 | rojo | Cielo despejado |\n"
+      }
+    ],
+    "estado": "insuficiente",
+    "contiene": [],
+    "fuentes": []
+  },
+  {
+    "id": "R-04",
+    "pregunta": "¿Qué filtro figura en la toma A2?",
+    "fragmentos": [
+      {
+        "fuente": "plan_transito.txt",
+        "texto": "Nota simulada para probar el prototipo. No describe una observación científica real.\n\nPara ensayar una observación de tránsito se planifican tomas cada 10 minutos. Se anota la hora de cada toma. Esta práctica no confirma la detección de un planeta real.\n"
+      },
+      {
+        "fuente": "registro_sesion.md",
+        "texto": "# Registro de una sesión de práctica\n\nEsta tabla es inventada para probar la lectura de un archivo Markdown. No contiene mediciones astronómicas reales.\n\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A1 | azul | Prueba de enfoque |\n| A2 | rojo | Cielo despejado |\n"
+      }
+    ],
+    "estado": "suficiente",
+    "contiene": [
+      "rojo"
+    ],
+    "fuentes": [
+      "registro_sesion.md"
+    ]
+  },
+  {
+    "id": "R-05",
+    "pregunta": "¿Cada cuánto se planifican las tomas y qué filtro figura en la toma A2?",
+    "fragmentos": [
+      {
+        "fuente": "plan_transito.txt",
+        "texto": "Nota simulada para probar el prototipo. No describe una observación científica real.\n\nPara ensayar una observación de tránsito se planifican tomas cada 10 minutos. Se anota la hora de cada toma. Esta práctica no confirma la detección de un planeta real.\n"
+      },
+      {
+        "fuente": "registro_sesion.md",
+        "texto": "# Registro de una sesión de práctica\n\nEsta tabla es inventada para probar la lectura de un archivo Markdown. No contiene mediciones astronómicas reales.\n\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A1 | azul | Prueba de enfoque |\n| A2 | rojo | Cielo despejado |\n"
+      }
+    ],
+    "estado": "suficiente",
+    "contiene": [
+      "10 minutos",
+      "rojo"
+    ],
+    "fuentes": [
+      "plan_transito.txt",
+      "registro_sesion.md"
+    ]
+  },
+  {
+    "id": "R-06",
+    "pregunta": "Dame la temperatura y el voltaje del sensor S9",
+    "fragmentos": [
+      {
+        "fuente": "sensor_s9.md",
+        "texto": "El sensor S9 registra 12 grados. Durante la prueba no detectó señal."
+      }
+    ],
+    "estado": "parcial",
+    "contiene": [
+      "12",
+      "voltaje"
+    ],
+    "fuentes": [
+      "sensor_s9.md"
+    ]
+  },
+  {
+    "id": "R-07",
+    "pregunta": "¿El sensor S9 detectó señal durante la prueba?",
+    "fragmentos": [
+      {
+        "fuente": "sensor_s9.md",
+        "texto": "El sensor S9 registra 12 grados. Durante la prueba no detectó señal."
+      }
+    ],
+    "estado": "suficiente",
+    "contiene": [
+      "no",
+      "señal"
+    ],
+    "fuentes": [
+      "sensor_s9.md"
+    ]
+  },
+  {
+    "id": "R-08",
+    "pregunta": "En la tabla, ¿qué metalicidad y error figuran para Ton_2 y VVV-CL001? Si falta algún error, indícalo.",
+    "fragmentos": [
+      {
+        "fuente": "observaciones.md",
+        "texto": "| Cluster Name | Age [Gyr] | err Age | Reference for Metallicity | Metallicity [Fe/H] | err Met |\n| --- | --- | --- | --- | --- | --- |\n| Ton_2 |  |  | CAPOS | -0.73 | 0.03 |\n| VVV-CL001 |  |  | FernandezTrin 21 | -2.45 |  |"
+      }
+    ],
+    "estado": null,
+    "contiene": [
+      "0.73",
+      "0.03",
+      "2.45"
+    ],
+    "fuentes": [
+      "observaciones.md"
+    ]
+  }
+]

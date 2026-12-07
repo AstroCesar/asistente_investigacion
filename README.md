@@ -4,23 +4,59 @@ Este prototipo permite consultar un conjunto propio de artículos y tablas, comp
 
 Está pensado para investigadores y estudiantes que trabajan con bibliografía acotada. El catálogo de ejemplo contiene tres artículos sobre cúmulos globulares y una tabla. Las respuestas incluyen fuentes y extractos para revisarlas: todavía pueden omitir datos o interpretar mal una conclusión, por lo que no sustituyen la lectura del trabajo original.
 
+[Qué hace](#qué-hace-hoy) · [Arquitectura](#arquitectura-de-la-aplicación) · [Puesta en marcha](#requisitos) · [Cargar fuentes](#preparar-y-cargar-el-catálogo) · [Pruebas](#comprobaciones-y-estado-de-la-entrega) · [Avances del curso](#registro-del-trabajo) · [Documentación](#documentación-y-antecedentes)
+
+**Estado — 7 de diciembre de 2026:** revisión de evidencia incorporada para comprobar la abstención y preparar el cierre del Bloque 41. El resultado medido y sus límites están en el [registro de ejecución](docs/registro_ejecucion.md); los ensayos del componente se conservan en [su informe](docs/revision_evidencia.md).
+
+---
+
+## Qué problema aborda
+
+Consultar varios papers y una tabla suele exigir volver a buscar el mismo objeto, medida o explicación en archivos distintos. También es fácil confundir muestras, métodos o incertidumbres. Una respuesta generada puede mezclar esos resultados o completar un dato que la fuente no da.
+
+El asistente acota la consulta a las fuentes del estudio y muestra qué archivos y pasajes usó. La persona puede revisar la respuesta contra su material. Este recorrido ayuda a localizar evidencia, pero no elimina las omisiones ni garantiza que el modelo interprete bien cada conclusión.
+
+---
+
+## Qué hace hoy
+
+- **Carga fuentes propias:** recibe un TXT o Markdown por solicitud, prepara sus fragmentos y estructura, y conserva la versión activa en el catálogo elegido.
+- **Recibe preguntas naturales:** Gemini prepara la búsqueda; no se limita a las dos preguntas fijas de la API de práctica anterior. Los errores de escritura pueden interpretarse, aunque no se garantiza cualquier redacción.
+- **Consulta texto y estructura:** combina búsqueda semántica y por palabras con metadatos, secciones, bibliografía y tablas reconocidas.
+- **Cuenta cuando hay estructura suficiente:** los conteos identificados, como entradas bibliográficas, se calculan localmente. Un fragmento no equivale a un artículo.
+- **Devuelve evidencia:** la respuesta incluye texto, fuentes y extractos o datos de estructura local para contrastarla. Puede abstenerse o informar un fallo del proveedor.
+- **Conserva el estudio:** al volver a arrancar con el mismo nombre de catálogo y volumen, los documentos siguen disponibles.
+
+La salida HTTP contiene `respuesta`, `fuentes` y `evidencias`. Una evidencia literal conserva el pasaje; una evidencia de estructura local identifica el conteo, la sección y la versión del archivo. La [revisión del lector](docs/mejora_estructura.md) y el [diagnóstico de consultas](docs/diagnostico_consultas.md) explican esa diferencia.
+
 ---
 
 ## Arquitectura de la aplicación
+
+![Arquitectura del RAG integrado: carga de fuentes, catálogo persistente y consulta con evidencia](docs/arquitectura_rag_actual.png)
+
+[Abrir el esquema completo](docs/arquitectura_rag_actual.png) · [Versión vectorial editable](docs/arquitectura_rag_actual.svg)
+
+La fila de **carga** prepara los documentos una vez y actualiza el catálogo. La fila de **consulta** usa ese mismo catálogo para buscar lo que necesita cada pregunta. La conexión entre ambas representa el catálogo persistente que usa la consulta.
+
+En Docker Compose hay dos servicios propios: `interfaz` y `api`. Chroma se ejecuta dentro de la API y conserva el índice y la estructura de los archivos en su volumen. El proveedor de Google recibe las solicitudes de embeddings y del modelo.
 
 | Pieza | Qué hace |
 |---|---|
 | Interfaz web | Recibe la pregunta y muestra la respuesta, sus fuentes y la evidencia. |
 | API con FastAPI | Recibe documentos, valida consultas y coordina el recorrido. |
-| Lector de documentos | Reconoce metadatos, secciones, bibliografía y tablas cuando su formato lo permite. |
+| Lector de documentos | Reconoce metadatos, secciones, bibliografía y tablas cuando su formato lo permite; conserva su relación con la versión activa. |
 | Chroma | Conserva fragmentos y sus representaciones numéricas para buscar en el catálogo elegido. |
-| Gemini | Prepara la búsqueda y redacta la respuesta a partir de los pasajes recuperados. |
+| Gemini | Prepara la búsqueda y redacta cuando la operación lo requiere, a partir de la evidencia recuperada. Los conteos locales no los calcula el modelo. |
+| Revisión de evidencia | Comprueba por separado cada parte de la pregunta antes de redactar. La aplicación valida las referencias y se abstiene si ninguna parte tiene respaldo. [Contrato y pruebas](docs/revision_evidencia.md). |
 
 **Carga:** archivo revisado → estructura y fragmentos → embeddings → catálogo persistente.
 
-**Consulta:** pregunta natural → plan de búsqueda → recuperación semántica y por palabras → respuesta con fuentes y extractos.
+**Consulta:** pregunta natural → plan → operación local o recuperación de pasajes → revisión del respaldo cuando se necesita generar texto → respuesta con fuentes y extractos.
 
-Esta entrega usa `gemini-3.5-flash-lite`. Conserva la selección de evidencia por aspectos y las aclaraciones de la respuesta. La ampliación experimental de párrafos está desactivada. Los ensayos posteriores de respuesta por partes y citas por pasaje, y el selector experimental de modelos, quedan fuera de esta entrega.
+La API integrada usa el SDK de Google y Chroma. Los ejercicios previos con LangChain y LangGraph se conservan en el RAG y la supervisión del Gate 2; su contribución y sus archivos están en el registro del trabajo. La supervisión de esos ejercicios sigue documentada en el Gate 2.
+
+Esta versión usa `gemini-3.5-flash-lite`. Conserva la selección de evidencia por aspectos y las aclaraciones de la respuesta. La ampliación experimental de párrafos está desactivada. Los ensayos posteriores de respuesta por partes y citas por pasaje, y el selector experimental de modelos, quedan fuera de esta entrega.
 
 ---
 
@@ -32,6 +68,8 @@ Esta entrega usa `gemini-3.5-flash-lite`. Conserva la selección de evidencia po
 - Para los verificadores locales: Python 3.11 o superior y `requirements-dev.txt`.
 
 Los comandos parten de la raíz del repositorio. Los ejemplos usan PowerShell; en Bash puedes copiar el ejemplo con `cp .env.example .env` y activar el entorno con `source .venv/bin/activate`.
+
+---
 
 ## Configuración
 
@@ -54,8 +92,16 @@ Completa la clave en tu equipo y conserva un `.env` existente. Obtén tu clave p
 | `RAG_CATALOGO` | Catálogo activo; inicialmente `cumulos-prototipo`. El mismo nombre y volumen permiten volver a abrirlo. |
 | `RAG_COMPARACION_ASPECTOS` | `1` conserva la selección de pasajes por aspectos para comparaciones. |
 | `RAG_CONTEXTO_PARRAFOS` | Mantener `0`: el ensayo con párrafos ampliados no se adoptó. |
+| `RAG_VERIFICAR_EVIDENCIA` | `1` revisa el respaldo antes de redactar; `0` permite volver al recorrido anterior. Usa `MODEL_NAME` y puede añadir una solicitud al proveedor. |
+| `TRAZAS_HABILITADAS` | Compose usa `1` para conservar el diagnóstico de cada consulta. No añade llamadas al modelo. |
+| `TRAZAS_DIRECTORIO` | Directorio de trazas en el volumen: `/datos_rag/trazas`. |
+| `RAG_DIRECTORIO` | Directorio del índice persistente: `/datos_rag`, configurado en Compose. |
+| `RAG_HABILITADO` | Compose usa `1` para habilitar la ruta integrada. El modo activo sigue dependiendo de `MODELO`. |
+| `ESCENARIOS_PAUSA_SEGUNDOS` | Variable de la terminal para los verificadores del curso. El ejemplo usa cinco segundos entre consultas; no forma parte de la latencia HTTP. |
 
 La interfaz llama a `http://api:8000` dentro de la red de Compose. En el navegador se usan las direcciones publicadas de abajo.
+
+---
 
 ## Cómo arrancar
 
@@ -74,11 +120,24 @@ API e interfaz deben aparecer en `healthy`:
 
 En modo real, la salud debe indicar `estado: ok`, `modelo_activo: real` y el catálogo seleccionado. Comprueba el estado local; una consulta todavía puede fallar por cuota o disponibilidad del proveedor.
 
+---
+
 ## Preparar y cargar el catálogo
 
 **La persona prepara las fuentes antes de cargarlas.** La app acepta TXT o Markdown UTF-8; no extrae texto ni convierte PDF. Usa un artículo por archivo y una tabla separada cuando necesite conservar su identidad.
 
 La [guía de preparación](docs/guia_preparacion_fuentes.md) define cabeceras, secciones, bibliografía, columnas, unidades y valores ausentes. Distingue requisitos de carga de recomendaciones para recuperar mejor los datos. Dos archivos con el mismo nombre sustituyen su versión activa, aunque en tu equipo estén en carpetas distintas.
+
+### El catálogo de ejemplo
+
+| Fuente incluida | Contenido |
+|---|---|
+| [Tonantzintla 2, 2022](datos/catalogo_ejemplo/papers/fernandez_trincado_2022_tonantzintla_2.md) | Artículo sobre las propiedades espectroscópicas de Tonantzintla 2. |
+| [CAPOS, 2025](datos/catalogo_ejemplo/papers/geisler_2025_capos.md) | Artículo con resultados de la muestra de cúmulos del survey. |
+| [VVV-CL001, 2026](datos/catalogo_ejemplo/papers/haro_moya_2026_vvv_cl001.md) | Artículo de fotometría infrarroja y espectroscopía del triplete de Ca II. |
+| [Tabla de observaciones](datos/catalogo_ejemplo/tablas/observaciones.md) | 188 objetos y 45 columnas repartidas en nueve secciones. |
+
+La copia científica utilizada en las pruebas conserva cuatro documentos y 704 fragmentos. Esa cifra describe el índice preparado en este equipo, no un número garantizado para cualquier receta de fragmentación ni el contenido automático de un clon nuevo.
 
 Un clon nuevo no trae el índice generado ni los embeddings. Puedes cargar tus fuentes por `POST /documentos` en la documentación de la API, un archivo por solicitud. Para usar el ejemplo incluido:
 
@@ -92,6 +151,18 @@ curl.exe -F "archivo=@datos/catalogo_ejemplo/tablas/observaciones.md" http://127
 Cada carga correcta devuelve HTTP 201, `estado: indexado`, su identificador y un número positivo de fragmentos. La primera carga consume cuota de embeddings. Un fragmento no equivale a un paper.
 
 El [procedimiento de catálogos](docs/procedimiento_catalogos.md) explica cómo comprobar una carga, registrar sus fuentes y volver a abrir el estudio. La revisión local de estructura no certifica la interpretación científica. Una revisión previa adicional con IA es una propuesta futura.
+
+### Organización, límites y conservación
+
+En tu equipo puedes separar `papers/` y `tablas/`. La API recibe cada archivo por separado y conserva su nombre, no su carpeta de origen. Usa nombres distintos; una carga posterior con el mismo nombre sustituye su versión activa.
+
+El catálogo se elige con `RAG_CATALOGO`. Mantener el mismo nombre y volumen permite retomar el estudio después de cerrar la app o reiniciar el PC, sin reenviar las fuentes. Otro identificador abre otro catálogo dentro del almacenamiento conservado. La instancia consulta un catálogo activo; todavía no hay selector visual, cuentas de usuario ni combinación de estudios desde el chat.
+
+La tabla de 188 objetos es el ejemplo revisado, no un máximo admitido. Hoy el endpoint no limita filas o columnas: aceptar un archivo grande no prueba que pueda consultarlo completo. Las tablas recuperadas tienen un presupuesto de contexto de 24.000 caracteres y las secciones completas, de 40.000; la aplicación informa cuando la selección es parcial o pide concretarla. Los máximos, mínimos y estadísticas de toda una columna siguen pendientes de una ruta numérica completa.
+
+Antes de incorporar un estudio nuevo, revisa sus archivos, comprueba que figuren las fuentes esperadas y contrasta algunas preguntas con sus respuestas conocidas. El [procedimiento de catálogos](docs/procedimiento_catalogos.md) y la [plantilla de registro](docs/plantillas/registro_catalogo.md) permiten repetir esa revisión. No hace falta volver a ejecutar una evaluación grande con cada pregunta de una persona.
+
+---
 
 ## Cómo comprobar que funciona
 
@@ -107,7 +178,7 @@ python -m pip install -r requirements-dev.txt
 python -m pytest -q
 python verificar_dockerfile.py
 python verificar_dockerfile.py interfaz/Dockerfile
-python buscar_secretos.py asistente-investigacion/api:0.7-b41
+python buscar_secretos.py asistente-investigacion/api:0.8-b41
 python buscar_secretos.py asistente-investigacion/interfaz:0.7-b41
 ```
 
@@ -139,6 +210,8 @@ Remove-Item Env:ESCENARIOS_PAUSA_SEGUNDOS -ErrorAction SilentlyContinue
 docker compose up -d --wait --wait-timeout 90
 ```
 
+---
+
 ## Ensayos de modelos y decisiones
 
 | Modelo | Qué se observó | Decisión |
@@ -149,6 +222,89 @@ docker compose up -d --wait --wait-timeout 90
 
 Son ensayos locales acotados, no un benchmark oficial ni una prueba de superioridad general. Véanse [la comparación con 3.8](docs/comparacion_generacion_20261205.md), [el ensayo con 3.6](docs/ensayo_gemini36_20261205.md) y [la prueba posterior desde la app](docs/prueba_modelos_app_20261206.md). La [decisión inicial del curso](docs/decision-arquitectura.md) es un antecedente histórico, no el diagrama ni las tarifas actuales del RAG.
 
+### Técnicas probadas
+
+| Técnica | Decisión conservada |
+|---|---|
+| Recuperación semántica y léxica, con selección por aspectos | Integrada; permite reunir evidencia de varias fuentes. [Selección de comparaciones](docs/seleccion_comparaciones_20261205.md). |
+| Lector de metadatos, secciones, referencias y tablas | Integrado, ligado a la versión activa de cada archivo. [Revisión estructurada](docs/mejora_estructura.md). |
+| Trazas por consulta | Integradas para distinguir selección, contexto, revisión de evidencia y generación. [Cómo revisarlas](docs/diagnostico_consultas.md). |
+| Reranker | No se adoptó tras el ensayo de recuperación. [Resultados conservados](docs/ensayo_reranker_20261205.md). |
+| Ampliación de párrafos | Desactivada después de una regresión. [Ensayo y límites](docs/contexto_parrafos_20261205.md). |
+| Respuesta por partes y citas experimentales por pasaje | Ensayos posteriores conservados aparte; no forman parte de esta versión. |
+| Selector personal de modelos | Copia local separada, fuera de la entrega. Elegir otro redactor no corrige por sí solo una búsqueda mal encaminada. |
+
+---
+
+## Comprobaciones y estado de la entrega
+
+Los resultados de esta tabla son antecedentes guardados del código anterior a la revisión de evidencia. La medición vigente de la versión final se consulta en el [registro de ejecución](docs/registro_ejecucion.md). Las pruebas aisladas comprueban contratos y errores; no son una medida de exactitud científica. Al cerrar esta revisión habrá que confirmar los cambios y regenerar el registro con esa versión.
+
+| Qué se comprobó | Último resultado conservado | Alcance y evidencia |
+|---|---|---|
+| Pruebas automáticas de la versión en preparación | 339 aprobadas, 0 fallas, 3 omitidas | [Registro de ejecución](docs/registro_ejecucion.md). Las omitidas no recibieron clave; el ensayo HTTP sí usó al proveedor. |
+| Dockerfiles | 7/7 en API e interfaz | [Verificador](verificar_dockerfile.py): base, capas, usuario, exclusiones y salud. |
+| Imagen de la API | 6/6 | [Verificador](verificar_imagen.py): usuario 10001, salud, archivos y 16 casos HTTP de práctica. |
+| Secretos | 5/5 por imagen | [Buscador](buscar_secretos.py): archivos, Git, plantilla y contenido de la imagen. |
+| Stack en modo simulado | 7/7, incluidos 16/16 casos HTTP | [Verificador](verificar_stack.py): dos servicios, respuesta citada, validación y apagado. No certifica las respuestas del RAG real. |
+| Red entre servicios | 2/2 | [Ensayo](ensayo_red_compose.py): localhost equivocado y API detenida. |
+| Documentación y archivos de entrega | 7/7 antes de esta revisión visual | [Verificador](verificar_entrega.py). Comprueba forma, rutas y secretos; no demuestra estabilidad científica ni cierra el Bloque 41. |
+| Escenarios del Bloque 41 con modelo real | 14/14 en la primera corrida; 13/14 en la segunda | [Medición completa](docs/evidencia_b41/medicion_cierre.md). E-13 volvió a citar otro atributo al faltar la hora. |
+| Verificador de ejecución | 4/5 | [Registro](docs/registro_ejecucion.md): falta repetibilidad de los criterios. |
+| Verificador del registro | 5/6 en la revisión previa | El resultado de ejecución no cumple el cierre. El cierre queda pendiente de una ejecución completa y repetible. |
+
+Para cerrar el Bloque 41 deben quedar estabilizados los escenarios, ejecución en 5/5 y registro en 6/6, con todo confirmado antes de medir. Después falta que un compañero lea el registro nuevo sin ayuda y distinga componentes reales, datos simulados y límites. La revisión cruzada del Bloque 38 no sustituye esa lectura.
+
+---
+
+## Benchmark y revisión del RAG
+
+| Evaluación | Resultado registrado | Qué permite concluir |
+|---|---|---|
+| Recuperación del Gate 2: quince preguntas del corpus fijo, k=3 | Precisión@3: 0,311; recall@3: 1,000 | [Salida guardada](resultados_evaluacion.txt). Evalúa aquel corpus, no los papers cargados después. |
+| Primera ronda del catálogo científico: veinte preguntas | 14 satisfactorias, 5 parciales, 1 fallida | [Revisión por pregunta](docs/evaluaciones/catalogo20_20261204T205915Z/revision.md), pendiente de validación del autor. Veinte HTTP 200 no equivalen a veinte respuestas completas. |
+| Dos consultas posteriores de la base conservada | Una correcta y una parcial | [Prueba del 6 de diciembre](docs/pruebas_estable35_20261206.md): la tabla respetó un error ausente; la comparación omitió un resultado de VVV-CL001 disponible en el contexto. |
+
+Estas rondas pertenecen a sus versiones y condiciones. Se conservan los fallos y los intentos parciales; no se suman como una cifra única de calidad actual. Al agregar fuentes conviene revisar una muestra de preguntas propias, sus números, unidades, atribuciones y abstenciones antes de apoyar conclusiones en el catálogo.
+
+---
+
+## Registro del trabajo
+
+| Etapa | Aporte al proyecto | Evidencia |
+|---|---|---|
+| Primer módulo | Cliente de Gemini, errores, reintentos, costos estimados y banco de prompts. | [Decisión inicial](docs/decision-arquitectura.md), [instrucciones originales completas](docs/historico/README_visual_anterior_20261207.md). Los precios históricos no son tarifas actuales. |
+| Gate 2 | Indexación, recuperación, citas, trazas, filtro de inyección y supervisión con LangChain y LangGraph en sus ensayos. | [Entrega del Gate 2](docs/entrega_gate2.md), [ensayo](docs/ensayo_gate2.md), [servicio de consola](servicio_rag.py), [pruebas](test_gate2.py). |
+| Bloques 33 y 34 | Problema, alcance, arquitectura prevista, criterios e hitos de trabajo. | [Ficha funcional](docs/ficha_diseno_funcional.md), [revisión de alcance](docs/revision_alcance.md). |
+| Bloques 35 y 36 | API, validación de entradas y casos probados desde fuera del servicio. | [API](servicio/main.py), [pruebas HTTP](tests/test_api.py), [registro](docs/registro_pruebas.md). |
+| Bloque 37 | Imagen Docker, usuario sin privilegios, salud y pruebas con fallos deliberados. | [Dockerfile](Dockerfile), [verificador del Dockerfile](verificar_dockerfile.py), [verificador de imagen](verificar_imagen.py). |
+| Bloque 38 | Secretos al arrancar, Compose, red entre servicios y revisión desde un clon limpio. | [Composición](compose.yaml), [verificador del stack](verificar_stack.py), [secretos](buscar_secretos.py), [verificación cruzada](docs/verificacion_cruzada.md). |
+| Bloque 39 | Pruebas parciales, contratos y defectos introducidos en copias. | [Plan de pruebas](docs/pruebas_parciales.md), [verificador](verificar_parciales.py), [defectos](verificar_defectos.py). |
+| Bloque 40 | Escenarios de extremo a extremo, clasificación de fallas y ajustes medidos. | [Escenarios](escenarios.py), [ejecutor](ejecutar_escenarios.py), [bitácora](docs/bitacora_ajustes.md). |
+| Integración del catálogo propio | Carga persistente de tres papers y una tabla, preguntas naturales y lectura estructurada. | [Integración](docs/integracion_rag.md), [lector estructurado](docs/mejora_estructura.md), [procedimiento de catálogos](docs/procedimiento_catalogos.md). |
+| Bloque 41 | Registro automático y manual, comprobación del código, declaración de modos y límites. Cierre pendiente. | [Generador](registrar_ejecucion.py), [verificador de ejecución](verificar_ejecucion.py), [verificador del registro](verificar_registro.py), [estado actual](docs/estado_b41.md). |
+
+---
+
+## Cómo está organizado
+
+```text
+servicio/                     API, carga, recuperación, estructura y generación
+interfaz/                     Página de preguntas y comunicación con la API
+datos/catalogo_ejemplo/       Markdown revisados: papers y tabla de ejemplo
+tests/                        Pruebas de componentes, contratos y errores
+docs/                         Guías, decisiones, evaluaciones y evidencia del curso
+experimentos/                 Ensayos conservados; su existencia no los activa
+compose.yaml                  Dos servicios y volumen persistente
+registrar_ejecucion.py        Generador de la evidencia del Bloque 41
+verificar_ejecucion.py        Escenarios por HTTP y comprobación de repetición
+verificar_registro.py         Coherencia y vigencia del registro
+```
+
+La imagen de la API instala las dependencias de RAG mediante [requirements-rag.txt](requirements-rag.txt). Las herramientas de prueba están en [requirements-dev.txt](requirements-dev.txt); los ejercicios anteriores mantienen [requirements-gate2.txt](requirements-gate2.txt). El volumen generado no se sube a Git. Un clon recibe las fuentes y el código, pero necesita su configuración local y preparar su índice.
+
+---
+
 ## Cómo detener
 
 ```powershell
@@ -156,6 +312,8 @@ docker compose down
 ```
 
 Se conserva el volumen con los catálogos. Para continuar, usa el mismo identificador y almacenamiento: no hay que volver a cargar las fuentes por reiniciar el PC. **`docker compose down -v` elimina el volumen** y no se usa para un apagado normal.
+
+---
 
 ## Problemas frecuentes
 
@@ -171,3 +329,29 @@ Se conserva el volumen con los catálogos. Para continuar, usa el mismo identifi
 ---
 
 La evaluación de tablas grandes, el historial de conversación, las cuentas de usuario y el selector visual de catálogos quedan para etapas posteriores. El alcance y las limitaciones de esta entrega se mantienen explícitos en su registro.
+
+---
+
+## Alcance pendiente
+
+- Comprobar la abstención y cerrar el registro del Bloque 41 con sus verificadores y segunda lectura.
+- Mejorar comparaciones que omiten resultados y operaciones numéricas sobre tablas completas, conservando su muestra y sus valores ausentes.
+- Evaluar tablas mayores antes de ampliar el tamaño recomendado.
+- Incorporar, en etapas posteriores, historial de conversación, cuentas y selección visual de catálogos. La combinación de estudios deberá ser una elección explícita de la persona.
+- Explorar modelos y embeddings locales más adelante. No forman parte de esta entrega; cambiar la receta de embeddings requiere preparar el índice correspondiente.
+
+---
+
+## Documentación y antecedentes
+
+| Consulta | Documento |
+|---|---|
+| Formato de artículos, autores, bibliografía, tablas y unidades | [Guía de preparación](docs/guia_preparacion_fuentes.md) |
+| Cómo incorporar, comprobar y volver a abrir un estudio | [Procedimiento de catálogos](docs/procedimiento_catalogos.md) y [plantilla de registro](docs/plantillas/registro_catalogo.md) |
+| Cómo localizar una omisión o una atribución incorrecta | [Diagnóstico de consultas](docs/diagnostico_consultas.md) |
+| Resultados del curso y pendientes de cierre | [Registro de ejecución](docs/registro_ejecucion.md), [bitácora](docs/bitacora_ajustes.md) y [control de la versión](docs/control_bloque41.md) |
+| Modos real, simulado y de respaldo | [Declaración de modos y respaldo](docs/respaldos.md) |
+| Instrucciones, gráficos y ensayos anteriores completos | [README original conservado](docs/historico/README_visual_anterior_20261207.md) |
+| Cierre B41 anterior, separado de esta versión | [README de aquella versión](docs/historico/README_cierre_b41_validado.md) |
+
+Los antecedentes conservan la evolución del proyecto. La memoria temporal, las dos preguntas fijas y el RAG separado que muestran los gráficos antiguos pertenecen a etapas anteriores; la arquitectura de arriba describe la integración actual.

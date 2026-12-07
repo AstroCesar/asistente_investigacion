@@ -3,7 +3,7 @@ name: asistente-investigacion-entrega
 services:
   api:
     build: .
-    image: asistente-investigacion/api:0.7-b41
+    image: asistente-investigacion/api:0.8-b41
     environment:
       API_KEY: ${API_KEY:-}
       MODEL_NAME: ${MODEL_NAME:-gemini-3.5-flash-lite}
@@ -16,6 +16,7 @@ services:
       RAG_CATALOGO: ${RAG_CATALOGO:-cumulos-prototipo}
       RAG_COMPARACION_ASPECTOS: ${RAG_COMPARACION_ASPECTOS:-1}
       RAG_CONTEXTO_PARRAFOS: ${RAG_CONTEXTO_PARRAFOS:-0}
+      RAG_VERIFICAR_EVIDENCIA: ${RAG_VERIFICAR_EVIDENCIA:-1}
       TRAZAS_HABILITADAS: "1"
       TRAZAS_DIRECTORIO: /datos_rag/trazas
     ports:

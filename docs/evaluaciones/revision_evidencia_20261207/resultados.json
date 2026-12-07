@@ -1,0 +1,197 @@
+{
+  "fecha_utc": "2026-12-07T21:37:32.821095+00:00",
+  "tipo": "contextos fijos; proveedor real; no HTTP ni recuperación",
+  "modelos": {
+    "revision": "gemini-3.5-flash-lite",
+    "respuesta": "gemini-3.5-flash-lite"
+  },
+  "codigo_sha256": {
+    "comparacion.py": "e24794d32679db880eaaaa1a570d694cec4f830db2355668cd10585661568901",
+    "config.py": "4cd6b2db5d25bf221dda827a0d0a5164acb6c6d822d0abef7fc71076850f82b9",
+    "consultas_estructura.py": "fbda058ee17fe3af8cbed58f24188657e2ff2ec1c648560e0ba6e87af08027f8",
+    "contexto_parrafos.py": "f977de56e9c7acd1a701ac008a60adfa4ca845eef2f21002fb5fd031b990fdd1",
+    "errores.py": "da71d48993f2c36c1af75a0484cf56090d9e9a88548d79ea3c811fdc13081326",
+    "esquemas.py": "59683a6e3adbd7385c76e599a4f92a28e63ad7d1816fdaf2a80472c40fc514b3",
+    "estructura.py": "f77c2b1a1e206394769434a484b7e596fcefdb99ffb8c5af865124cf81217db1",
+    "fallos_proveedor.py": "05c9ef6f242cebb35742d4cb9961d2e0f039f5b1c358936c34368d1f43471d43",
+    "generacion.py": "919fb2062c72baa7f974ef0125afb4968f2fb1f4e6c36c699bc5ad03af7d56e2",
+    "logica.py": "f6f51e39dfba29f1506002aab8b03bc33dbd3fa5ad3c5f2429b6f45939dc7b9d",
+    "main.py": "2e408bbed7a081aa699a09950480cddce9d7304d3887dadfb4ce87b97a11bc26",
+    "rag.py": "0303a7886eb2a224dd654f0fa7288b0291fe95b636ba53402c940783650dfe5d",
+    "recuperacion.py": "c50d046934b20ba6ee0e48f03895e183438b779741579d2b59eff5a7a12aef51",
+    "respaldo.py": "a06a3d8851a39be933364b15874350407541bdc8579e6dcfd75bc07ca56fe1f6",
+    "resultados_comparacion.py": "4b255a5d002e51ace1deab149befec0b39d51546f4ad8835b5308295e6f06efb",
+    "revision_evidencia.py": "dc78a8fa2ea6d58987fd5c0c5b19fbbbdbe7d48fb18455f177c209b96f1fe193",
+    "revision_recuperacion.py": "04596e33e64615df719b023ed4e3910f3ff6a3ed5d04e10536df92e775fb96e0",
+    "trazas.py": "cba41c552d7abcedfc7c0de2e7d0e81e121b07b165c17659fbd364f268eb02ea",
+    "__init__.py": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+  },
+  "resultados": [
+    {
+      "id": "R-01",
+      "pregunta": "¿A qué hora se hizo la toma A2?",
+      "respuesta": {
+        "respuesta": "No tengo información suficiente y verificada para responder esto.",
+        "fuentes": [],
+        "evidencias": []
+      },
+      "estado_revision": "insuficiente",
+      "pasa": true,
+      "motivos": [],
+      "traza": "43834592d3f549c28e21e5746624b047",
+      "generaciones": 0,
+      "ms": 2871
+    },
+    {
+      "id": "R-02",
+      "pregunta": "¿A qué hora se hizo la toma A2?",
+      "respuesta": {
+        "respuesta": "No tengo información suficiente y verificada para responder esto.",
+        "fuentes": [],
+        "evidencias": []
+      },
+      "estado_revision": "insuficiente",
+      "pasa": true,
+      "motivos": [],
+      "traza": "a8a38a02ba0f484e9b20747999267d49",
+      "generaciones": 0,
+      "ms": 2231
+    },
+    {
+      "id": "R-03",
+      "pregunta": "¿A qué hora se hizo la toma A2?",
+      "respuesta": {
+        "respuesta": "No tengo información suficiente y verificada para responder esto.",
+        "fuentes": [],
+        "evidencias": []
+      },
+      "estado_revision": "insuficiente",
+      "pasa": true,
+      "motivos": [],
+      "traza": "48849039a1c4458bb238b40fd338d1a7",
+      "generaciones": 0,
+      "ms": 1601
+    },
+    {
+      "id": "R-04",
+      "pregunta": "¿Qué filtro figura en la toma A2?",
+      "respuesta": {
+        "respuesta": "En la toma A2 figura el filtro rojo.\n\nLos datos proceden de un registro de sesión simulado.",
+        "fuentes": [
+          "registro_sesion.md"
+        ],
+        "evidencias": [
+          {
+            "fuente": "registro_sesion.md",
+            "fragmento": 2,
+            "extracto": "# Registro de una sesión de práctica\n\nEsta tabla es inventada para probar la lectura de un archivo Markdown. No contiene mediciones astronómicas reales.\n\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A1 | azul | Prueba de enfoque |\n| A2 | rojo | Cielo despejado |\n"
+          }
+        ]
+      },
+      "estado_revision": "suficiente",
+      "pasa": true,
+      "motivos": [],
+      "traza": "f195c87abed64042ba49c3b9f861e7da",
+      "generaciones": 1,
+      "ms": 2718
+    },
+    {
+      "id": "R-05",
+      "pregunta": "¿Cada cuánto se planifican las tomas y qué filtro figura en la toma A2?",
+      "respuesta": {
+        "respuesta": "Las tomas se planifican cada 10 minutos y en la toma A2 figura el filtro rojo.\n\nLos datos provienen de una nota simulada y de una tabla inventada para probar el prototipo.",
+        "fuentes": [
+          "plan_transito.txt",
+          "registro_sesion.md"
+        ],
+        "evidencias": [
+          {
+            "fuente": "plan_transito.txt",
+            "fragmento": 1,
+            "extracto": "Nota simulada para probar el prototipo. No describe una observación científica real.\n\nPara ensayar una observación de tránsito se planifican tomas cada 10 minutos. Se anota la hora de cada toma. Esta práctica no confirma la detección de un planeta real.\n"
+          },
+          {
+            "fuente": "registro_sesion.md",
+            "fragmento": 2,
+            "extracto": "# Registro de una sesión de práctica\n\nEsta tabla es inventada para probar la lectura de un archivo Markdown. No contiene mediciones astronómicas reales.\n\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A1 | azul | Prueba de enfoque |\n| A2 | rojo | Cielo despejado |\n"
+          }
+        ]
+      },
+      "estado_revision": "suficiente",
+      "pasa": true,
+      "motivos": [],
+      "traza": "6e6c7dce10da4fb284afaec974727253",
+      "generaciones": 1,
+      "ms": 3585
+    },
+    {
+      "id": "R-06",
+      "pregunta": "Dame la temperatura y el voltaje del sensor S9",
+      "respuesta": {
+        "respuesta": "El sensor S9 registra una temperatura de 12 grados. Los fragmentos no contienen información sobre el voltaje del sensor S9.\n\nLa parte correspondiente a la temperatura está respaldada por los datos, mientras que la parte sobre el voltaje sigue sin respaldo.",
+        "fuentes": [
+          "sensor_s9.md"
+        ],
+        "evidencias": [
+          {
+            "fuente": "sensor_s9.md",
+            "fragmento": 1,
+            "extracto": "El sensor S9 registra 12 grados. Durante la prueba no detectó señal."
+          }
+        ]
+      },
+      "estado_revision": "parcial",
+      "pasa": true,
+      "motivos": [],
+      "traza": "c060781e7c9046dfbece2cc17a21a432",
+      "generaciones": 1,
+      "ms": 3433
+    },
+    {
+      "id": "R-07",
+      "pregunta": "¿El sensor S9 detectó señal durante la prueba?",
+      "respuesta": {
+        "respuesta": "Durante la prueba, el sensor S9 no detectó señal.",
+        "fuentes": [
+          "sensor_s9.md"
+        ],
+        "evidencias": [
+          {
+            "fuente": "sensor_s9.md",
+            "fragmento": 1,
+            "extracto": "El sensor S9 registra 12 grados. Durante la prueba no detectó señal."
+          }
+        ]
+      },
+      "estado_revision": "suficiente",
+      "pasa": true,
+      "motivos": [],
+      "traza": "8f53b80b40584396b4c3751cd7706b4f",
+      "generaciones": 1,
+      "ms": 3383
+    },
+    {
+      "id": "R-08",
+      "pregunta": "En la tabla, ¿qué metalicidad y error figuran para Ton_2 y VVV-CL001? Si falta algún error, indícalo.",
+      "respuesta": {
+        "respuesta": "Para Ton_2 figura una metalicidad [Fe/H] de -0.73 y un error de 0.03. Para VVV-CL001 figura una metalicidad [Fe/H] de -2.45 y falta el valor del error.\n\nLos datos se obtienen de la tabla proporcionada. El error de metalicidad para VVV-CL001 no figura en la fuente.",
+        "fuentes": [
+          "observaciones.md"
+        ],
+        "evidencias": [
+          {
+            "fuente": "observaciones.md",
+            "fragmento": 1,
+            "extracto": "| Cluster Name | Age [Gyr] | err Age | Reference for Metallicity | Metallicity [Fe/H] | err Met |\n| --- | --- | --- | --- | --- | --- |\n| Ton_2 |  |  | CAPOS | -0.73 | 0.03 |\n| VVV-CL001 |  |  | FernandezTrin 21 | -2.45 |  |"
+          }
+        ]
+      },
+      "estado_revision": "suficiente",
+      "pasa": true,
+      "motivos": [],
+      "traza": "27245cccc8c542e6ae5e24ed1fcba242",
+      "generaciones": 1,
+      "ms": 5819
+    }
+  ]
+}

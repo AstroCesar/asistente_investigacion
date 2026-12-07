@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1720" height="1150" viewBox="0 0 1720 1150" role="img" aria-labelledby="titulo descripcion">
+<title id="titulo">Arquitectura del asistente de investigación con RAG integrado</title>
+<desc id="descripcion">La carga valida TXT o Markdown, prepara estructura y embeddings y conserva el catálogo en un volumen. La consulta interpreta la pregunta, consulta ese catálogo y prepara una respuesta local o con Gemini, con fuentes y extractos. La flecha entre las filas conecta el catálogo persistente con la consulta.</desc>
+<rect x="0" y="0" width="1720" height="1150" fill="#f4f1e6" stroke="none" stroke-width="2"/>
+<rect x="40" y="22" width="1640" height="6" fill="#191c16" stroke="none" stroke-width="2"/>
+<text x="40" y="45.0" dominant-baseline="text-before-edge" font-family="Impact, sans-serif" font-size="68" font-weight="400" fill="#191c16">Arquitectura del asistente</text>
+<text x="42" y="134.0" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#191c16">Fuentes propias, preguntas naturales y evidencia para revisar las respuestas</text>
+<text x="40" y="185.0" dominant-baseline="text-before-edge" font-family="Impact, sans-serif" font-size="66" font-weight="400" fill="#191c16">01</text>
+<text x="150" y="196.0" dominant-baseline="text-before-edge" font-family="Impact, sans-serif" font-size="42" font-weight="400" fill="#191c16">CARGA</text>
+<text x="920" y="214.0" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#191c16">Archivos preparados por la persona · sin conversión de PDF</text>
+<polyline points="40,260 1680,260" fill="none" stroke="#191c16" stroke-width="2" stroke-linejoin="miter"/>
+<rect x="40" y="280" width="350" height="210" fill="#fffdf5" stroke="#191c16" stroke-width="2"/>
+<polyline points="334,304 353,304 365,316 365,343 334,343 334,304" fill="none" stroke="#191c16" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="353,304 353,316 365,316" fill="none" stroke="#191c16" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="341,324 357,324" fill="none" stroke="#191c16" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="341,331 357,331" fill="none" stroke="#191c16" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="341,338 357,338" fill="none" stroke="#191c16" stroke-width="2.4" stroke-linejoin="miter"/>
+<text x="60" y="304" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#191c16">Fuentes</text>
+<text x="60" y="335" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#191c16">preparadas</text>
+<text x="60" y="387" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#191c16">TXT o Markdown · UTF-8</text>
+<text x="60" y="419" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#191c16">Un artículo por archivo</text>
+<text x="60" y="451" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#191c16">Tablas con leyenda</text>
+<rect x="470" y="280" width="350" height="210" fill="#191c16" stroke="#191c16" stroke-width="2"/>
+<rect x="764" y="304" width="34" height="29" fill="none" stroke="#e0f542" stroke-width="2.4"/>
+<polyline points="764,312 798,312" fill="none" stroke="#e0f542" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="776,318 771,323 776,328" fill="none" stroke="#e0f542" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="786,318 791,323 786,328" fill="none" stroke="#e0f542" stroke-width="2.4" stroke-linejoin="miter"/>
+<text x="490" y="304" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#fffdf5">Recepción</text>
+<text x="490" y="335" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#fffdf5">y validación</text>
+<text x="490" y="387" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#fffdf5">POST /documentos</text>
+<text x="490" y="419" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#fffdf5">Valida texto y formato</text>
+<text x="490" y="451" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#fffdf5">API · puerto 8000</text>
+<rect x="900" y="280" width="350" height="210" fill="#fffdf5" stroke="#191c16" stroke-width="2"/>
+<polyline points="1194,309 1228,309" fill="none" stroke="#191c16" stroke-width="2.4" stroke-linejoin="miter"/>
+<rect x="1201" y="305" width="6" height="8" fill="#191c16" stroke="none" stroke-width="2"/>
+<polyline points="1194,321 1228,321" fill="none" stroke="#191c16" stroke-width="2.4" stroke-linejoin="miter"/>
+<rect x="1215" y="317" width="6" height="8" fill="#191c16" stroke="none" stroke-width="2"/>
+<polyline points="1194,333 1228,333" fill="none" stroke="#191c16" stroke-width="2.4" stroke-linejoin="miter"/>
+<rect x="1207" y="329" width="6" height="8" fill="#191c16" stroke="none" stroke-width="2"/>
+<text x="920" y="304" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#191c16">Preparar</text>
+<text x="920" y="335" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#191c16">e indexar</text>
+<text x="920" y="387" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#191c16">Estructura y fragmentos</text>
+<text x="920" y="419" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#191c16">Embeddings con Google</text>
+<text x="920" y="451" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#191c16">Versión de cada archivo</text>
+<rect x="1330" y="280" width="350" height="210" fill="#e0f542" stroke="#191c16" stroke-width="2"/>
+<ellipse cx="1641.5" cy="310.0" rx="17.5" ry="6.0" fill="none" stroke="#191c16" stroke-width="2.4"/>
+<polyline points="1624,310 1624,335" fill="none" stroke="#191c16" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="1659,310 1659,335" fill="none" stroke="#191c16" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="1624,322 1632,326 1651,326 1659,322" fill="none" stroke="#191c16" stroke-width="2.2" stroke-linejoin="miter"/>
+<polyline points="1624,329 1632,333 1651,333 1659,329" fill="none" stroke="#191c16" stroke-width="2.2" stroke-linejoin="miter"/>
+<text x="1350" y="304" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#191c16">Catálogo</text>
+<text x="1350" y="335" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#191c16">persistente</text>
+<text x="1350" y="387" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#191c16">Chroma + estructura</text>
+<text x="1350" y="419" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#191c16">Catálogo identificado</text>
+<text x="1350" y="451" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#191c16">Volumen persistente</text>
+<polyline points="390,385 458,385" fill="none" stroke="#191c16" stroke-width="3.5" stroke-linejoin="miter"/>
+<polygon points="458,385 446,378 446,392" fill="#191c16" stroke="none" stroke-width="0" stroke-linejoin="miter"/>
+<polyline points="820,385 888,385" fill="none" stroke="#191c16" stroke-width="3.5" stroke-linejoin="miter"/>
+<polygon points="888,385 876,378 876,392" fill="#191c16" stroke="none" stroke-width="0" stroke-linejoin="miter"/>
+<polyline points="1250,385 1318,385" fill="none" stroke="#191c16" stroke-width="3.5" stroke-linejoin="miter"/>
+<polygon points="1318,385 1306,378 1306,392" fill="#191c16" stroke="none" stroke-width="0" stroke-linejoin="miter"/>
+<polyline points="1505,490 1505,540 860,540 860,713" fill="none" stroke="#191c16" stroke-width="3.5" stroke-linejoin="miter"/>
+<polygon points="860,713 853,701 867,701" fill="#191c16" stroke="none" stroke-width="0" stroke-linejoin="miter"/>
+<text x="1030" y="508.0" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#191c16">Fuentes del catálogo activo</text>
+<text x="40" y="573.0" dominant-baseline="text-before-edge" font-family="Impact, sans-serif" font-size="66" font-weight="400" fill="#191c16">02</text>
+<text x="150" y="584.0" dominant-baseline="text-before-edge" font-family="Impact, sans-serif" font-size="42" font-weight="400" fill="#191c16">CONSULTA</text>
+<text x="150" y="642.0" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#191c16">El plan decide qué información consultar y cómo responder.</text>
+<polyline points="40,684 815,684" fill="none" stroke="#191c16" stroke-width="2" stroke-linejoin="miter"/>
+<polyline points="905,684 1680,684" fill="none" stroke="#191c16" stroke-width="2" stroke-linejoin="miter"/>
+<rect x="40" y="720" width="280" height="220" fill="#fffdf5" stroke="#191c16" stroke-width="2"/>
+<polyline points="264,744 283,744 295,756 295,783 264,783 264,744" fill="none" stroke="#191c16" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="283,744 283,756 295,756" fill="none" stroke="#191c16" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="271,764 287,764" fill="none" stroke="#191c16" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="271,771 287,771" fill="none" stroke="#191c16" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="271,778 287,778" fill="none" stroke="#191c16" stroke-width="2.4" stroke-linejoin="miter"/>
+<text x="60" y="744" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#191c16">Pregunta</text>
+<text x="60" y="775" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#191c16">natural</text>
+<text x="60" y="827" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#191c16">Interfaz web · 8080</text>
+<text x="60" y="859" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#191c16">Pregunta del estudio</text>
+<text x="60" y="891" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#191c16">en tus propias palabras</text>
+<rect x="380" y="720" width="280" height="220" fill="#191c16" stroke="#191c16" stroke-width="2"/>
+<rect x="604" y="744" width="34" height="29" fill="none" stroke="#e0f542" stroke-width="2.4"/>
+<polyline points="604,752 638,752" fill="none" stroke="#e0f542" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="616,758 611,763 616,768" fill="none" stroke="#e0f542" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="626,758 631,763 626,768" fill="none" stroke="#e0f542" stroke-width="2.4" stroke-linejoin="miter"/>
+<text x="400" y="744" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#fffdf5">API y plan</text>
+<text x="400" y="775" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#fffdf5">de búsqueda</text>
+<text x="400" y="827" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#fffdf5">POST /consultas</text>
+<text x="400" y="859" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#fffdf5">Valida la entrada</text>
+<text x="400" y="891" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#fffdf5">Gemini interpreta</text>
+<rect x="720" y="720" width="280" height="220" fill="#e0f542" stroke="#191c16" stroke-width="2"/>
+<ellipse cx="956.5" cy="756.5" rx="12.5" ry="12.5" fill="none" stroke="#191c16" stroke-width="2.6"/>
+<polyline points="965,765 979,779" fill="none" stroke="#191c16" stroke-width="3" stroke-linejoin="miter"/>
+<text x="740" y="744" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#191c16">Consultar el</text>
+<text x="740" y="775" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#191c16">catálogo</text>
+<text x="740" y="827" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#191c16">Datos o pasajes</text>
+<text x="740" y="859" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#191c16">Tablas y secciones</text>
+<text x="740" y="891" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#191c16">Vectores + palabras</text>
+<rect x="1060" y="720" width="280" height="220" fill="#fffdf5" stroke="#191c16" stroke-width="2"/>
+<polyline points="1284,749 1318,749" fill="none" stroke="#191c16" stroke-width="2.4" stroke-linejoin="miter"/>
+<rect x="1291" y="745" width="6" height="8" fill="#191c16" stroke="none" stroke-width="2"/>
+<polyline points="1284,761 1318,761" fill="none" stroke="#191c16" stroke-width="2.4" stroke-linejoin="miter"/>
+<rect x="1305" y="757" width="6" height="8" fill="#191c16" stroke="none" stroke-width="2"/>
+<polyline points="1284,773 1318,773" fill="none" stroke="#191c16" stroke-width="2.4" stroke-linejoin="miter"/>
+<rect x="1297" y="769" width="6" height="8" fill="#191c16" stroke="none" stroke-width="2"/>
+<text x="1080" y="744" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#191c16">Preparar la</text>
+<text x="1080" y="775" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#191c16">respuesta</text>
+<text x="1080" y="827" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#191c16">Revisión de evidencia</text>
+<text x="1080" y="859" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#191c16">Texto con Gemini</text>
+<text x="1080" y="891" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#191c16">Conteos locales</text>
+<rect x="1400" y="720" width="280" height="220" fill="#191c16" stroke="#191c16" stroke-width="2"/>
+<polyline points="1624,744 1659,744 1659,771 1639,771 1630,779 1630,771 1624,771 1624,744" fill="none" stroke="#e0f542" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="1631,753 1651,753" fill="none" stroke="#e0f542" stroke-width="2.2" stroke-linejoin="miter"/>
+<polyline points="1631,761 1648,761" fill="none" stroke="#e0f542" stroke-width="2.2" stroke-linejoin="miter"/>
+<text x="1420" y="744" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#fffdf5">Respuesta y</text>
+<text x="1420" y="775" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#fffdf5">evidencia</text>
+<text x="1420" y="827" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#fffdf5">Texto y fuentes</text>
+<text x="1420" y="859" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#fffdf5">Extractos para revisar</text>
+<text x="1420" y="891" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#fffdf5">Abstención o error</text>
+<polyline points="320,830 368,830" fill="none" stroke="#191c16" stroke-width="3.5" stroke-linejoin="miter"/>
+<polygon points="368,830 356,823 356,837" fill="#191c16" stroke="none" stroke-width="0" stroke-linejoin="miter"/>
+<polyline points="660,830 708,830" fill="none" stroke="#191c16" stroke-width="3.5" stroke-linejoin="miter"/>
+<polygon points="708,830 696,823 696,837" fill="#191c16" stroke="none" stroke-width="0" stroke-linejoin="miter"/>
+<polyline points="1000,830 1048,830" fill="none" stroke="#191c16" stroke-width="3.5" stroke-linejoin="miter"/>
+<polygon points="1048,830 1036,823 1036,837" fill="#191c16" stroke="none" stroke-width="0" stroke-linejoin="miter"/>
+<polyline points="1340,830 1388,830" fill="none" stroke="#191c16" stroke-width="3.5" stroke-linejoin="miter"/>
+<polygon points="1388,830 1376,823 1376,837" fill="#191c16" stroke="none" stroke-width="0" stroke-linejoin="miter"/>
+<text x="40" y="974.0" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#191c16">La carga actualiza el catálogo. Cada consulta usa su colección activa.</text>
+<text x="40" y="1014.0" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#191c16">Conserva el nombre y el volumen para volver a abrirlo. Los límites observados se detallan en el README.</text>
+<rect x="40" y="1070" width="1640" height="50" fill="#191c16" stroke="none" stroke-width="2"/>
+<text x="60" y="1084.0" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#fffdf5">Servicios propios: interfaz + API   ·   Google: embeddings y modelo   ·   Chroma: almacenamiento persistente</text>
+</svg>
