@@ -23,6 +23,8 @@ def compose(*argumentos: str, archivos_extra: tuple[Path, ...] = ()) -> tuple[in
     # La prueba usa la plantilla vacía. Una clave del equipo no pasa al contenedor.
     entorno = os.environ.copy()
     entorno["API_KEY"] = ""
+    entorno["MODELO"] = "simulado"
+    entorno["PERMITIR_RESPALDO"] = "0"
     entorno["ENTORNO"] = "desarrollo"
     for nombre in ("COMPOSE_FILE", "COMPOSE_PROJECT_NAME", "COMPOSE_ENV_FILES"):
         entorno.pop(nombre, None)

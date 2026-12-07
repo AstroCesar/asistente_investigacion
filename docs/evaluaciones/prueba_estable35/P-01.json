@@ -1,0 +1,118 @@
+{
+  "caso": "P-01",
+  "pregunta": "En los trabajos cargados de Tonantzintla 2 (2022) y VVV-CL001 (Haro Moya, 2026), ¿se obtuvo la metalicidad con la misma técnica? Compara sus resultados e incertidumbres y explica qué método usó cada uno.",
+  "fecha_utc": "2026-12-06T22:41:33.659276+00:00",
+  "http": 200,
+  "respuesta_api": {
+    "evidencias": [
+      {
+        "fuente": "fernandez_trincado_2022_tonantzintla_2.md",
+        "fragmento": 1,
+        "extracto": "We have performed the first detailed spectral analysis of red giant members of the relatively high-metallicity globular cluster (GC) Tononzintla 2 (Ton 2) using high-resolution near-infrared spectra collected with the Apache Point Observatory Galactic Evolution Experiment II survey (APOGEE-2), obtained as part of the bulge Cluster APOgee Survey. We investigate chemical abundances for a variety of species including the light-, odd-Z, $\\alpha$-, Fe-peak, and neutron-capture elements from high S/N spectra of seven giant members. The derived mean cluster metallicity is \\[Fe/H\\]$=-0.70\\pm 0.05$, with no evidence for an intrinsic metallicity spread. Ton 2 exhibits a typical $\\alpha$-enrichment that follows the trend for high-metallicity Galactic GCs, similar to that seen in 47 Tucanae and NGC 6380. We find a significant nitrogen spread ($>0.87$ dex), and a large fraction of nitrogen-enriched stars that populate the cluster. Given the relatively high-metallicity of Ton 2, these nitrogen-enriched stars are well above the typical Galactic levels, indicating the prevalence of the multiple-population phenomenon in this cluster which also contains several stars with typical low, first-generation N abundances. We also identify the presence of \\[Ce/Fe\\] abundance spread in Ton 2, which is correlated with the nitrogen enhancement, indicating that the s-process enrichment in this cluster has been produced likely by relatively low-mass Asymptotic Giant Branch stars. Furthermore, we find a mean radial velocity of the cluster, $-178.6\\pm 0.86$ km s<sup>-1</sup> with a small velocity dispersion, 2.99$\\pm$0.61 km s<sup>-1</sup>, which is typical of a GC. We also find a prograde bulge-like orbit for Ton 2 that appears to be radial and highly eccentric. Finally, the considerably nitrogen-enhanced population observed in Ton 2, combined with its dynamical properties, makes this object a potential progenitor for the nitrogen-enriched field stars identified so far toward the bulge region at similar metallicity.",
+        "secciones": [
+          {
+            "id": "s4",
+            "titulo": "Abstract",
+            "linea_inicio": 58,
+            "linea_fin": 61
+          }
+        ],
+        "version_documento": "dfa4df3917ef36902ec38635ef41a07e31b17df94eff3c973f2575df36b1abf1"
+      },
+      {
+        "fuente": "haro_moya_2026_vvv_cl001.md",
+        "fragmento": 2,
+        "extracto": "Context. The characterization of Globular Clusters (GCs) in the Galactic bulge is a challenging task due to high extinction and severe stellar crowding. VVV-CL001 is a poorly studied GC located in the inner bulge, known for its extremely old age, extreme velocity, and low metallicity. Given its unique properties, a detailed study of this cluster can provide valuable insights into the early chemical and dynamical evolution of the Milky Way (MW).\n\nAims. This study aims to derive the fundamental parameters of VVV-CL001 including metallicity, heliocentric velocity, proper motions, structural properties, orbit, and age in order to improve its origin and role in order to improve our understanding of its origin and role in the early evolution of the Milky Way.\n\nMethods. We combined spectroscopic, astrometric, and photometric data to characterize VVV-CL001. Metallicity and radial velocity were determined from medium-resolution spectra obtained with FORS2 at the Very Large Telescope. Proper motions were derived using Gaia DR3 data. Near-infrared photometry from the FourStar instrument on Magellan was used to refine the cluster’s position, construct a radial density profile, and estimate its age, distance, and reddening.\n\nResults. Our results confirm that VVV-CL001 is an old ($12.1^{+1.0}_{-1.2}$ Gyr), metal-poor (\\[Fe/H\\] $=-2.25\\pm 0.05$ dex) globular cluster located at a heliocentric position of d${}_{\\odot}=7.1^{+1.3}_{-1.1}$ kpc, with a reddening of E($J-K_{\\mathrm{s}}$) $=1.40^{+0.01}_{-0.02}$. Its mean proper motions are $\\mu_{\\alpha}^{*}=-3.68\\pm 0.09$ mas yr<sup>-1</sup> and $\\mu_{\\delta}=-1.76\\pm 0.10$ mas yr<sup>-1</sup>, and it exhibits a radial velocity of $-334\\pm 4$ km s<sup>-1</sup>. The cluster follows a retrograde-prograde, eccentric ($e=0.76^{+0.10}_{-0.14}$) orbit, confined within the Galactic plane ($|Z|_{\\rm max}=1.0^{+0.45}_{-0.32}$ kpc) and inside the bar’s radius of influence ($R<5$ kpc), with a pericenter of $r_{\\rm peri}=0.6^{+0.3}_{-0.2}$ kpc and an apocenter of $r_{\\rm apo}=4.5^{+2.5}_{-1.2}$ kpc.\n\nConclusions. These orbital properties, combined with its ancient age and low metallicity, strongly support an in-situ origin for VVV-CL001 and likely member of the disk GC system that was captured by the potential of the bar during its formation. Thus, VVV-CL001 emerges as a fossil remnant of the earliest phases of Galactic assembly and a valuable tracer of the population that contributed to the formation of the inner thick disk and bulge, and part of the main progenitor of the MW - the inner disk and bulge. Our data distinguish it as the main progenitor most metal-poor in-situ GC known. Our study highlights the relevance of detailed chemo-dynamical analyses in unveiling the origin of GBs in the inner Galaxy.",
+        "secciones": [
+          {
+            "id": "s4",
+            "titulo": "Abstract",
+            "linea_inicio": 64,
+            "linea_fin": 75
+          }
+        ],
+        "version_documento": "26edff534ac4b99bad506dd8cbe025158a39654babbba46320b0f6ac6bc34f59"
+      },
+      {
+        "fuente": "fernandez_trincado_2022_tonantzintla_2.md",
+        "fragmento": 3,
+        "extracto": "elements: Fe and Ni\n\nWe measure a mean metallicity of $\\langle$\\[Fe/H\\]$\\rangle=-0.70\\pm 0.05$($1\\sigma$) $\\pm$ 0.03(${\\rm std}/\\sqrt{\\rm N}$), with a dispersion of 0.07 $\\pm$ 0.02(${\\rm std}/\\sqrt{\\rm 2\\times N}$) dex.\n\nTable [2](https://arxiv.org/html/2110.10700v1#S7.T2) lists a large total \\[Fe/H\\] range (0.22 dex) for Ton 2, which is mainly produced by the high metallicity ($-0.55$) of the star 2M17360837$-$3833312 (hereafter cluster outlier), whose deviation from the mean is on the order of the typical internal errors ($\\sigma_{\\rm[FeI/H]^{*}}\\sim 0.11$ – $0.21$). Finally, the \\[Fe/H\\] abundance ratios listed in Table [2](https://arxiv.org/html/2110.10700v1#S7.T2) show that the observed dispersion agrees well with the measurement errors, so we find no evidence for a statistically significant metallicity spread. Our \\[Fe/H\\] is slightly more metal poor than the \\[Fe/H\\]$\\approx-0.6$ estimated by [Côté (1999)](https://arxiv.org/html/2110.10700v1#bib.bib18), and significantly more metal poor than the tabulated by [Vásquez et al. (2018)](https://arxiv.org/html/2110.10700v1#bib.bib97) from the CaT reduced equivalent width, \\[Fe/H\\]${}_{\\rm S12}=-0.26$. Our \\[Fe/H\\] is also slightly more metal rich than the value tabulated by [Dias et al. (2016)](https://arxiv.org/html/2110.10700v1#bib.bib21), \\[Fe/H\\]$=-0.73\\pm 0.13$, which originates from the CMD-based \\[Fe/H\\] determination of [Bica et al. (1996)](https://arxiv.org/html/2110.10700v1#bib.bib7), and is in reasonable agreement with the value reported in ([Harris, 1996](https://arxiv.org/html/2110.10700v1#bib.bib48)), \\[Fe/H\n\nof [Bica et al. (1996)](https://arxiv.org/html/2110.10700v1#bib.bib7), and is in reasonable agreement with the value reported in ([Harris, 1996](https://arxiv.org/html/2110.10700v1#bib.bib48)), \\[Fe/H\\]$=-0.7$. As our \\[Fe/H\\] determination was estimated directly from Fe I atomic lines and high-resolution spectra, this is likely more precise than the literature estimations.\n\nThe relatively high metallicity we derive makes Ton 2 an interesting object, as GCs at comparable metallicity have been poorly studied within a $\\sim$4 kpc Galactocentric radius. There are a handful of them with a lack of detailed chemical information (Terzan 2, Terzan 3, NGC 6637)–([Harris, 1996](https://arxiv.org/html/2110.10700v1#bib.bib48); [Baumgardt & Hilker, 2018](https://arxiv.org/html/2110.10700v1#bib.bib3)), with the exception of a few chemical species examined in Terzan 2 ([Geisler et al., 2021](https://arxiv.org/html/2110.10700v1#bib.bib42)). For this reason, in Figure [4](https://arxiv.org/html/2110.10700v1#S4.F4) we compare our chemical makeup of Ton 2 to that of 47 Tucanae, taken from [Mészáros et al. (2020)](https://arxiv.org/html/2110.10700v1#bib.bib68) and NGC 6380 recently examined with APOGEE-2S data by [Fernández-Trincado et al. (2021a)](https://arxiv.org/html/2110.10700v1#bib.bib23), both clusters with a similar metallicity as Ton 2. Thus, Ton 2 complements this lack of information within a few kpc from the Galactic center.\n\nRegarding the other iron-peak elements we examined, nickel (Ni) is on average slightly super-solar ($\\langle$\\[Ni/Fe\\]$\\rangle=+0.07\\pm 0.05$) with a very smal",
+        "secciones": [
+          {
+            "id": "s13",
+            "titulo": "7.1 The iron-peak elements: Fe and Ni",
+            "ruta": [
+              "Documento",
+              "CAPOS: The bulge Cluster APOgee Survey III. Spectroscopic Tomography of Tonantzintla 2",
+              "7 Elemental abundances",
+              "7.1 The iron-peak elements: Fe and Ni"
+            ],
+            "tipo": "otra",
+            "linea_inicio": 193,
+            "linea_fin": 204
+          }
+        ],
+        "version_documento": "dfa4df3917ef36902ec38635ef41a07e31b17df94eff3c973f2575df36b1abf1"
+      },
+      {
+        "fuente": "fernandez_trincado_2022_tonantzintla_2.md",
+        "fragmento": 5,
+        "extracto": "Note: Differential reddening-corrected photometric, kinematic, and astrometric properties for members of Ton 2 are listed.\n\n<span id=\"S6\"></span>\n\n## 6 Atmospheric parameters\n\nWe made use of the Brussels Automatic Stellar Parameter (BACCHUS) code ([Masseron et al., 2016](https://arxiv.org/html/2110.10700v1#bib.bib65)) to derive the metallicity, broadening parameters, and \\[X/Fe\\] abundance ratios for Ton 2 stars by adopting the same technique as described in [Fernández-Trincado et al. (2019d)](https://arxiv.org/html/2110.10700v1#bib.bib37); [Fernández-Trincado et al. (2020e)](https://arxiv.org/html/2110.10700v1#bib.bib33); [Fernández-Trincado et al. (2021b)](https://arxiv.org/html/2110.10700v1#bib.bib26); [Fernández-Trincado et al. (2021c)](https://arxiv.org/html/2110.10700v1#bib.bib27); [Fernández-Trincado et al. (2021d)](https://arxiv.org/html/2110.10700v1#bib.bib34) and [Romero-Colmenares et al. (2021)](https://arxiv.org/html/2110.10700v1#bib.bib82). Table [2](https://arxiv.org/html/2110.10700v1#S7.T2) lists the elemental abundances for the targets analyzed in this work.\n\nWe also applied a simple approach of fixing T<sub>eff</sub> and $\\log$ g to values determined independently of spectroscopy, in order to minimize a number of caveats present in ASPCAP/APOGEE-2 abundances for GCs ([Masseron et al., 2019](https://arxiv.org/html/2110.10700v1#bib.bib64); [Mészáros et al., 2020](https://arxiv.org/html/2110.10700v1#bib.bib68); [Mészáros et al., 2021](https://arxiv.org/html/2110.10700v1#bib.bib67); [Fernández-Trincado et al., 2019d](https://arxiv.org/html/2110.10700v1#bib.bib3\n\n(https://arxiv.org/html/2110.10700v1#bib.bib68); [Mészáros et al., 2021](https://arxiv.org/html/2110.10700v1#bib.bib67); [Fernández-Trincado et al., 2019d](https://arxiv.org/html/2110.10700v1#bib.bib37); [Fernández-Trincado et al., 2020e](https://arxiv.org/html/2110.10700v1#bib.bib33); [Fernández-Trincado et al., 2020b](https://arxiv.org/html/2110.10700v1#bib.bib25); [Fernández-Trincado et al., 2021b](https://arxiv.org/html/2110.10700v1#bib.bib26); [Fernández-Trincado et al., 2021c](https://arxiv.org/html/2110.10700v1#bib.bib27); [Fernández-Trincado et al., 2021d](https://arxiv.org/html/2110.10700v1#bib.bib34); [Romero-Colmenares et al., 2021](https://arxiv.org/html/2110.10700v1#bib.bib82), see, e.g.,).\n\nIn order to obtain T<sub>eff</sub> and $\\log$ g from photometry, we first derived the differential-reddening corrected CMD of Figure [2](https://arxiv.org/html/2110.10700v1#S1.F2). We then horizontally projected the position of each observed star until it intersected the isochrone and assumed $T_{\\rm eff}$ and $\\log$ g to be the temperature and gravity of the point of the isochrones that have the same G and/or K<sub>s</sub> magnitude as the star. We underline the fact that, for highly reddened objects like Ton 2, the interstellar absorption correction depends on the spectral energy distribution of the star, i.e., on its temperature. For this reason, we applied a temperature-dependent absortion correction to the isochrone. Without this, it is not possible to obtain a proper fit of the RGB, especially of the upper and cooler part. The adopted atmospheric parameters are listed",
+        "secciones": [
+          {
+            "id": "s10",
+            "titulo": "5 Kinematic and astrometric properties of Ton 2",
+            "ruta": [
+              "Documento",
+              "CAPOS: The bulge Cluster APOgee Survey III. Spectroscopic Tomography of Tonantzintla 2",
+              "5 Kinematic and astrometric properties of Ton 2"
+            ],
+            "tipo": "otra",
+            "linea_inicio": 122,
+            "linea_fin": 170
+          },
+          {
+            "id": "s11",
+            "titulo": "6 Atmospheric parameters",
+            "ruta": [
+              "Documento",
+              "CAPOS: The bulge Cluster APOgee Survey III. Spectroscopic Tomography of Tonantzintla 2",
+              "6 Atmospheric parameters"
+            ],
+            "tipo": "otra",
+            "linea_inicio": 171,
+            "linea_fin": 184
+          }
+        ],
+        "version_documento": "dfa4df3917ef36902ec38635ef41a07e31b17df94eff3c973f2575df36b1abf1"
+      },
+      {
+        "fuente": "haro_moya_2026_vvv_cl001.md",
+        "fragmento": 8,
+        "extracto": "61v1#bib.bib2)) and the bandpasses from [Vásquez et al. (2015)](https://arxiv.org/html/2511.13161v1#bib.bib4) to measure the equivalent widths (EW) of the CaT lines on the normalized spectra. The estimated errors in the EW measurements are between $\\sim$ 0.1 $-$ 0.5 Å. As described in the next section, we followed the idea of [36](https://arxiv.org/html/2511.13161v1#bib.bib24) and calculated the cluster metallicity using three different calibrations: [Vásquez et al. (2015)](https://arxiv.org/html/2511.13161v1#bib.bib4), [Vásquez et al. (2018)](https://arxiv.org/html/2511.13161v1#bib.bib25) and [Dias and Parisi (2020)](https://arxiv.org/html/2511.13161v1#bib.bib12), hereafter V15, V18 and DP20, respectively. The sum of the EW of the CaT lines ($\\Sigma$EW) correlates with the metallicity of the clusters ([Armandroff and Zinn, 1988](https://arxiv.org/html/2511.13161v1#bib.bib5)), therefore the construction of this index is an important step. [84](https://arxiv.org/html/2511.13161v1#bib.bib4) and [83](https://arxiv.org/html/2511.13161v1#bib.bib25) are on the same scale as [Saviane et al. (2012)](https://arxiv.org/html/2511.13161v1#bib.bib8) and use only the two strongest CaT lines to calculate the $\\Sigma$EW. In the case of [26](https://arxiv.org/html/2511.13161v1#bib.bib12), all three CaT lines are used. The $\\Sigma$EW from [26](https://arxiv.org/html/2511.13161v1#bib.bib12) are based on the EWs measurements from [Parisi et al. (2009)](https://arxiv.org/html/2511.13161v1#bib.bib3); [Parisi et al. (2015)](https://arxiv.org/html/2511.13161v1#bib.bib1) so they are on the scale of\n\nased on the EWs measurements from [Parisi et al. (2009)](https://arxiv.org/html/2511.13161v1#bib.bib3); [Parisi et al. (2015)](https://arxiv.org/html/2511.13161v1#bib.bib1) so they are on the scale of [Cole et al. (2004)](https://arxiv.org/html/2511.13161v1#bib.bib2). In order to be completely consistent with these three calibrations, we calculate the $\\Sigma$EW using both the two strongest lines as well as all three lines. [Saviane et al. (2012)](https://arxiv.org/html/2511.13161v1#bib.bib8), [84](https://arxiv.org/html/2511.13161v1#bib.bib4) and [83](https://arxiv.org/html/2511.13161v1#bib.bib25) showed that small differences exist between their EW measurements for the same spectrum even when the same pseudo-continuum and bandpass regions are adopted. Therefore, for the particular case of the calibration of [83](https://arxiv.org/html/2511.13161v1#bib.bib25) it is necessary to evaluate if such a difference is present between our EW measurements and those from [83](https://arxiv.org/html/2511.13161v1#bib.bib25). In [36](https://arxiv.org/html/2511.13161v1#bib.bib24) we used 119 spectra in 9 Bulge Globular Clusters (BGC) from [83](https://arxiv.org/html/2511.13161v1#bib.bib25) to perform this comparison. [36](https://arxiv.org/html/2511.13161v1#bib.bib24) found the following correlation between the sum of the EW of the two strongest CaT lines between [83](https://arxiv.org/html/2511.13161v1#bib.bib25) and our work (OW):\n\n$$\n\\sum{\\rm EW_{V18}}=0.95\\cdot\\sum{\\rm EW_{OW}}+0.06.\n$$\n\n (1)\n\n<span id=\"S3.SS1.p2.2\"></span>\n\nWe then corrected our $\\Sigma$EW from the two strongest li",
+        "secciones": [
+          {
+            "id": "s12",
+            "titulo": "3.1 Heliocentric radial velocity and equivalent width measurements",
+            "ruta": [
+              "Documento",
+              "Infrared photometry and Calcium triplet spectroscopy of the most metal-poor in-situ globular cluster VVV-CL001",
+              "3 CaT spectroscopy",
+              "3.1 Heliocentric radial velocity and equivalent width measurements"
+            ],
+            "tipo": "otra",
+            "linea_inicio": 148,
+            "linea_fin": 169
+          }
+        ],
+        "version_documento": "26edff534ac4b99bad506dd8cbe025158a39654babbba46320b0f6ac6bc34f59"
+      }
+    ],
+    "respuesta": "No, no se obtuvo la metalicidad con la misma técnica en ambos trabajos. En el trabajo de Tonantzintla 2 (Fernández-Trincado et al., 2022) se determinó la metalicidad directamente a partir de líneas atómicas de Fe I utilizando espectros de alta resolución en el infrarrojo cercano (APOGEE-2) y el código BACCHUS, obteniendo un valor medio de [Fe/H] = -0.70 ± 0.05 (1sigma) ± 0.03 (std/sqrt(N)). En cambio, en el trabajo de VVV-CL001 (Haro Moya et al., 2026) la metalicidad se calculó a partir de espectros de resolución media obtenidos con FORS2 en el VLT, midiendo la suma de la anchura equivalente (EW) de las líneas del triplete de calcio (CaT) y empleando tres calibraciones diferentes (Vásquez et al. 2015, Vásquez et al. 2018 y Dias y Parisi 2020). Los resultados y las incertidumbres específicos derivados por cada método para VVV-CL001 no figuran detalladamente en los fragmentos provistos, más allá de la mención general de que se trata de un cúmulo metal-pobre.\n\nLos textos de los trabajos analizan cúmulos distintos (Tonantzintla 2 y VVV-CL001) aplicando diferentes metodologías espectroscópicas e instrumentales para estimar la abundancia de hierro ([Fe/H]).",
+    "fuentes": [
+      "fernandez_trincado_2022_tonantzintla_2.md",
+      "haro_moya_2026_vvv_cl001.md"
+    ]
+  },
+  "duracion_ms": 6225
+}

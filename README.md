@@ -1,83 +1,150 @@
 # Asistente de investigación
 
-Este prototipo consulta un catálogo de artículos y tablas preparados en TXT o Markdown. Combina pasajes recuperados con datos estructurados del documento: secciones, bibliografía y tablas. Las respuestas conservan su fuente para poder revisarlas.
+Este prototipo permite consultar un conjunto propio de artículos y tablas, comparar resultados y volver al archivo que respalda una respuesta. Recibe fuentes preparadas en TXT o Markdown y conserva un catálogo persistente para seguir consultándolo después de cerrar la aplicación.
 
-Esta copia local añade el lector estructurado. El cierre B41 anterior se conserva sin cambios en `_cierre_b41_20261204_63e6070f`. Su [README](docs/historico/README_cierre_b41_validado.md) y su registro describen aquella versión; sus cifras no se atribuyen automáticamente a esta iteración.
+Está pensado para investigadores y estudiantes que trabajan con bibliografía acotada. El catálogo de ejemplo contiene tres artículos sobre cúmulos globulares y una tabla. Las respuestas incluyen fuentes y extractos para revisarlas: todavía pueden omitir datos o interpretar mal una conclusión, por lo que no sustituyen la lectura del trabajo original.
 
-## Qué cambia
+---
 
-Al cargar un archivo se identifica su estructura una vez y se conserva junto al índice, ligada a la versión activa. El planificador interpreta la pregunta y puede consultar metadatos, contar o listar entradas, leer secciones completas o reunir varias fuentes. Los conteos reconocidos se calculan localmente; el modelo no necesita contar fragmentos ni recibir toda la bibliografía para conocer su tamaño.
+## Arquitectura de la aplicación
 
-Los cambios y sus comprobaciones están en [la revisión de esta mejora](docs/mejora_estructura.md). Los tres artículos y la tabla se conservan en `datos/catalogo_ejemplo/`.
+| Pieza | Qué hace |
+|---|---|
+| Interfaz web | Recibe la pregunta y muestra la respuesta, sus fuentes y la evidencia. |
+| API con FastAPI | Recibe documentos, valida consultas y coordina el recorrido. |
+| Lector de documentos | Reconoce metadatos, secciones, bibliografía y tablas cuando su formato lo permite. |
+| Chroma | Conserva fragmentos y sus representaciones numéricas para buscar en el catálogo elegido. |
+| Gemini | Prepara la búsqueda y redacta la respuesta a partir de los pasajes recuperados. |
+
+**Carga:** archivo revisado → estructura y fragmentos → embeddings → catálogo persistente.
+
+**Consulta:** pregunta natural → plan de búsqueda → recuperación semántica y por palabras → respuesta con fuentes y extractos.
+
+Esta entrega usa `gemini-3.5-flash-lite`. Conserva la selección de evidencia por aspectos y las aclaraciones de la respuesta. La ampliación experimental de párrafos está desactivada. Los ensayos posteriores de respuesta por partes y citas por pasaje, y el selector experimental de modelos, quedan fuera de esta entrega.
+
+---
 
 ## Requisitos
 
-- Docker con Compose disponible: `docker compose version`.
-- Puertos 8092 y 8093 libres para esta copia. Las versiones anteriores usan otros puertos.
-- Una clave local de Gemini, conexión y cuota para generación y embeddings nuevos.
-- Para pruebas locales: Python y las dependencias de `requirements-dev.txt`.
+- Docker con Compose: comprueba `docker compose version`.
+- Puertos **8000** y **8080** libres. En PowerShell: `Get-NetTCPConnection -LocalPort 8000,8080 -State Listen -ErrorAction SilentlyContinue`.
+- Una clave de Gemini con conexión y cuota para generación y embeddings. El modo real requiere esa clave.
+- Para los verificadores locales: Python 3.11 o superior y `requirements-dev.txt`.
+
+Los comandos parten de la raíz del repositorio. Los ejemplos usan PowerShell; en Bash puedes copiar el ejemplo con `cp .env.example .env` y activar el entorno con `source .venv/bin/activate`.
 
 ## Configuración
 
-Si no tienes configuración, copia `.env.example` como `.env` con `Copy-Item .env.example .env`. Conserva un archivo existente. La clave no se añade a Git ni a la imagen.
+Si todavía no tienes `.env`, crea tu copia local:
 
-| Variable | Uso |
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+Completa la clave en tu equipo y conserva un `.env` existente. Obtén tu clave personal en [Google AI Studio](https://aistudio.google.com/apikey). No se incluye en Git ni en la imagen.
+
+| Variable | Qué significa |
 |---|---|
-| `API_KEY` | Secreto del proveedor, configurado solo en tu equipo. |
-| `MODEL_NAME` | Modelo que prepara la búsqueda y selecciona tablas; inicialmente `gemini-3.5-flash-lite`. También redacta cuando `MODEL_RESPUESTA` está vacío. |
-| `MODEL_RESPUESTA` | Opcional: cambia solo el modelo que redacta. Vacío conserva el comportamiento anterior. |
-| `MODELO` | Usa `real` para consultar este catálogo. `simulado` conserva las reglas de práctica anteriores. |
-| `PERMITIR_RESPALDO` | Mantener desactivado para esta prueba; el respaldo simulado no sustituye una consulta al catálogo. |
-| `ENTORNO` | Configuración de entorno, por defecto `desarrollo`. |
-| `RAG_CATALOGO` | Catálogo activo; esta copia utiliza `cumulos-prototipo` en su propio volumen. |
-| `RAG_COMPARACION_ASPECTOS` | `1` activa el ensayo de selección por aspectos; `0` conserva la selección anterior. No modifica los documentos ni los vectores. |
-| `RAG_CONTEXTO_PARRAFOS` | `1` prueba párrafos completos de la misma fuente y versión; por defecto `0`. La prueba con proveedor real sigue pendiente; no cambia los embeddings de documentos. |
-| `TRAZAS_HABILITADAS` | Esta composición usa `1` para guardar el diagnóstico local de cada consulta. |
-| `TRAZAS_DIRECTORIO` | `/datos_rag/trazas`, dentro del volumen; conserva los registros al apagar normalmente. |
+| `API_KEY` | Secreto del proveedor. Obligatorio en modo real; no lo escribas en respuestas, capturas o documentación. |
+| `MODEL_NAME` | Modelo de preparación de búsquedas y selección de tablas: `gemini-3.5-flash-lite`. |
+| `MODEL_RESPUESTA` | Modelo que redacta: `gemini-3.5-flash-lite` en esta entrega. |
+| `MODELO` | `real` conecta el catálogo a Gemini; `simulado` conserva las reglas de práctica del curso. |
+| `PERMITIR_RESPALDO` | `0` en esta entrega. `1` permite el sustituto de práctica si el cliente solicitado no puede iniciarse. No oculta errores posteriores del proveedor. |
+| `ENTORNO` | Configuración de entorno: `desarrollo` por omisión. |
+| `RAG_CATALOGO` | Catálogo activo; inicialmente `cumulos-prototipo`. El mismo nombre y volumen permiten volver a abrirlo. |
+| `RAG_COMPARACION_ASPECTOS` | `1` conserva la selección de pasajes por aspectos para comparaciones. |
+| `RAG_CONTEXTO_PARRAFOS` | Mantener `0`: el ensayo con párrafos ampliados no se adoptó. |
 
-La interfaz llama internamente a `API_URL: http://api:8000`. Los puertos publicados son 8092 y 8093.
+La interfaz llama a `http://api:8000` dentro de la red de Compose. En el navegador se usan las direcciones publicadas de abajo.
 
 ## Cómo arrancar
 
 ```powershell
 docker compose config --quiet
-docker compose up -d --build --wait
+docker compose up -d --build --wait --wait-timeout 90
+docker compose ps
 ```
 
-- Interfaz de preguntas: http://127.0.0.1:8093
-- API y carga de archivos: http://127.0.0.1:8092/docs
-- Salud: http://127.0.0.1:8092/salud
+API e interfaz deben aparecer en `healthy`:
 
-La salud debe indicar el modo real y el catálogo activo. Confirma el estado local; la cuota del proveedor puede cambiar después.
+- **Interfaz de preguntas:** http://127.0.0.1:8080
+- **API, carga y documentación:** http://127.0.0.1:8000/docs
+- **Salud de la API:** http://127.0.0.1:8000/salud
+- **Salud de la interfaz:** http://127.0.0.1:8080/salud
+
+En modo real, la salud debe indicar `estado: ok`, `modelo_activo: real` y el catálogo seleccionado. Comprueba el estado local; una consulta todavía puede fallar por cuota o disponibilidad del proveedor.
+
+## Preparar y cargar el catálogo
+
+**La persona prepara las fuentes antes de cargarlas.** La app acepta TXT o Markdown UTF-8; no extrae texto ni convierte PDF. Usa un artículo por archivo y una tabla separada cuando necesite conservar su identidad.
+
+La [guía de preparación](docs/guia_preparacion_fuentes.md) define cabeceras, secciones, bibliografía, columnas, unidades y valores ausentes. Distingue requisitos de carga de recomendaciones para recuperar mejor los datos. Dos archivos con el mismo nombre sustituyen su versión activa, aunque en tu equipo estén en carpetas distintas.
+
+Un clon nuevo no trae el índice generado ni los embeddings. Puedes cargar tus fuentes por `POST /documentos` en la documentación de la API, un archivo por solicitud. Para usar el ejemplo incluido:
+
+```powershell
+curl.exe -F "archivo=@datos/catalogo_ejemplo/papers/fernandez_trincado_2022_tonantzintla_2.md" http://127.0.0.1:8000/documentos
+curl.exe -F "archivo=@datos/catalogo_ejemplo/papers/geisler_2025_capos.md" http://127.0.0.1:8000/documentos
+curl.exe -F "archivo=@datos/catalogo_ejemplo/papers/haro_moya_2026_vvv_cl001.md" http://127.0.0.1:8000/documentos
+curl.exe -F "archivo=@datos/catalogo_ejemplo/tablas/observaciones.md" http://127.0.0.1:8000/documentos
+```
+
+Cada carga correcta devuelve HTTP 201, `estado: indexado`, su identificador y un número positivo de fragmentos. La primera carga consume cuota de embeddings. Un fragmento no equivale a un paper.
+
+El [procedimiento de catálogos](docs/procedimiento_catalogos.md) explica cómo comprobar una carga, registrar sus fuentes y volver a abrir el estudio. La revisión local de estructura no certifica la interpretación científica. Una revisión previa adicional con IA es una propuesta futura.
 
 ## Cómo comprobar que funciona
 
-`docker compose ps` debe mostrar los dos servicios sanos. En esta copia se importó una copia independiente de los 704 fragmentos existentes y se preparó su estructura sin embeddings nuevos. La [evidencia de migración](docs/mejora_estructura/migracion_indice.json) registra esa operación; un volumen nuevo sin esa importación debe recibir sus propios archivos.
+1. Comprueba las dos rutas de salud y `docker compose ps`.
+2. Después de cargar el ejemplo, pregunta en la interfaz: «En la tabla observaciones.md, ¿qué metalicidad y error figuran para Ton_2 y VVV-CL001? Si falta algún error, indícalo; usa solo esa tabla.» Debe conservar −0.73 y 0.03 para Ton_2, −2.45 y error ausente para VVV-CL001, con fuente `observaciones.md`.
+3. Prueba una pregunta sobre un dato ausente. Una abstención conserva `fuentes: []`; un error del proveedor se identifica como disponibilidad.
+4. Para comprobar los componentes localmente:
 
-Para cargar otro documento, usa `POST /documentos` desde la documentación de la API. Recibe un archivo por carga. La preparación se explica en [la guía de fuentes](docs/guia_preparacion_fuentes.md).
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
+python verificar_dockerfile.py
+python verificar_dockerfile.py interfaz/Dockerfile
+python buscar_secretos.py asistente-investigacion/api:0.7-b41
+python buscar_secretos.py asistente-investigacion/interfaz:0.7-b41
+```
 
-Las pruebas locales pueden ejecutarse con `python -m pytest -q` después de instalar `requirements-dev.txt`. Las cinco consultas breves de esta revisión se conservan en `docs/mejora_estructura/comprobacion_cinco.json`. No se ejecuta una evaluación grande con cada pregunta.
+Los Dockerfiles deben dar 7/7 y cada revisión de secretos 5/5. El [registro científico breve](docs/pruebas_estable35_20261206.md) conserva una consulta correcta y otra parcial, con [respuestas y trazas](docs/evaluaciones/prueba_estable35/revision_final.json). La comparación entre artículos omitió un resultado disponible en el contexto; sigue siendo una limitación conocida.
 
-Los escenarios de las notas simuladas del curso necesitan un catálogo separado. No los ejecutes sobre el catálogo científico: su preparación añadiría esas notas al estudio.
+### Escenarios y registro del bloque 41
 
+Los catorce escenarios del curso usan **dos notas simuladas**, con carga, recuperación y modelo reales. No validan todas las consultas científicas. Usa su catálogo separado para conservar intactos los papers:
 
-Al cargar un archivo se ejecuta también una revisión local de estructura y acceso a apartados. Su resumen aparece como `revision_recuperacion`; puede repetirse con `docker compose exec -T api python -m servicio.revision_recuperacion`. Este control no consume llamadas al proveedor y no certifica las respuestas científicas. El procedimiento está en [la guía de catálogos](docs/procedimiento_catalogos.md).
+```powershell
+$env:RAG_CATALOGO = "ensayo-b41"
+docker compose up -d --wait --wait-timeout 90
+python verificar_ejecucion.py
+python registrar_ejecucion.py
+python verificar_registro.py
+```
 
-Cada consulta aceptada guarda también su plan, candidatos, contexto enviado al modelo y respuesta. Lee el último resumen con `docker compose exec -T api python -m servicio.trazas`. La captura no añade llamadas al proveedor; su uso y límites están en [el diagnóstico de consultas](docs/diagnostico_consultas.md). El [control del bloque 41](docs/control_bloque41.md) mantiene identificada la versión conservada y lo que falta antes de entregar.
+El verificador de ejecución debe terminar en **5/5** antes del registro. El generador vuelve a medir y escribe entre las marcas automáticas. Completa debajo `Qué se observó`, `Qué no se probó` y un único `Siguiente paso`; luego el verificador del registro debe dar **6/6**. Las pruebas de estos scripts provocan defectos en copias temporales.
 
-El modelo que redacta puede probarse por separado, sin cambiar la búsqueda ni reconstruir el catálogo. El [ensayo de generación](experimentos/generacion/README.md) explica la comparación con contextos guardados y cómo volver al modelo anterior. Una respuesta con formato válido todavía necesita revisión de su contenido científico.
+El resultado vigente y su commit están en [el registro de ejecución](docs/registro_ejecucion.md), junto a [los escenarios](escenarios.py), [la bitácora](docs/bitacora_ajustes.md) y [la declaración de respaldo](docs/respaldos.md). La lectura del nuevo registro por un compañero se documenta cuando ocurra; la revisión del bloque 38 no la sustituye.
 
-En este equipo se habilitó Gemini 3.6 Flash solo para redactar, después de [comparar dos preguntas con el mismo contexto](docs/ensayo_gemini36_20261205.md). La búsqueda conserva Flash-Lite. Es una prueba local; el ejemplo `.env.example` mantiene `MODEL_RESPUESTA` vacío para permitir regresar al comportamiento anterior.
+Para volver al catálogo científico:
 
-También se probó una [selección de evidencia para comparaciones](docs/seleccion_comparaciones_20261205.md), activada localmente con `RAG_COMPARACION_ASPECTOS=1`. Recuperó los pasajes de calibraciones que una consulta había omitido. El informe conserva las dos consultas reales, su control y los matices pendientes; el ejemplo mantiene la opción desactivada.
+```powershell
+Remove-Item Env:RAG_CATALOGO -ErrorAction SilentlyContinue
+docker compose up -d --wait --wait-timeout 90
+```
 
-La revisión posterior [separa el objeto de la propiedad preguntada](docs/alcance_objeto_propiedad_20261205.md). Corrigió una atribución causal que usaba un pasaje de distancia para explicar metalicidad. En esa vuelta faltaban valores e incertidumbres de los estudios comparados.
+## Ensayos de modelos y decisiones
 
-El [ajuste de resultados completos](docs/resultados_comparados_20261205.md) conserva esos valores, sus incertidumbres y los estudios citados, también cuando aparecen en la introducción. Se comprobó que llegaron al contexto de una consulta real; su respuesta quedó pendiente porque el proveedor agotó el tiempo de espera. La consulta de control respondió correctamente. Estos ensayos siguen separados del registro del bloque 41.
+| Modelo | Qué se observó | Decisión |
+|---|---|---|
+| Gemini 3.5 Flash-Lite | Respondió las consultas probadas; persisten omisiones en comparaciones amplias. | Base elegida. |
+| Gemini 3.6 Flash | Respuestas útiles con contexto guardado; intento posterior por la app con errores 503/504. | Resultados conservados, sin adoptarlo para esta entrega. |
+| Gemini 3.8 Flash | Una de cuatro generaciones terminó; las otras tuvieron errores y hubo demoras. | No se adoptó. |
 
-El [ensayo de párrafos completos](docs/contexto_parrafos_20261205.md) compara esa selección con bloques literales del documento. Tiene contrato y pruebas parciales según la pauta del curso. Sigue desactivado: al repetir la consulta pendiente, el proveedor informó que se había agotado la cuota diaria. Las comprobaciones siguientes se hicieron con textos guardados y un proveedor falso.
-
-La [revisión del 6 de diciembre](docs/reanudacion_rag_20261206.md) encontró fallos 503/504 al generar con `gemini-3.6-flash`. En un diagnóstico aislado, `gemini-3.5-flash-lite` respondió y permitió detectar una aclaración que la app estaba descartando. Esa pérdida de texto se corrigió. El ensayo de párrafos permanece desactivado tras una regresión en la comparación controlada; no se cambió el modelo activo por ese resultado.
+Son ensayos locales acotados, no un benchmark oficial ni una prueba de superioridad general. Véanse [la comparación con 3.8](docs/comparacion_generacion_20261205.md), [el ensayo con 3.6](docs/ensayo_gemini36_20261205.md) y [la prueba posterior desde la app](docs/prueba_modelos_app_20261206.md). La [decisión inicial del curso](docs/decision-arquitectura.md) es un antecedente histórico, no el diagrama ni las tarifas actuales del RAG.
 
 ## Cómo detener
 
@@ -85,15 +152,18 @@ La [revisión del 6 de diciembre](docs/reanudacion_rag_20261206.md) encontró fa
 docker compose down
 ```
 
-Se conserva el volumen. La opción `-v` lo elimina y no se usa para apagar conservando los documentos.
+Se conserva el volumen con los catálogos. Para continuar, usa el mismo identificador y almacenamiento: no hay que volver a cargar las fuentes por reiniciar el PC. **`docker compose down -v` elimina el volumen** y no se usa para un apagado normal.
 
 ## Problemas frecuentes
 
-- **Una bibliografía no tiene conteo.** Puede faltar la sección o no tener entradas delimitadas. El sistema informa que no dispone de un total fiable; no lo convierte en cero.
-- **El índice anterior no tiene estructura.** Una carga idéntica puede preparar la estructura sin recalcular sus embeddings. Una versión diferente requiere actualizar el índice.
-- **Una lista aparece parcial.** Se indica el número mostrado y el total. La lista de respuestas tiene un límite explícito para no llenar el chat con un documento entero.
-- **Una sección completa es demasiado larga.** La app pide concretar la fuente o sección; no recorta el texto presentándolo como completo.
-- **Error de cuota o conexión.** Se conserva el catálogo y se informa el fallo de disponibilidad. No significa que el artículo carezca del dato.
-- **Puerto ocupado.** Revisa 8092 y 8093 antes de detener un proceso. Esta composición tiene nombre y volumen propios.
+- **Puerto ocupado:** comprueba 8000 y 8080 y detén solo el proceso que conozcas. Si cambias los puertos, actualiza las direcciones y las variables externas de los verificadores.
+- **Modo real sin clave:** completa `API_KEY` localmente y recrea los servicios. El modo simulado puede arrancar sin clave, pero no demuestra la consulta del RAG.
+- **Error 503/504 o cuota agotada:** conserva el fallo y vuelve a intentar más tarde. No significa que el artículo carezca del dato; tampoco se sustituye por una respuesta simulada en silencio.
+- **La interfaz devuelve 502:** comprueba `docker compose logs api` y su dirección interna `http://api:8000`.
+- **Catálogo vacío:** comprueba su nombre y volumen. Un clon nuevo necesita cargar las fuentes.
+- **Conteo bibliográfico o de artículos dudoso:** revisa la cabecera y delimitación de la guía. Un total desconocido no se convierte en cero.
+- **Respuesta incompleta:** revisa sus pasajes y [la traza de la consulta](docs/diagnostico_consultas.md). Una cita válida no certifica que se hayan utilizado todos los datos.
 
-Todavía no hay historial de conversación, cuentas de usuario ni selector visual de catálogos. La estructura reconocida y una cita correcta no garantizan toda interpretación científica futura. Esta revisión se mantiene local, sin remoto ni push.
+---
+
+La evaluación de tablas grandes, el historial de conversación, las cuentas de usuario y el selector visual de catálogos quedan para etapas posteriores. El alcance y las limitaciones de esta entrega se mantienen explícitos en su registro.

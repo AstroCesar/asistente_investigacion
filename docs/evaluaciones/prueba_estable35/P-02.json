@@ -1,0 +1,223 @@
+{
+  "caso": "P-02",
+  "pregunta": "En la tabla observaciones.md, ¿qué metalicidad y error figuran para Ton_2 y VVV-CL001? Si falta algún error, indícalo; usa solo esa tabla.",
+  "fecha_utc": "2026-12-06T22:41:52.859411+00:00",
+  "http": 200,
+  "respuesta_api": {
+    "evidencias": [
+      {
+        "fuente": "observaciones.md",
+        "fragmento": 1,
+        "extracto": "## Identificación\n| Cluster Name | C1vsC2 | Other Names |\n| --- | --- | --- |\n| Ton_2 | C1 |  |\n\n## Edad y metalicidad\n| Cluster Name | Age [Gyr] | err Age | Reference for Metallicity | Metallicity [Fe/H] | err Met |\n| --- | --- | --- | --- | --- | --- |\n| Ton_2 |  |  | CAPOS | -0.73 | 0.03 |\n\n## Clasificación y parámetros adicionales\n| Cluster Name | CAPOS VIII_class | Origin BV2021 | Origin Ha96 | rt [Ms/pc3][Ms/pc3] (19) |\n| --- | --- | --- | --- | --- |\n| Ton_2 | D_CVIII | B | B | 21.55 |\n\n## Coordenadas\n| Cluster Name | Ref Coords | RA [degree] 2 | DEC [degree] 3 | l [degree] 4 | b [degree] 5 |\n| --- | --- | --- | --- | --- | --- |\n| Ton_2 | BV21(21.07.2025) | 264.042 | -38.5561 | 350.793 | -3.424 |\n\n## Distancias y velocidad radial\n| Cluster Name | Rsun [kpc] 6 | Delta_R [kpc] 7 | R_GC [kpc] 8 | RV [km/s] | ERV [km/s] 10 |\n| --- | --- | --- | --- | --- | --- |\n| Ton_2 | 6.99 | 0.34 | 1.76 | -184.72 | 1.12 |\n\n## Movimientos propios\n| Cluster Name | mualpha [mas/yr] 11 | Del_mu [mas/yr] 12 | mu_delta [mas/yr] 13 | Del_mu [mas/yr] 14 | corr -- 15 |\n| --- | --- | --- | --- | --- | --- |\n| Ton_2 | -5.936 | 0.02 | -0.795 | 0.019 | 0.24 |\n\n## Posiciones cartesianas\n| Cluster Name | X [kpc] 16 | Delta_X [kpc] 17 | Y [kpc] 18 | Delta_Y [kpc] 19 | Z [kpc] 20 | Delta_Z [kpc] 21 |\n| --- | --- | --- | --- | --- | --- | --- |\n| Ton_2 | 1.29 | 0.33 | -1.12 | 0.05 | -0.42 | 0.02 |\n\n## Velocidades espaciales\n| Cluster Name | U [km/s] 22 | Delta_U [km/s] 23 | V [km/s] 24 | Delta_V [km/s] 25 | W [km/s] 26 | Delta_W [km/s] 27 |\n| --- | --- | --- | --- | --- | --- | --- |\n| Ton_2 | 182.4 | 1.11 | 154.24 | 0.65 | 169.82 | 0.65 |\n\n## Propiedades orbitales y campo adicional\n| Cluster Name | Ref Orbital Properties | R_Per [kpc] 28 | Delta_R [kpc] 29 | R_Apo [kpc] 30 | Delta_R [kpc] 31 | Column 44 |\n| --- | --- | --- | --- | --- | --- | --- |\n| Ton_2 | BV21(21.07.2025) | 1.8 | 0.14 | 3 | 0.29 |  |",
+        "secciones": [
+          {
+            "id": "s3",
+            "titulo": "Identificación",
+            "ruta": [
+              "Documento",
+              "Catálogo de cúmulos globulares",
+              "Identificación"
+            ],
+            "tipo": "otra",
+            "linea_inicio": 17,
+            "linea_fin": 210
+          },
+          {
+            "id": "s4",
+            "titulo": "Edad y metalicidad",
+            "ruta": [
+              "Documento",
+              "Catálogo de cúmulos globulares",
+              "Edad y metalicidad"
+            ],
+            "tipo": "otra",
+            "linea_inicio": 211,
+            "linea_fin": 404
+          },
+          {
+            "id": "s6",
+            "titulo": "Coordenadas",
+            "ruta": [
+              "Documento",
+              "Catálogo de cúmulos globulares",
+              "Coordenadas"
+            ],
+            "tipo": "otra",
+            "linea_inicio": 599,
+            "linea_fin": 792
+          },
+          {
+            "id": "s7",
+            "titulo": "Distancias y velocidad radial",
+            "ruta": [
+              "Documento",
+              "Catálogo de cúmulos globulares",
+              "Distancias y velocidad radial"
+            ],
+            "tipo": "otra",
+            "linea_inicio": 793,
+            "linea_fin": 986
+          },
+          {
+            "id": "s8",
+            "titulo": "Movimientos propios",
+            "ruta": [
+              "Documento",
+              "Catálogo de cúmulos globulares",
+              "Movimientos propios"
+            ],
+            "tipo": "otra",
+            "linea_inicio": 987,
+            "linea_fin": 1180
+          },
+          {
+            "id": "s9",
+            "titulo": "Posiciones cartesianas",
+            "ruta": [
+              "Documento",
+              "Catálogo de cúmulos globulares",
+              "Posiciones cartesianas"
+            ],
+            "tipo": "otra",
+            "linea_inicio": 1181,
+            "linea_fin": 1374
+          },
+          {
+            "id": "s10",
+            "titulo": "Velocidades espaciales",
+            "ruta": [
+              "Documento",
+              "Catálogo de cúmulos globulares",
+              "Velocidades espaciales"
+            ],
+            "tipo": "otra",
+            "linea_inicio": 1375,
+            "linea_fin": 1568
+          },
+          {
+            "id": "s11",
+            "titulo": "Propiedades orbitales y campo adicional",
+            "ruta": [
+              "Documento",
+              "Catálogo de cúmulos globulares",
+              "Propiedades orbitales y campo adicional"
+            ],
+            "tipo": "otra",
+            "linea_inicio": 1569,
+            "linea_fin": 1761
+          }
+        ],
+        "version_documento": "15bec7ae964e4e0b2742127de5857d9387b60162ab37e7d82cf334e0aea3d504"
+      },
+      {
+        "fuente": "observaciones.md",
+        "fragmento": 3,
+        "extracto": "## Identificación\n| Cluster Name | C1vsC2 | Other Names |\n| --- | --- | --- |\n| VVV-CL001 | C2 |  |\n\n## Edad y metalicidad\n| Cluster Name | Age [Gyr] | err Age | Reference for Metallicity | Metallicity [Fe/H] | err Met |\n| --- | --- | --- | --- | --- | --- |\n| VVV-CL001 |  |  | FernandezTrin 21  | -2.45 |  |\n\n## Clasificación y parámetros adicionales\n| Cluster Name | CAPOS VIII_class | Origin BV2021 | Origin Ha96 | rt [Ms/pc3][Ms/pc3] (19) |\n| --- | --- | --- | --- | --- |\n| VVV-CL001 | B(ReqSDSSV) | LE | LE | 36.42 |\n\n## Coordenadas\n| Cluster Name | Ref Coords | RA [degree] 2 | DEC [degree] 3 | l [degree] 4 | b [degree] 5 |\n| --- | --- | --- | --- | --- | --- |\n| VVV-CL001 | BV21(21.07.2025) | 268.677083 | -24.014722 | 5.267 | 0.78 |\n\n## Distancias y velocidad radial\n| Cluster Name | Rsun [kpc] 6 | Delta_R [kpc] 7 | R_GC [kpc] 8 | RV [km/s] | ERV [km/s] 10 |\n| --- | --- | --- | --- | --- | --- |\n| VVV-CL001 | 8.08 | 1.48 | 0.76 | -327.28 | 0.9 |\n\n## Movimientos propios\n| Cluster Name | mualpha [mas/yr] 11 | Del_mu [mas/yr] 12 | mu_delta [mas/yr] 13 | Del_mu [mas/yr] 14 | corr -- 15 |\n| --- | --- | --- | --- | --- | --- |\n| VVV-CL001 | -3.394 | 0.11 | -1.71 | 0.077 | 0.3 |\n\n## Posiciones cartesianas\n| Cluster Name | X [kpc] 16 | Delta_X [kpc] 17 | Y [kpc] 18 | Delta_Y [kpc] 19 | Z [kpc] 20 | Delta_Z [kpc] 21 |\n| --- | --- | --- | --- | --- | --- | --- |\n| VVV-CL001 | 0.13 | 1.48 | 0.74 | 0.14 | 0.11 | 0.02 |\n\n## Velocidades espaciales\n| Cluster Name | U [km/s] 22 | Delta_U [km/s] 23 | V [km/s] 24 | Delta_V [km/s] 25 | W [km/s] 26 | Delta_W [km/s] 27 |\n| --- | --- | --- | --- | --- | --- | --- |\n| VVV-CL001 | 304.62 | 0.94 | 100.38 | 3.3 | 81.91 | 3.91 |\n\n## Propiedades orbitales y campo adicional\n| Cluster Name | Ref Orbital Properties | R_Per [kpc] 28 | Delta_R [kpc] 29 | R_Apo [kpc] 30 | Delta_R [kpc] 31 | Column 44 |\n| --- | --- | --- | --- | --- | --- | --- |\n| VVV-CL001 | BV21(21.07.2025) | 0.72 | 0.36 | 4.11 | 1.99 |  |",
+        "secciones": [
+          {
+            "id": "s3",
+            "titulo": "Identificación",
+            "ruta": [
+              "Documento",
+              "Catálogo de cúmulos globulares",
+              "Identificación"
+            ],
+            "tipo": "otra",
+            "linea_inicio": 17,
+            "linea_fin": 210
+          },
+          {
+            "id": "s4",
+            "titulo": "Edad y metalicidad",
+            "ruta": [
+              "Documento",
+              "Catálogo de cúmulos globulares",
+              "Edad y metalicidad"
+            ],
+            "tipo": "otra",
+            "linea_inicio": 211,
+            "linea_fin": 404
+          },
+          {
+            "id": "s6",
+            "titulo": "Coordenadas",
+            "ruta": [
+              "Documento",
+              "Catálogo de cúmulos globulares",
+              "Coordenadas"
+            ],
+            "tipo": "otra",
+            "linea_inicio": 599,
+            "linea_fin": 792
+          },
+          {
+            "id": "s7",
+            "titulo": "Distancias y velocidad radial",
+            "ruta": [
+              "Documento",
+              "Catálogo de cúmulos globulares",
+              "Distancias y velocidad radial"
+            ],
+            "tipo": "otra",
+            "linea_inicio": 793,
+            "linea_fin": 986
+          },
+          {
+            "id": "s8",
+            "titulo": "Movimientos propios",
+            "ruta": [
+              "Documento",
+              "Catálogo de cúmulos globulares",
+              "Movimientos propios"
+            ],
+            "tipo": "otra",
+            "linea_inicio": 987,
+            "linea_fin": 1180
+          },
+          {
+            "id": "s9",
+            "titulo": "Posiciones cartesianas",
+            "ruta": [
+              "Documento",
+              "Catálogo de cúmulos globulares",
+              "Posiciones cartesianas"
+            ],
+            "tipo": "otra",
+            "linea_inicio": 1181,
+            "linea_fin": 1374
+          },
+          {
+            "id": "s10",
+            "titulo": "Velocidades espaciales",
+            "ruta": [
+              "Documento",
+              "Catálogo de cúmulos globulares",
+              "Velocidades espaciales"
+            ],
+            "tipo": "otra",
+            "linea_inicio": 1375,
+            "linea_fin": 1568
+          },
+          {
+            "id": "s11",
+            "titulo": "Propiedades orbitales y campo adicional",
+            "ruta": [
+              "Documento",
+              "Catálogo de cúmulos globulares",
+              "Propiedades orbitales y campo adicional"
+            ],
+            "tipo": "otra",
+            "linea_inicio": 1569,
+            "linea_fin": 1761
+          }
+        ],
+        "version_documento": "15bec7ae964e4e0b2742127de5857d9387b60162ab37e7d82cf334e0aea3d504"
+      }
+    ],
+    "respuesta": "- Ton_2: Metalicidad [Fe/H]: -0.73, err Met: 0.03 Catálogo de cúmulos globulares Limitaciones: Ninguno especificado\n\n- VVV-CL001: Metalicidad [Fe/H]: -2.45, err Met: no figura Catálogo de cúmulos globulares Limitaciones: Ninguno especificado\n\nLos datos proceden de las secciones de edad y metalicidad de la tabla observaciones.md.",
+    "fuentes": [
+      "observaciones.md"
+    ]
+  },
+  "duracion_ms": 4809
+}

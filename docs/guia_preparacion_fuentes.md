@@ -99,6 +99,10 @@ Las tablas completas recuperadas tienen un presupuesto de contexto de 24.000 car
 
 ## Qué comprobar al cargar
 
+La validación de entrada actual comprueba extensión TXT/Markdown, codificación UTF-8 y contenido no vacío. No obliga a incluir una cabecera bibliográfica completa ni garantiza unidades o muestra bien descritas: esas partes requieren la preparación y revisión de la persona.
+
+Como evolución futura se propone revisar el contenido con IA antes de incorporarlo: señalar metadatos ausentes, tablas ambiguas o problemas de estructura y devolver observaciones. Ese paso no está implementado en esta entrega y no debe confundirse con la revisión mecánica local que ya se realiza durante la carga.
+
 En el laboratorio real, la respuesta de carga debe indicar `estado: indexado` y un número positivo de fragmentos. Los archivos persisten en el índice mientras se conserve el almacenamiento del catálogo.
 
 Los modos simulado y de respaldo siguen siendo rutas de práctica. Si ves `estado: en_memoria` o `fragmentos_indexados: 0`, comprueba qué modo está activo antes de usar esta guía como evidencia de una indexación real.

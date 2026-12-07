@@ -1,0 +1,45 @@
+{
+  "fecha": "2026-12-06",
+  "version": "9e7b8e1 con modelo 3.5 temporal, aclaración conservada y ensayos desactivados",
+  "casos": [
+    {
+      "caso": "P-01",
+      "http": 200,
+      "duracion_ms": 6225,
+      "traza": "55cb2d1d24c04828b8f7fae3738a5803",
+      "modelo": "gemini-3.5-flash-lite",
+      "fuentes_respuesta": [
+        "fernandez_trincado_2022_tonantzintla_2.md",
+        "haro_moya_2026_vvv_cl001.md"
+      ],
+      "resultado_revision": "parcial",
+      "motivo": "Métodos y resultado de Tonantzintla 2 correctos; omite el resultado propio de VVV-CL001 pese a recibirlo.",
+      "valor_omitido_vvv": "−2.25 ± 0.05 dex",
+      "fragmentos_que_lo_contienen": [
+        2
+      ]
+    },
+    {
+      "caso": "P-02",
+      "http": 200,
+      "duracion_ms": 4809,
+      "traza": "a314a43f7e064c2fbcf7cf2e1ab9a7c4",
+      "modelo": "gemini-3.5-flash-lite",
+      "fuentes_respuesta": [
+        "observaciones.md"
+      ],
+      "resultado_revision": "cumple",
+      "motivo": "Conserva ambos valores, el error de Ton_2 y el vacío de VVV-CL001; cita solo la tabla."
+    }
+  ],
+  "resultado_estricto": "1 cumple; 1 parcial",
+  "total_solicitudes": 2,
+  "repeticiones": 0,
+  "codigo_app_sin_cambios": true,
+  "catalogo_identico": true,
+  "documentos": 4,
+  "fragmentos": 704,
+  "archivos_originales_intactos": 207,
+  "bloque41_intacto": true,
+  "limite": "Dos casos nuevos no validan todas las consultas científicas; HTTP 200 no equivale a respuesta completa."
+}
