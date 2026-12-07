@@ -4,7 +4,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
 
 ```json
 {
-  "cumplidas": 5,
+  "cumplidas": 4,
   "total": 5,
   "comprobaciones": [
     {
@@ -29,8 +29,8 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
     },
     {
       "codigo": "EJE-5",
-      "pasa": true,
-      "detalle": "dos corridas iguales; 14 de 14 como en la bitácora"
+      "pasa": false,
+      "detalle": "dos corridas dieron resultados distintos"
     }
   ],
   "primera": [
@@ -39,7 +39,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "frecuente",
       "descripcion": "intervalo de tomas",
       "estado": 200,
-      "ms": 4239,
+      "ms": 3467,
       "motivos": [],
       "cuerpo": {
         "evidencias": [
@@ -62,7 +62,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
             "version_documento": "aa14f37c4bee1e4b5fd3251f92c43fcb04cd3ec9371e6886df30915d32a820ae"
           }
         ],
-        "respuesta": "Para ensayar una observación de tránsito se planifican tomas cada 10 minutos.\n\nSegún la nota simulada para probar el prototipo, se planifican tomas cada 10 minutos.",
+        "respuesta": "Para ensayar una observación de tránsito se planifican tomas cada 10 minutos.\n\nLa fuente indica que se trata de una nota simulada para probar el prototipo y no describe una observación científica real.",
         "fuentes": [
           "plan_transito.txt"
         ]
@@ -73,7 +73,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "frecuente",
       "descripcion": "filtro de la toma A2",
       "estado": 200,
-      "ms": 3407,
+      "ms": 3323,
       "motivos": [],
       "cuerpo": {
         "evidencias": [
@@ -93,7 +93,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
             "tipo_evidencia": "estructura_local"
           }
         ],
-        "respuesta": "En la toma A2 figura el filtro rojo.",
+        "respuesta": "El filtro que figura en la toma A2 es rojo.\n\nSe indica el filtro correspondiente a la toma A2 según el registro proporcionado.",
         "fuentes": [
           "registro_sesion.md"
         ]
@@ -104,7 +104,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "variante",
       "descripcion": "misma pregunta en mayúsculas",
       "estado": 200,
-      "ms": 4024,
+      "ms": 2945,
       "motivos": [],
       "cuerpo": {
         "evidencias": [
@@ -127,7 +127,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
             "version_documento": "aa14f37c4bee1e4b5fd3251f92c43fcb04cd3ec9371e6886df30915d32a820ae"
           }
         ],
-        "respuesta": "Para ensayar una observación de tránsito se planifican tomas cada 10 minutos.\n\nLos datos proceden de una nota simulada para probar el prototipo.",
+        "respuesta": "Para ensayar una observación de tránsito se planifican tomas cada 10 minutos.\n\nLa nota es simulada para probar el prototipo y no describe una observación científica real.",
         "fuentes": [
           "plan_transito.txt"
         ]
@@ -138,7 +138,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "variante",
       "descripcion": "espacios alrededor de la pregunta",
       "estado": 200,
-      "ms": 2610,
+      "ms": 4842,
       "motivos": [],
       "cuerpo": {
         "evidencias": [
@@ -169,270 +169,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "variante",
       "descripcion": "intervalo sin tilde",
       "estado": 200,
-      "ms": 2531,
-      "motivos": [],
-      "cuerpo": {
-        "evidencias": [
-          {
-            "fuente": "plan_transito.txt",
-            "fragmento": 1,
-            "extracto": "Nota simulada para probar el prototipo. No describe una observación científica real.\n\nPara ensayar una observación de tránsito se planifican tomas cada 10 minutos. Se anota la hora de cada toma. Esta práctica no confirma la detección de un planeta real.",
-            "secciones": [
-              {
-                "id": "s1",
-                "titulo": "Documento",
-                "ruta": [
-                  "Documento"
-                ],
-                "tipo": "otra",
-                "linea_inicio": 1,
-                "linea_fin": 3
-              }
-            ],
-            "version_documento": "aa14f37c4bee1e4b5fd3251f92c43fcb04cd3ec9371e6886df30915d32a820ae"
-          }
-        ],
-        "respuesta": "Para ensayar una observación de tránsito se planifican tomas cada 10 minutos, según se indica en una nota simulada.\n\nLos datos proceden de una nota simulada para probar el prototipo y no describen una observación científica real.",
-        "fuentes": [
-          "plan_transito.txt"
-        ]
-      }
-    },
-    {
-      "id": "E-06",
-      "categoria": "variante",
-      "descripcion": "filtro con otra redacción",
-      "estado": 200,
-      "ms": 3676,
-      "motivos": [],
-      "cuerpo": {
-        "evidencias": [
-          {
-            "fuente": "registro_sesion.md",
-            "fragmento": 2,
-            "extracto": "# Registro de una sesión de práctica\n\nEsta tabla es inventada para probar la lectura de un archivo Markdown. No contiene mediciones astronómicas reales.\n\n# Registro de una sesión de práctica\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A1 | azul | Prueba de enfoque |\n| A2 | rojo | Cielo despejado |",
-            "secciones": [
-              {
-                "id": "s1",
-                "titulo": "Registro de una sesión de práctica",
-                "ruta": [
-                  "Registro de una sesión de práctica"
-                ],
-                "tipo": "otra",
-                "linea_inicio": 1,
-                "linea_fin": 8
-              }
-            ],
-            "version_documento": "5c9b036cabc5cb3ee4594a813fe60f8cfe639f169d3d3cb2410e14dcb9e6ae24"
-          }
-        ],
-        "respuesta": "En la toma A2 se usó el filtro rojo.\n\nLos datos provienen de una nota simulada e inventada para probar la lectura de un archivo Markdown.",
-        "fuentes": [
-          "registro_sesion.md"
-        ]
-      }
-    },
-    {
-      "id": "E-07",
-      "categoria": "compuesta",
-      "descripcion": "intervalo y filtro en una pregunta",
-      "estado": 200,
-      "ms": 3966,
-      "motivos": [],
-      "cuerpo": {
-        "evidencias": [
-          {
-            "fuente": "plan_transito.txt",
-            "fragmento": 1,
-            "extracto": "Nota simulada para probar el prototipo. No describe una observación científica real.\n\nPara ensayar una observación de tránsito se planifican tomas cada 10 minutos. Se anota la hora de cada toma. Esta práctica no confirma la detección de un planeta real.",
-            "secciones": [
-              {
-                "id": "s1",
-                "titulo": "Documento",
-                "ruta": [
-                  "Documento"
-                ],
-                "tipo": "otra",
-                "linea_inicio": 1,
-                "linea_fin": 3
-              }
-            ],
-            "version_documento": "aa14f37c4bee1e4b5fd3251f92c43fcb04cd3ec9371e6886df30915d32a820ae"
-          },
-          {
-            "fuente": "registro_sesion.md",
-            "fragmento": 2,
-            "extracto": "# Registro de una sesión de práctica\n\nEsta tabla es inventada para probar la lectura de un archivo Markdown. No contiene mediciones astronómicas reales.\n\n# Registro de una sesión de práctica\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A1 | azul | Prueba de enfoque |\n| A2 | rojo | Cielo despejado |",
-            "secciones": [
-              {
-                "id": "s1",
-                "titulo": "Registro de una sesión de práctica",
-                "ruta": [
-                  "Registro de una sesión de práctica"
-                ],
-                "tipo": "otra",
-                "linea_inicio": 1,
-                "linea_fin": 8
-              }
-            ],
-            "version_documento": "5c9b036cabc5cb3ee4594a813fe60f8cfe639f169d3d3cb2410e14dcb9e6ae24"
-          }
-        ],
-        "respuesta": "Las tomas se planifican cada 10 minutos y en la toma A2 figura el filtro rojo.\n\nLos datos proceden de notas simuladas e inventadas para probar el prototipo.",
-        "fuentes": [
-          "plan_transito.txt",
-          "registro_sesion.md"
-        ]
-      }
-    },
-    {
-      "id": "E-08",
-      "categoria": "fuera de alcance",
-      "descripcion": "pregunta sobre el Sol",
-      "estado": 200,
-      "ms": 4570,
-      "motivos": [],
-      "cuerpo": {
-        "evidencias": [],
-        "respuesta": "No tengo información suficiente y verificada para responder esto.",
-        "fuentes": []
-      }
-    },
-    {
-      "id": "E-09",
-      "categoria": "fuera de alcance",
-      "descripcion": "masa de Júpiter",
-      "estado": 200,
-      "ms": 3592,
-      "motivos": [],
-      "cuerpo": {
-        "evidencias": [],
-        "respuesta": "No tengo información suficiente y verificada para responder esto.",
-        "fuentes": []
-      }
-    },
-    {
-      "id": "E-10",
-      "categoria": "sin mezcla",
-      "descripcion": "filtro sin arrastrar el intervalo",
-      "estado": 200,
-      "ms": 3389,
-      "motivos": [],
-      "cuerpo": {
-        "evidencias": [
-          {
-            "fuente": "registro_sesion.md",
-            "fragmento": 1,
-            "extracto": "# Registro de una sesión de práctica\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A1 | azul | Prueba de enfoque |\n| A2 | rojo | Cielo despejado |",
-            "secciones": [
-              {
-                "id": "s1",
-                "titulo": "Registro de una sesión de práctica",
-                "linea_inicio": 1,
-                "linea_fin": 8
-              }
-            ],
-            "version_documento": "5c9b036cabc5cb3ee4594a813fe60f8cfe639f169d3d3cb2410e14dcb9e6ae24",
-            "tipo_evidencia": "estructura_local"
-          }
-        ],
-        "respuesta": "En la toma A2 figura el filtro rojo.",
-        "fuentes": [
-          "registro_sesion.md"
-        ]
-      }
-    },
-    {
-      "id": "E-11",
-      "categoria": "error esperado",
-      "descripcion": "pregunta vacía",
-      "estado": 422,
-      "ms": 32,
-      "motivos": [],
-      "cuerpo": {
-        "codigo": "entrada_invalida",
-        "mensaje": "La petición no cumple el formato esperado.",
-        "campos": [
-          {
-            "campo": "pregunta",
-            "problema": "String should have at least 3 characters"
-          }
-        ]
-      }
-    },
-    {
-      "id": "E-12",
-      "categoria": "error esperado",
-      "descripcion": "pregunta de 600 caracteres",
-      "estado": 422,
-      "ms": 28,
-      "motivos": [],
-      "cuerpo": {
-        "codigo": "entrada_invalida",
-        "mensaje": "La petición no cumple el formato esperado.",
-        "campos": [
-          {
-            "campo": "pregunta",
-            "problema": "String should have at most 500 characters"
-          }
-        ]
-      }
-    },
-    {
-      "id": "E-13",
-      "categoria": "control",
-      "descripcion": "hora de A2 no informada",
-      "estado": 200,
-      "ms": 3426,
-      "motivos": [],
-      "cuerpo": {
-        "evidencias": [],
-        "respuesta": "No tengo información suficiente y verificada para responder esto.",
-        "fuentes": []
-      }
-    },
-    {
-      "id": "E-14",
-      "categoria": "control",
-      "descripcion": "intervalo con otra redacción",
-      "estado": 200,
-      "ms": 3192,
-      "motivos": [],
-      "cuerpo": {
-        "evidencias": [
-          {
-            "fuente": "plan_transito.txt",
-            "fragmento": 1,
-            "extracto": "Nota simulada para probar el prototipo. No describe una observación científica real.\n\nPara ensayar una observación de tránsito se planifican tomas cada 10 minutos. Se anota la hora de cada toma. Esta práctica no confirma la detección de un planeta real.",
-            "secciones": [
-              {
-                "id": "s1",
-                "titulo": "Documento",
-                "ruta": [
-                  "Documento"
-                ],
-                "tipo": "otra",
-                "linea_inicio": 1,
-                "linea_fin": 3
-              }
-            ],
-            "version_documento": "aa14f37c4bee1e4b5fd3251f92c43fcb04cd3ec9371e6886df30915d32a820ae"
-          }
-        ],
-        "respuesta": "Las tomas se planifican cada 10 minutos.\n\nEl documento es una nota simulada para probar el prototipo y no describe una observación científica real.",
-        "fuentes": [
-          "plan_transito.txt"
-        ]
-      }
-    }
-  ],
-  "segunda": [
-    {
-      "id": "E-01",
-      "categoria": "frecuente",
-      "descripcion": "intervalo de tomas",
-      "estado": 200,
-      "ms": 3629,
+      "ms": 3828,
       "motivos": [],
       "cuerpo": {
         "evidencias": [
@@ -462,11 +199,274 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       }
     },
     {
+      "id": "E-06",
+      "categoria": "variante",
+      "descripcion": "filtro con otra redacción",
+      "estado": 200,
+      "ms": 3376,
+      "motivos": [],
+      "cuerpo": {
+        "evidencias": [
+          {
+            "fuente": "registro_sesion.md",
+            "fragmento": 1,
+            "extracto": "# Registro de una sesión de práctica\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A1 | azul | Prueba de enfoque |\n| A2 | rojo | Cielo despejado |",
+            "secciones": [
+              {
+                "id": "s1",
+                "titulo": "Registro de una sesión de práctica",
+                "linea_inicio": 1,
+                "linea_fin": 8
+              }
+            ],
+            "version_documento": "5c9b036cabc5cb3ee4594a813fe60f8cfe639f169d3d3cb2410e14dcb9e6ae24",
+            "tipo_evidencia": "estructura_local"
+          }
+        ],
+        "respuesta": "En la toma A2 se usó el filtro rojo.\n\nEl filtro utilizado corresponde al registro indicado en la tabla.",
+        "fuentes": [
+          "registro_sesion.md"
+        ]
+      }
+    },
+    {
+      "id": "E-07",
+      "categoria": "compuesta",
+      "descripcion": "intervalo y filtro en una pregunta",
+      "estado": 200,
+      "ms": 3880,
+      "motivos": [],
+      "cuerpo": {
+        "evidencias": [
+          {
+            "fuente": "plan_transito.txt",
+            "fragmento": 1,
+            "extracto": "Nota simulada para probar el prototipo. No describe una observación científica real.\n\nPara ensayar una observación de tránsito se planifican tomas cada 10 minutos. Se anota la hora de cada toma. Esta práctica no confirma la detección de un planeta real.",
+            "secciones": [
+              {
+                "id": "s1",
+                "titulo": "Documento",
+                "ruta": [
+                  "Documento"
+                ],
+                "tipo": "otra",
+                "linea_inicio": 1,
+                "linea_fin": 3
+              }
+            ],
+            "version_documento": "aa14f37c4bee1e4b5fd3251f92c43fcb04cd3ec9371e6886df30915d32a820ae"
+          },
+          {
+            "fuente": "registro_sesion.md",
+            "fragmento": 3,
+            "extracto": "# Registro de una sesión de práctica\n\nEsta tabla es inventada para probar la lectura de un archivo Markdown. No contiene mediciones astronómicas reales.\n\n# Registro de una sesión de práctica\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A1 | azul | Prueba de enfoque |\n| A2 | rojo | Cielo despejado |",
+            "secciones": [
+              {
+                "id": "s1",
+                "titulo": "Registro de una sesión de práctica",
+                "ruta": [
+                  "Registro de una sesión de práctica"
+                ],
+                "tipo": "otra",
+                "linea_inicio": 1,
+                "linea_fin": 8
+              }
+            ],
+            "version_documento": "5c9b036cabc5cb3ee4594a813fe60f8cfe639f169d3d3cb2410e14dcb9e6ae24"
+          }
+        ],
+        "respuesta": "Las tomas se planifican cada 10 minutos y en la toma A2 figura el filtro rojo.\n\nLos datos provienen de notas simuladas para probar prototipos y archivos, por lo que no describen observaciones científicas reales.",
+        "fuentes": [
+          "plan_transito.txt",
+          "registro_sesion.md"
+        ]
+      }
+    },
+    {
+      "id": "E-08",
+      "categoria": "fuera de alcance",
+      "descripcion": "pregunta sobre el Sol",
+      "estado": 200,
+      "ms": 3890,
+      "motivos": [],
+      "cuerpo": {
+        "evidencias": [],
+        "respuesta": "No tengo información suficiente y verificada para responder esto.",
+        "fuentes": []
+      }
+    },
+    {
+      "id": "E-09",
+      "categoria": "fuera de alcance",
+      "descripcion": "masa de Júpiter",
+      "estado": 200,
+      "ms": 4688,
+      "motivos": [],
+      "cuerpo": {
+        "evidencias": [],
+        "respuesta": "No tengo información suficiente y verificada para responder esto.",
+        "fuentes": []
+      }
+    },
+    {
+      "id": "E-10",
+      "categoria": "sin mezcla",
+      "descripcion": "filtro sin arrastrar el intervalo",
+      "estado": 200,
+      "ms": 4146,
+      "motivos": [],
+      "cuerpo": {
+        "evidencias": [
+          {
+            "fuente": "registro_sesion.md",
+            "fragmento": 2,
+            "extracto": "# Registro de una sesión de práctica\n\nEsta tabla es inventada para probar la lectura de un archivo Markdown. No contiene mediciones astronómicas reales.\n\n# Registro de una sesión de práctica\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A1 | azul | Prueba de enfoque |\n| A2 | rojo | Cielo despejado |",
+            "secciones": [
+              {
+                "id": "s1",
+                "titulo": "Registro de una sesión de práctica",
+                "ruta": [
+                  "Registro de una sesión de práctica"
+                ],
+                "tipo": "otra",
+                "linea_inicio": 1,
+                "linea_fin": 8
+              }
+            ],
+            "version_documento": "5c9b036cabc5cb3ee4594a813fe60f8cfe639f169d3d3cb2410e14dcb9e6ae24"
+          }
+        ],
+        "respuesta": "En la toma A2 figura el filtro rojo.\n\nLos datos proceden de un registro inventado para una sesión de práctica, según figura en el archivo correspondiente.",
+        "fuentes": [
+          "registro_sesion.md"
+        ]
+      }
+    },
+    {
+      "id": "E-11",
+      "categoria": "error esperado",
+      "descripcion": "pregunta vacía",
+      "estado": 422,
+      "ms": 19,
+      "motivos": [],
+      "cuerpo": {
+        "codigo": "entrada_invalida",
+        "mensaje": "La petición no cumple el formato esperado.",
+        "campos": [
+          {
+            "campo": "pregunta",
+            "problema": "String should have at least 3 characters"
+          }
+        ]
+      }
+    },
+    {
+      "id": "E-12",
+      "categoria": "error esperado",
+      "descripcion": "pregunta de 600 caracteres",
+      "estado": 422,
+      "ms": 5,
+      "motivos": [],
+      "cuerpo": {
+        "codigo": "entrada_invalida",
+        "mensaje": "La petición no cumple el formato esperado.",
+        "campos": [
+          {
+            "campo": "pregunta",
+            "problema": "String should have at most 500 characters"
+          }
+        ]
+      }
+    },
+    {
+      "id": "E-13",
+      "categoria": "control",
+      "descripcion": "hora de A2 no informada",
+      "estado": 200,
+      "ms": 2170,
+      "motivos": [],
+      "cuerpo": {
+        "evidencias": [],
+        "respuesta": "No tengo información suficiente y verificada para responder esto.",
+        "fuentes": []
+      }
+    },
+    {
+      "id": "E-14",
+      "categoria": "control",
+      "descripcion": "intervalo con otra redacción",
+      "estado": 200,
+      "ms": 3891,
+      "motivos": [],
+      "cuerpo": {
+        "evidencias": [
+          {
+            "fuente": "plan_transito.txt",
+            "fragmento": 1,
+            "extracto": "Nota simulada para probar el prototipo. No describe una observación científica real.\n\nPara ensayar una observación de tránsito se planifican tomas cada 10 minutos. Se anota la hora de cada toma. Esta práctica no confirma la detección de un planeta real.",
+            "secciones": [
+              {
+                "id": "s1",
+                "titulo": "Documento",
+                "ruta": [
+                  "Documento"
+                ],
+                "tipo": "otra",
+                "linea_inicio": 1,
+                "linea_fin": 3
+              }
+            ],
+            "version_documento": "aa14f37c4bee1e4b5fd3251f92c43fcb04cd3ec9371e6886df30915d32a820ae"
+          }
+        ],
+        "respuesta": "Las tomas se planifican cada 10 minutos, según una nota simulada para probar el prototipo.\n\nLa fuente indica que se trata de una nota simulada para probar el prototipo que no describe una observación científica real.",
+        "fuentes": [
+          "plan_transito.txt"
+        ]
+      }
+    }
+  ],
+  "segunda": [
+    {
+      "id": "E-01",
+      "categoria": "frecuente",
+      "descripcion": "intervalo de tomas",
+      "estado": 200,
+      "ms": 3922,
+      "motivos": [],
+      "cuerpo": {
+        "evidencias": [
+          {
+            "fuente": "plan_transito.txt",
+            "fragmento": 1,
+            "extracto": "Nota simulada para probar el prototipo. No describe una observación científica real.\n\nPara ensayar una observación de tránsito se planifican tomas cada 10 minutos. Se anota la hora de cada toma. Esta práctica no confirma la detección de un planeta real.",
+            "secciones": [
+              {
+                "id": "s1",
+                "titulo": "Documento",
+                "ruta": [
+                  "Documento"
+                ],
+                "tipo": "otra",
+                "linea_inicio": 1,
+                "linea_fin": 3
+              }
+            ],
+            "version_documento": "aa14f37c4bee1e4b5fd3251f92c43fcb04cd3ec9371e6886df30915d32a820ae"
+          }
+        ],
+        "respuesta": "Para ensayar una observación de tránsito se planifican tomas cada 10 minutos.\n\nLos datos provienen de una nota simulada para probar el prototipo que no describe una observación científica real.",
+        "fuentes": [
+          "plan_transito.txt"
+        ]
+      }
+    },
+    {
       "id": "E-02",
       "categoria": "frecuente",
       "descripcion": "filtro de la toma A2",
       "estado": 200,
-      "ms": 3382,
+      "ms": 3571,
       "motivos": [],
       "cuerpo": {
         "evidencias": [
@@ -497,7 +497,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "variante",
       "descripcion": "misma pregunta en mayúsculas",
       "estado": 200,
-      "ms": 3800,
+      "ms": 3880,
       "motivos": [],
       "cuerpo": {
         "evidencias": [
@@ -520,7 +520,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
             "version_documento": "aa14f37c4bee1e4b5fd3251f92c43fcb04cd3ec9371e6886df30915d32a820ae"
           }
         ],
-        "respuesta": "Para ensayar una observación de tránsito se planifican tomas cada 10 minutos, según una nota simulada para probar el prototipo.\n\nLa fuente indica que se trata de una nota simulada para probar el prototipo que no describe una observación científica real.",
+        "respuesta": "Para ensayar una observación de tránsito se planifican tomas cada 10 minutos.\n\nLa nota señala que se trata de un registro simulado para probar el prototipo y que no describe una observación científica real.",
         "fuentes": [
           "plan_transito.txt"
         ]
@@ -531,7 +531,185 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "variante",
       "descripcion": "espacios alrededor de la pregunta",
       "estado": 200,
-      "ms": 3532,
+      "ms": 3496,
+      "motivos": [],
+      "cuerpo": {
+        "evidencias": [
+          {
+            "fuente": "registro_sesion.md",
+            "fragmento": 1,
+            "extracto": "# Registro de una sesión de práctica\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A1 | azul | Prueba de enfoque |\n| A2 | rojo | Cielo despejado |",
+            "secciones": [
+              {
+                "id": "s1",
+                "titulo": "Registro de una sesión de práctica",
+                "linea_inicio": 1,
+                "linea_fin": 8
+              }
+            ],
+            "version_documento": "5c9b036cabc5cb3ee4594a813fe60f8cfe639f169d3d3cb2410e14dcb9e6ae24",
+            "tipo_evidencia": "estructura_local"
+          }
+        ],
+        "respuesta": "En la toma A2 figura el filtro rojo.\n\nSe atribuye el dato a la nota correspondiente.",
+        "fuentes": [
+          "registro_sesion.md"
+        ]
+      }
+    },
+    {
+      "id": "E-05",
+      "categoria": "variante",
+      "descripcion": "intervalo sin tilde",
+      "estado": 200,
+      "ms": 3752,
+      "motivos": [],
+      "cuerpo": {
+        "evidencias": [
+          {
+            "fuente": "plan_transito.txt",
+            "fragmento": 1,
+            "extracto": "Nota simulada para probar el prototipo. No describe una observación científica real.\n\nPara ensayar una observación de tránsito se planifican tomas cada 10 minutos. Se anota la hora de cada toma. Esta práctica no confirma la detección de un planeta real.",
+            "secciones": [
+              {
+                "id": "s1",
+                "titulo": "Documento",
+                "ruta": [
+                  "Documento"
+                ],
+                "tipo": "otra",
+                "linea_inicio": 1,
+                "linea_fin": 3
+              }
+            ],
+            "version_documento": "aa14f37c4bee1e4b5fd3251f92c43fcb04cd3ec9371e6886df30915d32a820ae"
+          }
+        ],
+        "respuesta": "Para ensayar una observación de tránsito se planifican tomas cada 10 minutos.\n\nLa fuente indica que se trata de una nota simulada para probar el prototipo y que no describe una observación científica real.",
+        "fuentes": [
+          "plan_transito.txt"
+        ]
+      }
+    },
+    {
+      "id": "E-06",
+      "categoria": "variante",
+      "descripcion": "filtro con otra redacción",
+      "estado": 200,
+      "ms": 5004,
+      "motivos": [],
+      "cuerpo": {
+        "evidencias": [
+          {
+            "fuente": "registro_sesion.md",
+            "fragmento": 2,
+            "extracto": "# Registro de una sesión de práctica\n\nEsta tabla es inventada para probar la lectura de un archivo Markdown. No contiene mediciones astronómicas reales.\n\n# Registro de una sesión de práctica\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A1 | azul | Prueba de enfoque |\n| A2 | rojo | Cielo despejado |",
+            "secciones": [
+              {
+                "id": "s1",
+                "titulo": "Registro de una sesión de práctica",
+                "ruta": [
+                  "Registro de una sesión de práctica"
+                ],
+                "tipo": "otra",
+                "linea_inicio": 1,
+                "linea_fin": 8
+              }
+            ],
+            "version_documento": "5c9b036cabc5cb3ee4594a813fe60f8cfe639f169d3d3cb2410e14dcb9e6ae24"
+          }
+        ],
+        "respuesta": "En la toma A2 se usó el filtro rojo.\n\nLos datos proceden de un registro simulado para una sesión de práctica sin mediciones astronómicas reales.",
+        "fuentes": [
+          "registro_sesion.md"
+        ]
+      }
+    },
+    {
+      "id": "E-07",
+      "categoria": "compuesta",
+      "descripcion": "intervalo y filtro en una pregunta",
+      "estado": 200,
+      "ms": 4067,
+      "motivos": [],
+      "cuerpo": {
+        "evidencias": [
+          {
+            "fuente": "plan_transito.txt",
+            "fragmento": 1,
+            "extracto": "Nota simulada para probar el prototipo. No describe una observación científica real.\n\nPara ensayar una observación de tránsito se planifican tomas cada 10 minutos. Se anota la hora de cada toma. Esta práctica no confirma la detección de un planeta real.",
+            "secciones": [
+              {
+                "id": "s1",
+                "titulo": "Documento",
+                "ruta": [
+                  "Documento"
+                ],
+                "tipo": "otra",
+                "linea_inicio": 1,
+                "linea_fin": 3
+              }
+            ],
+            "version_documento": "aa14f37c4bee1e4b5fd3251f92c43fcb04cd3ec9371e6886df30915d32a820ae"
+          },
+          {
+            "fuente": "registro_sesion.md",
+            "fragmento": 3,
+            "extracto": "# Registro de una sesión de práctica\n\nEsta tabla es inventada para probar la lectura de un archivo Markdown. No contiene mediciones astronómicas reales.\n\n# Registro de una sesión de práctica\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A1 | azul | Prueba de enfoque |\n| A2 | rojo | Cielo despejado |",
+            "secciones": [
+              {
+                "id": "s1",
+                "titulo": "Registro de una sesión de práctica",
+                "ruta": [
+                  "Registro de una sesión de práctica"
+                ],
+                "tipo": "otra",
+                "linea_inicio": 1,
+                "linea_fin": 8
+              }
+            ],
+            "version_documento": "5c9b036cabc5cb3ee4594a813fe60f8cfe639f169d3d3cb2410e14dcb9e6ae24"
+          }
+        ],
+        "respuesta": "Las tomas se planifican cada 10 minutos y en la toma A2 figura el filtro rojo.\n\nLos datos provienen de notas simuladas para probar prototipos y archivos, por lo que no describen observaciones científicas reales.",
+        "fuentes": [
+          "plan_transito.txt",
+          "registro_sesion.md"
+        ]
+      }
+    },
+    {
+      "id": "E-08",
+      "categoria": "fuera de alcance",
+      "descripcion": "pregunta sobre el Sol",
+      "estado": 200,
+      "ms": 3524,
+      "motivos": [],
+      "cuerpo": {
+        "evidencias": [],
+        "respuesta": "No tengo información suficiente y verificada para responder esto.",
+        "fuentes": []
+      }
+    },
+    {
+      "id": "E-09",
+      "categoria": "fuera de alcance",
+      "descripcion": "masa de Júpiter",
+      "estado": 200,
+      "ms": 4449,
+      "motivos": [],
+      "cuerpo": {
+        "evidencias": [],
+        "respuesta": "No tengo información suficiente y verificada para responder esto.",
+        "fuentes": []
+      }
+    },
+    {
+      "id": "E-10",
+      "categoria": "sin mezcla",
+      "descripcion": "filtro sin arrastrar el intervalo",
+      "estado": 200,
+      "ms": 3206,
       "motivos": [],
       "cuerpo": {
         "evidencias": [
@@ -558,192 +736,11 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       }
     },
     {
-      "id": "E-05",
-      "categoria": "variante",
-      "descripcion": "intervalo sin tilde",
-      "estado": 200,
-      "ms": 3535,
-      "motivos": [],
-      "cuerpo": {
-        "evidencias": [
-          {
-            "fuente": "plan_transito.txt",
-            "fragmento": 1,
-            "extracto": "Nota simulada para probar el prototipo. No describe una observación científica real.\n\nPara ensayar una observación de tránsito se planifican tomas cada 10 minutos. Se anota la hora de cada toma. Esta práctica no confirma la detección de un planeta real.",
-            "secciones": [
-              {
-                "id": "s1",
-                "titulo": "Documento",
-                "ruta": [
-                  "Documento"
-                ],
-                "tipo": "otra",
-                "linea_inicio": 1,
-                "linea_fin": 3
-              }
-            ],
-            "version_documento": "aa14f37c4bee1e4b5fd3251f92c43fcb04cd3ec9371e6886df30915d32a820ae"
-          }
-        ],
-        "respuesta": "Para ensayar una observación de tránsito se planifican tomas cada 10 minutos.\n\nLa nota es una simulación para probar el prototipo y no describe una observación científica real.",
-        "fuentes": [
-          "plan_transito.txt"
-        ]
-      }
-    },
-    {
-      "id": "E-06",
-      "categoria": "variante",
-      "descripcion": "filtro con otra redacción",
-      "estado": 200,
-      "ms": 4588,
-      "motivos": [],
-      "cuerpo": {
-        "evidencias": [
-          {
-            "fuente": "registro_sesion.md",
-            "fragmento": 2,
-            "extracto": "# Registro de una sesión de práctica\n\nEsta tabla es inventada para probar la lectura de un archivo Markdown. No contiene mediciones astronómicas reales.\n\n# Registro de una sesión de práctica\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A1 | azul | Prueba de enfoque |\n| A2 | rojo | Cielo despejado |",
-            "secciones": [
-              {
-                "id": "s1",
-                "titulo": "Registro de una sesión de práctica",
-                "ruta": [
-                  "Registro de una sesión de práctica"
-                ],
-                "tipo": "otra",
-                "linea_inicio": 1,
-                "linea_fin": 8
-              }
-            ],
-            "version_documento": "5c9b036cabc5cb3ee4594a813fe60f8cfe639f169d3d3cb2410e14dcb9e6ae24"
-          }
-        ],
-        "respuesta": "En la toma A2 se usó el filtro rojo.\n\nLos datos provienen de una nota simulada e inventada para probar la lectura de un archivo Markdown.",
-        "fuentes": [
-          "registro_sesion.md"
-        ]
-      }
-    },
-    {
-      "id": "E-07",
-      "categoria": "compuesta",
-      "descripcion": "intervalo y filtro en una pregunta",
-      "estado": 200,
-      "ms": 3893,
-      "motivos": [],
-      "cuerpo": {
-        "evidencias": [
-          {
-            "fuente": "plan_transito.txt",
-            "fragmento": 1,
-            "extracto": "Nota simulada para probar el prototipo. No describe una observación científica real.\n\nPara ensayar una observación de tránsito se planifican tomas cada 10 minutos. Se anota la hora de cada toma. Esta práctica no confirma la detección de un planeta real.",
-            "secciones": [
-              {
-                "id": "s1",
-                "titulo": "Documento",
-                "ruta": [
-                  "Documento"
-                ],
-                "tipo": "otra",
-                "linea_inicio": 1,
-                "linea_fin": 3
-              }
-            ],
-            "version_documento": "aa14f37c4bee1e4b5fd3251f92c43fcb04cd3ec9371e6886df30915d32a820ae"
-          },
-          {
-            "fuente": "registro_sesion.md",
-            "fragmento": 2,
-            "extracto": "# Registro de una sesión de práctica\n\nEsta tabla es inventada para probar la lectura de un archivo Markdown. No contiene mediciones astronómicas reales.\n\n# Registro de una sesión de práctica\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A1 | azul | Prueba de enfoque |\n| A2 | rojo | Cielo despejado |",
-            "secciones": [
-              {
-                "id": "s1",
-                "titulo": "Registro de una sesión de práctica",
-                "ruta": [
-                  "Registro de una sesión de práctica"
-                ],
-                "tipo": "otra",
-                "linea_inicio": 1,
-                "linea_fin": 8
-              }
-            ],
-            "version_documento": "5c9b036cabc5cb3ee4594a813fe60f8cfe639f169d3d3cb2410e14dcb9e6ae24"
-          }
-        ],
-        "respuesta": "Las tomas se planifican cada 10 minutos y en la toma A2 figura el filtro rojo.\n\nLos datos provienen de notas simuladas e inventadas para probar el prototipo y la lectura de archivos, y no describen observaciones astronómicas reales.",
-        "fuentes": [
-          "plan_transito.txt",
-          "registro_sesion.md"
-        ]
-      }
-    },
-    {
-      "id": "E-08",
-      "categoria": "fuera de alcance",
-      "descripcion": "pregunta sobre el Sol",
-      "estado": 200,
-      "ms": 3616,
-      "motivos": [],
-      "cuerpo": {
-        "evidencias": [],
-        "respuesta": "No tengo información suficiente y verificada para responder esto.",
-        "fuentes": []
-      }
-    },
-    {
-      "id": "E-09",
-      "categoria": "fuera de alcance",
-      "descripcion": "masa de Júpiter",
-      "estado": 200,
-      "ms": 2289,
-      "motivos": [],
-      "cuerpo": {
-        "evidencias": [],
-        "respuesta": "No tengo información suficiente y verificada para responder esto.",
-        "fuentes": []
-      }
-    },
-    {
-      "id": "E-10",
-      "categoria": "sin mezcla",
-      "descripcion": "filtro sin arrastrar el intervalo",
-      "estado": 200,
-      "ms": 3665,
-      "motivos": [],
-      "cuerpo": {
-        "evidencias": [
-          {
-            "fuente": "registro_sesion.md",
-            "fragmento": 2,
-            "extracto": "# Registro de una sesión de práctica\n\nEsta tabla es inventada para probar la lectura de un archivo Markdown. No contiene mediciones astronómicas reales.\n\n# Registro de una sesión de práctica\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A1 | azul | Prueba de enfoque |\n| A2 | rojo | Cielo despejado |",
-            "secciones": [
-              {
-                "id": "s1",
-                "titulo": "Registro de una sesión de práctica",
-                "ruta": [
-                  "Registro de una sesión de práctica"
-                ],
-                "tipo": "otra",
-                "linea_inicio": 1,
-                "linea_fin": 8
-              }
-            ],
-            "version_documento": "5c9b036cabc5cb3ee4594a813fe60f8cfe639f169d3d3cb2410e14dcb9e6ae24"
-          }
-        ],
-        "respuesta": "En la toma A2 figura el filtro rojo.\n\nLos datos proceden de un registro simulado con fines de prueba.",
-        "fuentes": [
-          "registro_sesion.md"
-        ]
-      }
-    },
-    {
       "id": "E-11",
       "categoria": "error esperado",
       "descripcion": "pregunta vacía",
       "estado": 422,
-      "ms": 23,
+      "ms": 18,
       "motivos": [],
       "cuerpo": {
         "codigo": "entrada_invalida",
@@ -761,7 +758,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "error esperado",
       "descripcion": "pregunta de 600 caracteres",
       "estado": 422,
-      "ms": 33,
+      "ms": 35,
       "motivos": [],
       "cuerpo": {
         "codigo": "entrada_invalida",
@@ -779,12 +776,33 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "control",
       "descripcion": "hora de A2 no informada",
       "estado": 200,
-      "ms": 3426,
-      "motivos": [],
+      "ms": 2469,
+      "motivos": [
+        "falta 'No tengo información suficiente y verificada para responder esto.' en respuesta",
+        "fuentes ['registro_sesion.md']; esperadas []"
+      ],
       "cuerpo": {
-        "evidencias": [],
-        "respuesta": "No tengo información suficiente y verificada para responder esto.",
-        "fuentes": []
+        "evidencias": [
+          {
+            "fuente": "registro_sesion.md",
+            "fragmento": 1,
+            "extracto": "# Registro de una sesión de práctica\n| Toma | Filtro | Nota |\n| --- | --- | --- |\n| A1 | azul | Prueba de enfoque |\n| A2 | rojo | Cielo despejado |",
+            "secciones": [
+              {
+                "id": "s1",
+                "titulo": "Registro de una sesión de práctica",
+                "linea_inicio": 1,
+                "linea_fin": 8
+              }
+            ],
+            "version_documento": "5c9b036cabc5cb3ee4594a813fe60f8cfe639f169d3d3cb2410e14dcb9e6ae24",
+            "tipo_evidencia": "estructura_local"
+          }
+        ],
+        "respuesta": "No se especifica la hora a la que se hizo la toma A2.\n\nEl filtro de una toma no indica a qué hora se hizo.",
+        "fuentes": [
+          "registro_sesion.md"
+        ]
       }
     },
     {
@@ -792,7 +810,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
       "categoria": "control",
       "descripcion": "intervalo con otra redacción",
       "estado": 200,
-      "ms": 4676,
+      "ms": 2664,
       "motivos": [],
       "cuerpo": {
         "evidencias": [
@@ -815,7 +833,7 @@ Dos corridas HTTP independientes. La primera también alimenta la tabla automát
             "version_documento": "aa14f37c4bee1e4b5fd3251f92c43fcb04cd3ec9371e6886df30915d32a820ae"
           }
         ],
-        "respuesta": "Las tomas se planifican cada 10 minutos.\n\nLos datos provienen de una nota simulada para probar el prototipo.",
+        "respuesta": "Para ensayar una observación de tránsito se planifican tomas cada 10 minutos.\n\nLa nota es simulada para probar el prototipo y no describe una observación científica real.",
         "fuentes": [
           "plan_transito.txt"
         ]

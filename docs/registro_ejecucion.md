@@ -5,8 +5,8 @@
 
 | Campo | Valor |
 |---|---|
-| Fecha (UTC) | 2026-12-07 03:23:58 |
-| Commit del código | 527c963 (sin cambios) |
+| Fecha (UTC) | 2026-12-07 03:29:32 |
+| Commit del código | 19f3a84 (sin cambios) |
 | Python local (verificador) | 3.14.7 |
 | Imágenes | asistente-investigacion/api:0.7-b41 (healthy), sha256:f75bc832a128eb48bf82182752b508514fc48959d65770e4be1ce7d1606e46cb (healthy) |
 | Pausa entre escenarios | 5 segundos; fuera de la latencia HTTP |
@@ -27,7 +27,7 @@
 
 - Escenarios: 14 de 14 cumplidos por la interfaz.
 - Pruebas automáticas: 339 pasan, 0 fallan, 3 omitidas.
-- Verificador de ejecución: 5 de 5 comprobaciones cumplidas.
+- Verificador de ejecución: 4 de 5 comprobaciones cumplidas.
 - Ajustes: 6 iteraciones, 5 conservadas (ver docs/bitacora_ajustes.md).
 
 | Escenario | Categoría | Resultado |
@@ -50,16 +50,16 @@
 
 ## Qué se observó
 
-La interfaz y la API consultaron el catálogo `ensayo-b41` con Chroma y Gemini reales, usando Flash-Lite para preparar la búsqueda y redactar. Las dos corridas independientes cumplieron los 14 escenarios y el verificador dio 5/5. La pregunta compuesta usó las dos notas; la pregunta sobre una hora ausente mantuvo la abstención. Las medianas de las respuestas HTTP 200 fueron 3.79 y 3.79 segundos, sin sumar la pausa entre preguntas.
+La primera corrida cumplió 14/14 escenarios y la segunda 13/14. El verificador terminó en 4/5 porque los criterios no coincidieron entre corridas. E-13 volvió a reconocer que faltaba la hora, pero añadió una cita sobre el filtro: esa cita no contesta lo preguntado. Este registro documenta una candidata que todavía no cumple el cierre de la actividad.
 
-Las pruebas aisladas dieron 339 aprobadas, cero fallas y tres omitidas. En la preparación hubo una corrida de 10/14: algunas consultas buscaban identificadores de filas solo en títulos. Se conservó ese resultado y se corrigió la selección con pruebas de otros identificadores. Una generación posterior dio 13/14 y 14/14: el modelo reconocía un dato ausente, pero añadía una cita sobre otro atributo. Se hizo explícito ese estado en el contrato de salida, para presentar la abstención sin citas ajenas a lo preguntado. No se cambiaron las preguntas ni sus expectativas. También se actualizó el comprobador antiguo de imagen para admitir el archivo de dependencias del RAG.
+Las pruebas aisladas dieron 339 aprobadas, cero fallas y tres omitidas. La selección de filas y el indicador de respuesta pasaron sus pruebas y comprobaciones previas de 14/14, pero la repetición posterior muestra que la abstención sigue siendo frágil. Las expectativas se conservaron. La imagen pasó 6/6, los Dockerfiles 7/7 cada uno y la revisión de entrega 7/7, con secretos 5/5 en ambas imágenes.
 
 ## Qué no se probó
 
-Las dos notas de esta ejecución son datos simulados, no observaciones astronómicas reales. La carga, la recuperación y el modelo sí fueron reales. El respaldo estuvo desactivado. Los tres contratos reales omitidos no recibieron la clave en las pruebas aisladas; el recorrido HTTP sí consultó al proveedor.
+Las dos notas son datos simulados, no observaciones astronómicas reales. La carga, Chroma y Gemini fueron reales; el respaldo estuvo desactivado. Los tres contratos reales omitidos no recibieron la clave en la batería aislada, mientras que las consultas HTTP sí usaron al proveedor.
 
-Estos 14 escenarios no evalúan todas las preguntas científicas sobre los tres papers y la tabla. La revisión anterior del código base conserva una consulta correcta y una comparación parcial; no se repitió aquí ni se transforma en un resultado aprobado. No se garantiza calcular extremos o estadísticas de toda una tabla con la recuperación por fragmentos. Tampoco se probó conversación con memoria ni varios usuarios simultáneos. El selector local de modelos está en otra copia y no intervino en esta ejecución. Sigue pendiente la lectura de este registro por un compañero.
+Los escenarios no certifican todas las preguntas sobre los tres papers y la tabla. La comparación científica anterior conserva una respuesta parcial; tampoco se garantiza calcular extremos de una columna mediante fragmentos. El selector de modelos está en otra copia y no participó en esta ejecución. Sigue pendiente que un compañero lea el registro actual. El cierre anterior permanece intacto en su carpeta protegida.
 
 ## Siguiente paso
 
-Pedir a un compañero que lea este registro sin ayuda y explique qué piezas fueron reales, cuáles fueron datos simulados y qué quedó sin probar.
+Estabilizar el contrato de abstención para que un dato ausente no conserve citas sobre otro atributo y volver a registrar la ejecución.

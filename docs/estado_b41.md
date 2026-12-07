@@ -1,5 +1,5 @@
-# Estado del bloque 41
+# Estado de la candidata del bloque 41
 
-El registro de esta entrega se generó de nuevo con el código identificado en su tabla automática. Describe el catálogo `ensayo-b41`, dos notas simuladas y recuperación y modelo reales. Las dos corridas independientes dieron 14/14; el verificador de ejecución, 5/5.
+La última generación dio 14/14 y 13/14 en dos corridas independientes, con verificador de ejecución 4/5. E-13 reconoce que falta la hora pero añade una cita que no responde esa pregunta. La candidata todavía no cumple la condición de cierre: no está lista para publicar.
 
-La versión anterior se conserva aparte. Las pruebas del catálogo científico y sus limitaciones están separadas de los escenarios del curso. Falta que un compañero lea el registro actual sin ayuda antes de cerrar esa parte de la actividad. No se realizó push.
+La revisión de entrega dio 7/7 y la batería aislada 339 aprobadas, 3 omitidas. Las comprobaciones previas de 14/14 no sustituyen la repetición posterior fallida. Falta estabilizar la abstención y la lectura del registro nuevo por un compañero. El cierre anterior del curso sigue intacto. No hubo push.
