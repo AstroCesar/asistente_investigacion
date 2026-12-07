@@ -119,13 +119,15 @@ Los catorce escenarios del curso usan **dos notas simuladas**, con carga, recupe
 
 ```powershell
 $env:RAG_CATALOGO = "ensayo-b41"
+$env:ESCENARIOS_PAUSA_SEGUNDOS = "5"
 docker compose up -d --wait --wait-timeout 90
 python verificar_ejecucion.py
+if ($LASTEXITCODE -ne 0) { throw "Revisa la ejecución antes de generar el registro." }
 python registrar_ejecucion.py
 python verificar_registro.py
 ```
 
-El verificador de ejecución debe terminar en **5/5** antes del registro. El generador vuelve a medir y escribe entre las marcas automáticas. Completa debajo `Qué se observó`, `Qué no se probó` y un único `Siguiente paso`; luego el verificador del registro debe dar **6/6**. Las pruebas de estos scripts provocan defectos en copias temporales.
+El verificador de ejecución debe terminar en **5/5** antes del registro. La pausa de cinco segundos reduce las solicitudes seguidas y se mide aparte de la latencia. El generador vuelve a medir y escribe entre las marcas automáticas. Completa debajo `Qué se observó`, `Qué no se probó` y un único `Siguiente paso`; luego el verificador del registro debe dar **6/6**. Las pruebas de estos scripts provocan defectos en copias temporales.
 
 El resultado vigente y su commit están en [el registro de ejecución](docs/registro_ejecucion.md), junto a [los escenarios](escenarios.py), [la bitácora](docs/bitacora_ajustes.md) y [la declaración de respaldo](docs/respaldos.md). La lectura del nuevo registro por un compañero se documenta cuando ocurra; la revisión del bloque 38 no la sustituye.
 
@@ -133,6 +135,7 @@ Para volver al catálogo científico:
 
 ```powershell
 Remove-Item Env:RAG_CATALOGO -ErrorAction SilentlyContinue
+Remove-Item Env:ESCENARIOS_PAUSA_SEGUNDOS -ErrorAction SilentlyContinue
 docker compose up -d --wait --wait-timeout 90
 ```
 

@@ -1,6 +1,6 @@
 # Diagnóstico de las consultas del RAG
 
-La copia local de 8093 guarda una traza por cada consulta aceptada en `POST /consultas`. La interfaz usa esa misma ruta de la API. La traza se escribe al terminar, también cuando hay una excepción, y conserva su identificador y fecha UTC.
+La API de esta entrega guarda una traza por cada consulta aceptada en `POST /consultas`. La interfaz publicada en 8080 usa esa misma ruta de la API de 8000. La traza se escribe al terminar, también cuando hay una excepción, y conserva su identificador y fecha UTC.
 
 En `compose.yaml`, `TRAZAS_HABILITADAS` activa este registro y `TRAZAS_DIRECTORIO` señala `/datos_rag/trazas`. Esa carpeta pertenece al volumen del catálogo: se conserva al apagar normalmente la composición. Fuera de esta composición, la captura está desactivada por defecto. Para desactivarla aquí, cambia el primer valor a `"0"` y recrea la API con `docker compose up -d api`.
 
