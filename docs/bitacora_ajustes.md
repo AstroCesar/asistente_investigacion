@@ -11,6 +11,7 @@ Las filas 1 a 3 corresponden a la API de práctica anterior. Su descripción y s
 | 3 | E-06: otra redacción sobre el filtro A2 se abstenía | regla de reconocimiento | tratar cualquier pregunta con «A2» como pregunta sobre el filtro; E-06 pasó, pero E-13 recibió una cita que no contestaba la hora | 11 de 14 | 11 de 14 | descartar |
 | 4 | E-07 y E-10 se abstienen porque el plan del modelo deja fuera la tabla del filtro | selección de fuentes | buscar en todo el catálogo cuando la persona no ha delimitado documentos; una propuesta de la IA no crea esa restricción | 12 de 14 | 14 de 14 | conservar |
 | 5 | En la primera corrida de preparación E-04, E-06, E-10 y E-13 buscan una fila solo en el título y no encuentran el documento | selección estructurada de tablas | buscar identificadores también en las filas y aceptar tablas contenidas en documentos generales; pruebas con Sensor Y7 y valor 23 | 10 de 14 | 14 de 14 | conservar |
+| 6 | E-13 reconoce que falta la hora, pero añade una cita sobre el filtro; las corridas dan 13/14 y 14/14 | contrato de salida | el modelo declara si algún pasaje contesta lo pedido; si no, la aplicación presenta abstención sin fuentes | 13 de 14 | 14 de 14 | conservar |
 
 ## Mediciones del cierre local
 
@@ -32,3 +33,9 @@ Se corrigió ese límite de selección, sin cambiar expectativas ni incorporar r
 Los escenarios usan dos notas de ensayo y no demuestran una mejora científica sobre los tres papers y la tabla. Las dos consultas científicas conservadas de la versión base incluyen una respuesta correcta y otra parcial; no se convierten en aprobadas por estas mediciones del curso.
 
 E-13, la hora de A2 ausente, se conserva como control; no se cambió a una respuesta sobre el filtro. Las fallas del proveedor se registran como disponibilidad y no como información científica ausente.
+
+## Contrato de abstención
+
+Al generar el registro con `e196a02`, las dos corridas dieron 13/14 y 14/14; el verificador quedó en 3/5. La respuesta fallida reconocía que faltaba la hora, pero añadía información y una cita sobre el filtro. Se conserva en [la medición previa](evidencia_b41/abstencion_previa_20261207.md).
+
+La salida estructurada añade `responde_pregunta`: una respuesta que solo explica la ausencia del dato no debe declararse respaldada por otro atributo del objeto. Si ese estado es falso, la presentación devuelve la abstención sin citas, aunque el texto del modelo incluyera una. Se probaron otros atributos y casos de no detección documentada para distinguirlos de un dato ausente. La comprobación posterior dio dos corridas de 14/14 y verificador 5/5, sin cambiar expectativas. El generador conserva su repetición independiente en el registro.
