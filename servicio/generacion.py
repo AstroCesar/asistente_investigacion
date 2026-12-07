@@ -11,9 +11,10 @@ def configuracion(tipos, instruccion):
         system_instruction=instruccion, temperature=0,
         response_mime_type="application/json",
         response_schema={
-            "type": "OBJECT", "required": ["respuesta", "evidencias", "casos", "aclaracion"],
+            "type": "OBJECT", "required": ["respuesta", "evidencias", "casos", "aclaracion", "responde_pregunta"],
             "properties": {
                 "respuesta": {"type": "STRING"},
+                "responde_pregunta": {"type": "BOOLEAN"},
                 "aclaracion": {"type": "STRING"},
                 "evidencias": {"type": "ARRAY", "items": {
                     "type": "OBJECT", "required": ["fragmento"],

@@ -50,3 +50,24 @@ def test_con_casos_no_duplica_la_aclaracion_que_ya_se_incluia():
                                limites="Solo dos medidas.", evidencias=[Evidencia(fragmento=1)])])
     r = presentar_respuesta(salida, FRAGMENTOS)
     assert "A1" in r["respuesta"] and r["respuesta"].count(salida.aclaracion) == 1
+
+
+def test_dato_ausente_no_admite_una_cita_sobre_otro_atributo():
+    salida = SalidaModelo(respuesta="No figura el voltaje; la lectura disponible es 12.",
+                         responde_pregunta=False, evidencias=[Evidencia(fragmento=1)])
+    assert presentar_respuesta(salida, FRAGMENTOS) == {
+        "respuesta": SIN_CONTEXTO, "fuentes": [], "evidencias": []}
+
+
+def test_casos_o_aclaraciones_no_evaden_el_estado_sin_respuesta():
+    salida = SalidaModelo(respuesta="Otro dato.", responde_pregunta=False,
+        aclaracion="Más contexto.", evidencias=[Evidencia(fragmento=1)],
+        casos=[CasoDocumentado(caso="Sensor", observacion="Lectura 12.", alcance="Otra propiedad.",
+                              limites="No informa el voltaje.", evidencias=[Evidencia(fragmento=1)])])
+    assert presentar_respuesta(salida, FRAGMENTOS)["respuesta"] == SIN_CONTEXTO
+
+
+def test_una_no_deteccion_documentada_puede_ser_una_respuesta():
+    salida = SalidaModelo(respuesta="La muestra no presentó señal detectable.",
+                         responde_pregunta=True, evidencias=[Evidencia(fragmento=1)])
+    assert presentar_respuesta(salida, FRAGMENTOS)["fuentes"] == ["sensor.md"]

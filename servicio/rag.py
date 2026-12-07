@@ -56,6 +56,7 @@ class SalidaModelo(BaseModel):
     evidencias: list[Evidencia]
     casos: list[CasoDocumentado] = Field(default_factory=list)
     aclaracion: str = ""
+    responde_pregunta: bool = True
 
 
 class PlanConsulta(BaseModel):
@@ -122,6 +123,8 @@ def reunir_tabla(ordinal: int, trozos: dict[int, str], *, limite: int = 24000) -
 
 
 def presentar_respuesta(salida: SalidaModelo, fragmentos: list[dict]) -> dict:
+    if not salida.responde_pregunta:
+        return {"respuesta": logica.SIN_CONTEXTO, "fuentes": [], "evidencias": []}
     if salida.casos:
         casos = [c for c in salida.casos if c.evidencias
                  and all(1 <= e.fragmento <= len(fragmentos) for e in c.evidencias)]
@@ -186,7 +189,11 @@ explica la evidencia disponible. Distingue los motivos documentados de una causa
 que no se ha demostrado. Si solo puedes contestar una parte, respóndela con citas
 y señala qué queda abierto; no inventes el resto. No sustituyas un dato ausente
 por otro atributo que no responde la pregunta. Si ninguna parte tiene evidencia
-directamente pertinente, devuelve respuesta vacía y evidencias [].
+directamente pertinente, marca responde_pregunta false, devuelve respuesta vacía
+y evidencias []. Marca responde_pregunta true solo si contestas al menos una parte
+con un dato directamente pertinente de los pasajes. Explicar que falta el dato
+solicitado no es contestarlo; citar otro atributo del mismo objeto tampoco.
+Una no detección documentada sí puede contestar una pregunta sobre detecciones.
 Incluye por cada dato usado una evidencia con el número del fragmento que lo
 respalda. La aplicación adjuntará el pasaje original; no lo copies ni lo reformatees. No cites pasajes que no contestan la pregunta. En tablas,
 comprueba los encabezados: el filtro de una toma no indica a qué hora se hizo.
