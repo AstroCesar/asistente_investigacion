@@ -96,7 +96,7 @@ El [procedimiento de catálogos](docs/procedimiento_catalogos.md) explica cómo 
 ## Cómo comprobar que funciona
 
 1. Comprueba las dos rutas de salud y `docker compose ps`.
-2. Después de cargar el ejemplo, pregunta en la interfaz: «En la tabla observaciones.md, ¿qué metalicidad y error figuran para Ton_2 y VVV-CL001? Si falta algún error, indícalo; usa solo esa tabla.» Debe conservar −0.73 y 0.03 para Ton_2, −2.45 y error ausente para VVV-CL001, con fuente `observaciones.md`.
+2. Después de cargar el ejemplo, pregunta en la interfaz: «En la tabla observaciones.md, ¿qué metalicidad y error figuran para Ton_2 y VVV-CL001? Si falta algún error, indícalo; usa solo esa tabla.» Debe conservar −0.73 y 0.03 para Ton_2, −2.45 y error ausente para VVV-CL001, con fuente [observaciones.md](datos/catalogo_ejemplo/tablas/observaciones.md).
 3. Prueba una pregunta sobre un dato ausente. Una abstención conserva `fuentes: []`; un error del proveedor se identifica como disponibilidad.
 4. Para comprobar los componentes localmente:
 
