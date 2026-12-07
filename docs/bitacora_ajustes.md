@@ -12,6 +12,7 @@ Las filas 1 a 3 corresponden a la API de práctica anterior. Su descripción y s
 | 4 | E-07 y E-10 se abstienen porque el plan del modelo deja fuera la tabla del filtro | selección de fuentes | buscar en todo el catálogo cuando la persona no ha delimitado documentos; una propuesta de la IA no crea esa restricción | 12 de 14 | 14 de 14 | conservar |
 | 5 | En la primera corrida de preparación E-04, E-06, E-10 y E-13 buscan una fila solo en el título y no encuentran el documento | selección estructurada de tablas | buscar identificadores también en las filas y aceptar tablas contenidas en documentos generales; pruebas con Sensor Y7 y valor 23 | 10 de 14 | 14 de 14 | conservar |
 | 6 | E-13 reconoce que falta la hora, pero añade una cita sobre el filtro; las corridas dan 13/14 y 14/14 | contrato de salida | el modelo declara si algún pasaje contesta lo pedido; si no, la aplicación presenta abstención sin fuentes | 13 de 14 | 14 de 14 | conservar |
+| 7 | E-13 todavía podía citar otro atributo aunque el dato solicitado no figurara; la segunda corrida terminaba en 13/14 | revisión previa del respaldo | separar la comprobación de cada parte de la pregunta de la redacción, validar referencias y omitir la generación sin respaldo; conservar respuestas parciales y negativas documentadas | 13 de 14 | 14 de 14 | conservar |
 
 ## Mediciones del cierre local
 
@@ -39,3 +40,9 @@ E-13, la hora de A2 ausente, se conserva como control; no se cambió a una respu
 Al generar el registro con `e196a02`, las dos corridas dieron 13/14 y 14/14; el verificador quedó en 3/5. La respuesta fallida reconocía que faltaba la hora, pero añadía información y una cita sobre el filtro. Se conserva en [la medición previa](evidencia_b41/abstencion_previa_20261207.md).
 
 La salida estructurada añade `responde_pregunta`: una respuesta que solo explica la ausencia del dato no debe declararse respaldada por otro atributo del objeto. Si ese estado es falso, la presentación devuelve la abstención sin citas, aunque el texto del modelo incluyera una. Se probaron otros atributos y casos de no detección documentada para distinguirlos de un dato ausente. La comprobación posterior dio dos corridas de 14/14 y verificador 5/5, sin cambiar expectativas. El generador conserva su repetición independiente en el registro.
+
+## Revisión previa de evidencia
+
+El componente nuevo se ensayó primero con veinte pruebas aisladas y un defecto de rango de referencias en una copia. Ocho sondas reales de contexto fijo pasaron, incluidas tres repeticiones de la hora ausente, preguntas parciales y una no detección. Después, el recorrido completo de la imagen 0.8 dio dos corridas de 14/14 y el verificador 5/5, conservando las preguntas y expectativas. La [medición previa al registro](evaluaciones/revision_evidencia_20261207/ejecucion_previa.json) conserva ambas corridas.
+
+El nuevo control revisa cada parte antes de redactar y puede desactivarse con `RAG_VERIFICAR_EVIDENCIA=0`. Si ninguna parte tiene respaldo, no llama al redactor. Los errores del proveedor o del contrato son errores técnicos. No se reindexaron los papers ni se añadieron respuestas prefijadas. La revisión usa un modelo y no garantiza por sí sola la corrección de toda respuesta científica. Su [contrato y evidencia](revision_evidencia.md) quedan separados de la medición final que genere el registro.

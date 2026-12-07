@@ -238,6 +238,24 @@ Son ensayos locales acotados, no un benchmark oficial ni una prueba de superiori
 
 ## Comprobaciones y estado de la entrega
 
+El [registro de ejecución](docs/registro_ejecucion.md) identifica la versión medida, sus componentes y el resultado de los verificadores. La revisión de evidencia y sus ocho sondas están en [el informe del componente](docs/revision_evidencia.md). Las pruebas aisladas comprueban contratos y errores; la calidad de las respuestas científicas se revisa aparte.
+
+### Comprobación de preparación de la revisión
+
+| Comprobación | Resultado observado | Evidencia |
+|---|---|---|
+| Componente de revisión | 20 pruebas aisladas; defecto de referencias detectado | [Contrato y pruebas](docs/revision_evidencia.md) |
+| Ocho sondas de proveedor con contexto fijo | 8/8; incluye datos ausentes, parciales y negativos documentados | [Resultados completos](docs/evaluaciones/revision_evidencia_20261207/resultados.json) |
+| Imagen de la API 0.8 | 6/6, incluidos los 16 casos HTTP de práctica | [Verificador de imagen](verificar_imagen.py) |
+| Archivos, configuración y secretos | 7/7; 5/5 de secretos en ambas imágenes | [Verificador de entrega](verificar_entrega.py) |
+| Recorrido real del curso antes de generar el registro | Dos corridas de 14/14; verificador 5/5 | [Medición de preparación](docs/evaluaciones/revision_evidencia_20261207/ejecucion_previa.json) |
+| Registro de la versión medida y su cierre | Consultar el documento generado y sus límites | [Registro de ejecución](docs/registro_ejecucion.md) |
+
+Estos resultados de preparación no sustituyen la repetición del generador ni la lectura posterior de un compañero.
+
+<details>
+<summary>Comprobaciones anteriores a la revisión de evidencia: código 19f3a84</summary>
+
 Los resultados de esta tabla son antecedentes guardados del código anterior a la revisión de evidencia. La medición vigente de la versión final se consulta en el [registro de ejecución](docs/registro_ejecucion.md). Las pruebas aisladas comprueban contratos y errores; no son una medida de exactitud científica. Al cerrar esta revisión habrá que confirmar los cambios y regenerar el registro con esa versión.
 
 | Qué se comprobó | Último resultado conservado | Alcance y evidencia |
@@ -252,6 +270,9 @@ Los resultados de esta tabla son antecedentes guardados del código anterior a l
 | Escenarios del Bloque 41 con modelo real | 14/14 en la primera corrida; 13/14 en la segunda | [Medición completa](docs/evidencia_b41/medicion_cierre.md). E-13 volvió a citar otro atributo al faltar la hora. |
 | Verificador de ejecución | 4/5 | [Registro](docs/registro_ejecucion.md): falta repetibilidad de los criterios. |
 | Verificador del registro | 5/6 en la revisión previa | El resultado de ejecución no cumple el cierre. El cierre queda pendiente de una ejecución completa y repetible. |
+
+
+</details>
 
 Para cerrar el Bloque 41 deben quedar estabilizados los escenarios, ejecución en 5/5 y registro en 6/6, con todo confirmado antes de medir. Después falta que un compañero lea el registro nuevo sin ayuda y distinga componentes reales, datos simulados y límites. La revisión cruzada del Bloque 38 no sustituye esa lectura.
 
