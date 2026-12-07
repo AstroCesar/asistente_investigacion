@@ -34,7 +34,7 @@ DETALLE_MODELO = {
 }
 
 
-def componentes_ejecucion(modelo: str) -> tuple:
+def componentes_ejecucion(modelo: str, revision: bool = False) -> tuple:
     componentes = [
         ("Interfaz", "real", "contenedor interfaz de las imágenes indicadas en esta ejecución"),
         ("API", "real", "contenedor api de las imágenes indicadas en esta ejecución"),
@@ -43,6 +43,8 @@ def componentes_ejecucion(modelo: str) -> tuple:
     ]
     if modelo == "real":
         componentes.append(("Recuperación", "real", "Chroma; palabras e identificadores combinados con embeddings"))
+        if revision:
+            componentes.append(("Revisión de evidencia", "real", "Gemini revisa las partes de la pregunta antes de redactar; la aplicación valida sus referencias"))
     componentes.append(("Modo de consulta", modelo, DETALLE_MODELO[modelo]))
     return tuple(componentes)
 
@@ -125,7 +127,7 @@ def modelo_activo() -> str:
 
 def pruebas() -> tuple[int, int, int]:
     entorno = os.environ.copy()
-    for nombre in ("API_KEY", "MODELO", "PERMITIR_RESPALDO", "RAG_HABILITADO", "RAG_CATALOGO", "RAG_DIRECTORIO"):
+    for nombre in ("API_KEY", "MODELO", "PERMITIR_RESPALDO", "RAG_HABILITADO", "RAG_CATALOGO", "RAG_DIRECTORIO", "RAG_VERIFICAR_EVIDENCIA"):
         entorno.pop(nombre, None)
     entorno["API_KEY"] = ""
     entorno["PYTHONUTF8"] = "1"
@@ -184,9 +186,20 @@ def limpiar_celda(texto: str) -> str:
     return str(texto).replace("|", "\\|").replace("\n", " ").replace("\r", " ")
 
 
+def revision_en_ejecucion(modelo: str) -> bool:
+    if modelo != "real":
+        return False
+    resultado = comando("docker", "compose", "exec", "-T", "api", "python", "-c",
+                        "from servicio import config; print(config.revisar_evidencia())")
+    if resultado.returncode or resultado.stdout.strip() not in {"True", "False"}:
+        raise RuntimeError("No se pudo comprobar la revisión de evidencia en la API")
+    return resultado.stdout.strip() == "True"
+
+
 def zona_automatica() -> str:
     comprobar_salud()
     modelo = modelo_activo()
+    revision = revision_en_ejecucion(modelo)
     imagenes = imagenes_sanas()
     commit = codigo_git()
     pasan, fallan, omitidas = pruebas()
@@ -206,7 +219,7 @@ def zona_automatica() -> str:
         "| Comando de escenarios | `python ejecutar_escenarios.py --destino interfaz` |",
         "", "## Componentes", "", "| Componente | Modo | Detalle |", "|---|---|---|",
     ]
-    componentes = componentes_ejecucion(modelo)
+    componentes = componentes_ejecucion(modelo, revision)
     lineas.extend(f"| {c} | {m} | {d} |" for c, m, d in componentes)
     lineas.extend([
         "", "## Resultados", "",

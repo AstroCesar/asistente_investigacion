@@ -1,6 +1,7 @@
 """Comprueba que el registro conserve notas y rechace evidencia dudosa."""
 
 import registrar_ejecucion as registro
+import pytest
 
 
 def test_admite_el_modo_real_declarado_por_la_api(monkeypatch):
@@ -21,6 +22,7 @@ def test_pruebas_del_registro_no_heredan_la_clave_ni_el_modo_real(monkeypatch):
     from types import SimpleNamespace
     monkeypatch.setenv("API_KEY", "clave-falsa-solo-test")
     monkeypatch.setenv("MODELO", "real")
+    monkeypatch.setenv("RAG_VERIFICAR_EVIDENCIA", "1")
     capturado = {}
 
     def ejecutar(*args, **kwargs):
@@ -31,6 +33,28 @@ def test_pruebas_del_registro_no_heredan_la_clave_ni_el_modo_real(monkeypatch):
     assert registro.pruebas() == (3, 0, 1)
     assert capturado["API_KEY"] == ""
     assert "MODELO" not in capturado
+    assert "RAG_VERIFICAR_EVIDENCIA" not in capturado
+
+
+def test_revision_real_aparece_solo_cuando_se_midio_activa():
+    assert any(n == "Revisión de evidencia" and m == "real"
+               for n, m, d in registro.componentes_ejecucion("real", True))
+    assert all(n != "Revisión de evidencia" for n, m, d in registro.componentes_ejecucion("real", False))
+    assert all(n != "Revisión de evidencia" for n, m, d in registro.componentes_ejecucion("simulado", True))
+
+
+@pytest.mark.parametrize("valor", ["True", "False"])
+def test_se_lee_la_opcion_activa_del_contenedor(monkeypatch, valor):
+    from types import SimpleNamespace
+    monkeypatch.setattr(registro, "comando", lambda *a: SimpleNamespace(returncode=0, stdout=valor))
+    assert registro.revision_en_ejecucion("real") == (valor == "True")
+
+
+def test_no_se_infiere_el_modo_si_no_se_pudo_medir(monkeypatch):
+    from types import SimpleNamespace
+    monkeypatch.setattr(registro, "comando", lambda *a: SimpleNamespace(returncode=1, stdout=""))
+    with pytest.raises(RuntimeError):
+        registro.revision_en_ejecucion("real")
 
 
 def test_regenerar_conserva_notas_manuales():

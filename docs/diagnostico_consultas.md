@@ -37,6 +37,8 @@ Si no hay registros, el comando informa `sin_trazas` y termina con código 1. Pa
 
 ## Cómo usar el diagnóstico
 
+Con la revisión previa activada, consulta primero `entrada_revision_evidencia` y `revision_evidencia`. Esta etapa identifica las partes respaldadas y las ausentes. Un estado insuficiente termina sin `entrada_modelo`, porque no se llama al redactor. Los números de los pasajes aprobados conservan su referencia original aunque el contexto final contenga menos fragmentos.
+
 Comprueba primero si la evidencia esperada llegó a `entrada_modelo`. Si faltó, revisa la selección y los candidatos. Si estaba presente y la respuesta la omitió o cambió su alcance, examina `salida_modelo`. Después compárala con `respuesta_api` para distinguir la generación de la presentación.
 
 Una traza completa no certifica que la respuesta sea correcta. Permite localizar el fallo de esa petición normal sin volver a hacerla. No hace falta ejecutar la batería científica cada vez que se incorpora una pregunta.
