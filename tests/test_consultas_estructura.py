@@ -1,3 +1,5 @@
+import pytest
+
 from servicio.rag import Catalogo, Evidencia, PlanConsulta, SalidaModelo
 
 
@@ -123,6 +125,32 @@ def test_titulo_de_tabla_puede_identificar_documento_aunque_no_este_en_su_nombre
     assert not p.generaciones
     assert salida['fuentes'] == ['catalogo.md']
     assert 'Edad [Gyr]' in salida['respuesta']
+
+
+@pytest.mark.parametrize('tipo', ['documento', 'tabla', 'todos'])
+def test_una_fila_identifica_la_tabla_dentro_de_un_documento(tmp_path, tipo):
+    p = Proveedor()
+    p.plan = PlanConsulta(accion='estructura', tema='Sensor Y7', tipo_documento=tipo,
+                         elemento='tablas', operacion='leer', vista='completa',
+                         secciones=['Medidas'])
+    c = Catalogo(tmp_path, 'ensayo', p)
+    c.guardar('informe.md', b'# Informe\n## Medidas\n| Sensor | Valor |\n|---|---|\n| Y7 | 23 |')
+    salida = c.consultar('Que valor tiene el sensor Y7?')
+    assert len(p.generaciones) == 1
+    assert '| Y7 | 23 |' in p.generaciones[0][0]['texto']
+    assert salida['fuentes'] == ['informe.md']
+    assert p.vectores_llamadas == 1
+
+
+def test_una_fila_ausente_no_se_reemplaza_por_otra_tabla(tmp_path):
+    p = Proveedor()
+    p.plan = PlanConsulta(accion='estructura', tema='Y8', tipo_documento='tabla',
+                         elemento='tablas', operacion='leer', vista='completa')
+    c = Catalogo(tmp_path, 'ensayo', p)
+    c.guardar('informe.md', b'# Informe\n## Medidas\n| Sensor | Valor |\n|---|---|\n| Y7 | 23 |')
+    salida = c.consultar('Que valor tiene el sensor Y8?')
+    assert not p.generaciones
+    assert not salida['fuentes']
 
 
 def test_comparacion_no_oculta_que_falta_una_seccion_en_otro_archivo(tmp_path):

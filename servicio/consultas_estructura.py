@@ -12,14 +12,23 @@ def documentos_del_plan(catalogo, plan, documentos):
     palabras = normalizar(plan.tema).split()
     elegidos = []
     for d in documentos:
-        if d["documento_id"] not in alcance or (plan.tipo_documento != "todos" and d["tipo"] != plan.tipo_documento):
+        if d["documento_id"] not in alcance:
+            continue
+        organizada = catalogo.leer_estructura(d["documento_id"])
+        busca_tablas = plan.elemento == "tablas"
+        contiene_tablas = bool(organizada and organizada["tablas"])
+        if (plan.tipo_documento != "todos" and d["tipo"] != plan.tipo_documento
+                and not (plan.tipo_documento == "tabla" and busca_tablas and contiene_tablas)):
             continue
         descripcion = f"{d['titulo']} {d['fuente']} {d['anio']} {' '.join(d['autores'] or [])}"
-        organizada = catalogo.leer_estructura(d["documento_id"])
         if organizada:
             # El nombre de una sección o tabla también identifica dónde buscar;
             # no tiene por qué figurar en el título del documento completo.
             descripcion += " " + " ".join(s["titulo"] for s in organizada["secciones"])
+            if busca_tablas:
+                # Una fila también puede identificar la tabla solicitada.
+                # Un documento con tablas no tiene que ser un archivo de tipo tabla.
+                descripcion += " " + " ".join(t["texto"] for t in organizada["tablas"])
         if all(re.search(rf"\b{re.escape(p)}\b", normalizar(descripcion)) for p in palabras):
             elegidos.append(d)
     return elegidos
