@@ -1,5 +1,5 @@
-# Antecedente del Bloque 41
+# Estado del bloque 41
 
-La ejecución formal de `50dc619` y su registro se conservan en la copia `_cierre_b41_20261204_63e6070f`. Esta rama añade código y usa otro catálogo y puertos. El registro heredado describe aquella ejecución; no acredita automáticamente esta versión.
+El registro de esta entrega se generó de nuevo con el código identificado en su tabla automática. Describe el catálogo `ensayo-b41`, dos notas simuladas y recuperación y modelo reales. Las dos corridas independientes dieron 14/14; el verificador de ejecución, 5/5.
 
-La mejora actual se documenta en [la revisión del lector](mejora_estructura.md). No se publicó ni se reemplazó el cierre anterior.
+La versión anterior se conserva aparte. Las pruebas del catálogo científico y sus limitaciones están separadas de los escenarios del curso. Falta que un compañero lea el registro actual sin ayuda antes de cerrar esa parte de la actividad. No se realizó push.

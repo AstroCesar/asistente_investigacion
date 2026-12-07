@@ -5,10 +5,10 @@
 
 | Campo | Valor |
 |---|---|
-| Fecha (UTC) | 2026-12-07 03:08:10 |
-| Commit del código | e196a02 (sin cambios) |
+| Fecha (UTC) | 2026-12-07 03:18:42 |
+| Commit del código | e1e9f5f (sin cambios) |
 | Python local (verificador) | 3.14.7 |
-| Imágenes | asistente-investigacion/api:0.7-b41 (healthy), asistente-investigacion/interfaz:0.7-b41 (healthy) |
+| Imágenes | asistente-investigacion/api:0.7-b41 (healthy), sha256:f75bc832a128eb48bf82182752b508514fc48959d65770e4be1ce7d1606e46cb (healthy) |
 | Pausa entre escenarios | 5 segundos; fuera de la latencia HTTP |
 | Comando de escenarios | `python ejecutar_escenarios.py --destino interfaz` |
 
@@ -25,10 +25,10 @@
 
 ## Resultados
 
-- Escenarios: 13 de 14 cumplidos por la interfaz.
-- Pruebas automáticas: 336 pasan, 0 fallan, 3 omitidas.
-- Verificador de ejecución: 3 de 5 comprobaciones cumplidas.
-- Ajustes: 5 iteraciones, 4 conservadas (ver docs/bitacora_ajustes.md).
+- Escenarios: 14 de 14 cumplidos por la interfaz.
+- Pruebas automáticas: 339 pasan, 0 fallan, 3 omitidas.
+- Verificador de ejecución: 5 de 5 comprobaciones cumplidas.
+- Ajustes: 6 iteraciones, 5 conservadas (ver docs/bitacora_ajustes.md).
 
 | Escenario | Categoría | Resultado |
 |---|---|---|
@@ -44,18 +44,22 @@
 | E-10 | sin mezcla | pasa |
 | E-11 | error esperado | pasa |
 | E-12 | error esperado | pasa |
-| E-13 | control | falta 'No tengo información suficiente y verificada para responder esto.' en respuesta; fuentes ['registro_sesion.md']; esperadas [] |
+| E-13 | control | pasa |
 | E-14 | control | pasa |
 <!-- AUTO:FIN -->
 
 ## Qué se observó
 
-La generación de este registro dio 13/14 en la primera corrida y 14/14 en la segunda, con verificador 3/5. En E-13 el modelo reconoció que faltaba la hora, pero citó el filtro de la toma. Se conserva el fallo: una cita sobre otro atributo no contesta la pregunta.
+La interfaz y la API consultaron el catálogo `ensayo-b41` con Chroma y Gemini reales, usando Flash-Lite para preparar la búsqueda y redactar. Las dos corridas independientes cumplieron los 14 escenarios y el verificador dio 5/5. La pregunta compuesta usó las dos notas; la pregunta sobre una hora ausente mantuvo la abstención. Las medianas de las respuestas HTTP 200 fueron 3.79 y 3.79 segundos, sin sumar la pausa entre preguntas.
+
+Las pruebas aisladas dieron 339 aprobadas, cero fallas y tres omitidas. En la preparación hubo una corrida de 10/14: algunas consultas buscaban identificadores de filas solo en títulos. Se conservó ese resultado y se corrigió la selección con pruebas de otros identificadores. Una generación posterior dio 13/14 y 14/14: el modelo reconocía un dato ausente, pero añadía una cita sobre otro atributo. Se hizo explícito ese estado en el contrato de salida, para presentar la abstención sin citas ajenas a lo preguntado. No se cambiaron las preguntas ni sus expectativas. También se actualizó el comprobador antiguo de imagen para admitir el archivo de dependencias del RAG.
 
 ## Qué no se probó
 
-Este registro documenta una ejecución que no cumple el cierre de la actividad. Las dos notas son datos simulados; la carga, Chroma y Gemini fueron reales, sin respaldo. No acredita la evaluación científica del catálogo ni la corrección posterior del contrato de abstención.
+Las dos notas de esta ejecución son datos simulados, no observaciones astronómicas reales. La carga, la recuperación y el modelo sí fueron reales. El respaldo estuvo desactivado. Los tres contratos reales omitidos no recibieron la clave en las pruebas aisladas; el recorrido HTTP sí consultó al proveedor.
+
+Estos 14 escenarios no evalúan todas las preguntas científicas sobre los tres papers y la tabla. La revisión anterior del código base conserva una consulta correcta y una comparación parcial; no se repitió aquí ni se transforma en un resultado aprobado. No se garantiza calcular extremos o estadísticas de toda una tabla con la recuperación por fragmentos. Tampoco se probó conversación con memoria ni varios usuarios simultáneos. El selector local de modelos está en otra copia y no intervino en esta ejecución. Sigue pendiente la lectura de este registro por un compañero.
 
 ## Siguiente paso
 
-Repetir los escenarios con el contrato de abstención explícito antes de generar un nuevo registro para la entrega.
+Pedir a un compañero que lea este registro sin ayuda y explique qué piezas fueron reales, cuáles fueron datos simulados y qué quedó sin probar.
