@@ -1,6 +1,6 @@
 # Bitácora de ajustes
 
-La medición preliminar más reciente de esta revisión local dio **14 de 14 escenarios** en modo real. Falta comprobar la repetición durante la generación del registro. Las preguntas, expectativas y fuentes exigidas no se cambiaron.
+La comprobación de preparación del 7 de diciembre dio **14 de 14 escenarios en dos corridas independientes** y **5 de 5** en el verificador de ejecución, en modo real. Las preguntas, expectativas y fuentes exigidas no se cambiaron. El registro automático conserva su propia medición posterior.
 
 Las filas 1 a 3 corresponden a la API de práctica anterior. Su descripción y sus pruebas se conservan completas en [el histórico](historico/pre_cierre_bitacora_ajustes.md). La fila 4 mide la selección de fuentes del RAG integrado, con las mismas dos notas simuladas y los 14 escenarios. Los papers no participan en estas corridas.
 
@@ -10,6 +10,7 @@ Las filas 1 a 3 corresponden a la API de práctica anterior. Su descripción y s
 | 2 | Faltaba comprobar si una regla para A2 inventaría respuestas y si otra redacción del intervalo funcionaba | escenarios de control | añadir E-13 y E-14 antes de probar otra regla; la cifra cambia de denominador y no representa una mejora | 10 de 12 | 11 de 14 | conservar |
 | 3 | E-06: otra redacción sobre el filtro A2 se abstenía | regla de reconocimiento | tratar cualquier pregunta con «A2» como pregunta sobre el filtro; E-06 pasó, pero E-13 recibió una cita que no contestaba la hora | 11 de 14 | 11 de 14 | descartar |
 | 4 | E-07 y E-10 se abstienen porque el plan del modelo deja fuera la tabla del filtro | selección de fuentes | buscar en todo el catálogo cuando la persona no ha delimitado documentos; una propuesta de la IA no crea esa restricción | 12 de 14 | 14 de 14 | conservar |
+| 5 | En la primera corrida de preparación E-04, E-06, E-10 y E-13 buscan una fila solo en el título y no encuentran el documento | selección estructurada de tablas | buscar identificadores también en las filas y aceptar tablas contenidas en documentos generales; pruebas con Sensor Y7 y valor 23 | 10 de 14 | 14 de 14 | conservar |
 
 ## Mediciones del cierre local
 
@@ -20,8 +21,14 @@ Las filas 1 a 3 corresponden a la API de práctica anterior. Su descripción y s
 
 La corrección no añade respuestas prefijadas. Una pregunta abierta busca también en los demás documentos del catálogo activo; las menciones explícitas siguen delimitando fuentes. Los catálogos no se mezclan entre sí. Las dos pruebas nuevas usan otros nombres y valores para comprobar que la solución no depende de A2 ni de diez minutos.
 
-## Qué falta comprobar
+## Preparación de la entrega, 7 de diciembre
 
-La tercera corrida es preliminar: no sustituye las dos corridas independientes del verificador de ejecución después de fijar el código. Tampoco demuestra una mejora científica sobre los tres papers y la tabla. Al cambiar la selección de pasajes habrá que repetir su evaluación antes de actualizar sus resultados.
+La primera corrida del código elegido dio 10/14 y el verificador 3/5; la segunda corrida no coincidió con la primera. El plan derivaba algunas consultas a la lectura estructurada, pero la selección solo buscaba el tema en títulos. Además, un archivo con una tabla podía quedar excluido por no estar clasificado como archivo de tipo tabla. Las trazas mostraron que el generador no recibió las filas en esos casos.
+
+Se corrigió ese límite de selección, sin cambiar expectativas ni incorporar respuestas prefijadas. Cuatro pruebas aisladas comprueban una fila con otro identificador, las clasificaciones del documento y una fila ausente. Después, las dos corridas nuevas dieron 14/14 y el verificador 5/5. Los archivos [antes](evidencia_b41/preparacion_20261207_antes.json) y [después](evidencia_b41/preparacion_20261207_despues.json) conservan ambas mediciones completas. La coincidencia se refiere a los criterios de los escenarios; la redacción del modelo puede variar.
+
+## Límites
+
+Los escenarios usan dos notas de ensayo y no demuestran una mejora científica sobre los tres papers y la tabla. Las dos consultas científicas conservadas de la versión base incluyen una respuesta correcta y otra parcial; no se convierten en aprobadas por estas mediciones del curso.
 
 E-13, la hora de A2 ausente, se conserva como control; no se cambió a una respuesta sobre el filtro. Las fallas del proveedor se registran como disponibilidad y no como información científica ausente.

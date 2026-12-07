@@ -166,6 +166,7 @@ Se conserva el volumen con los catálogos. Para continuar, usa el mismo identifi
 - **Catálogo vacío:** comprueba su nombre y volumen. Un clon nuevo necesita cargar las fuentes.
 - **Conteo bibliográfico o de artículos dudoso:** revisa la cabecera y delimitación de la guía. Un total desconocido no se convierte en cero.
 - **Respuesta incompleta:** revisa sus pasajes y [la traza de la consulta](docs/diagnostico_consultas.md). Una cita válida no certifica que se hayan utilizado todos los datos.
+- **Máximo, mínimo o estadística de toda una tabla:** la versión actual no garantiza esa operación. La selección de fragmentos no sustituye recorrer toda la columna, conservar su alcance y tratar los valores ausentes.
 
 ---
 
