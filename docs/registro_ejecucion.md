@@ -5,8 +5,8 @@
 
 | Campo | Valor |
 |---|---|
-| Fecha (UTC) | 2026-12-07 03:18:42 |
-| Commit del código | e1e9f5f (sin cambios) |
+| Fecha (UTC) | 2026-12-07 03:23:58 |
+| Commit del código | 527c963 (sin cambios) |
 | Python local (verificador) | 3.14.7 |
 | Imágenes | asistente-investigacion/api:0.7-b41 (healthy), sha256:f75bc832a128eb48bf82182752b508514fc48959d65770e4be1ce7d1606e46cb (healthy) |
 | Pausa entre escenarios | 5 segundos; fuera de la latencia HTTP |
