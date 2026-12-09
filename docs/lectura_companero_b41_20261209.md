@@ -1,12 +1,8 @@
-# Lectura de un colega del registro del Bloque 41
+# Lectura de mi registro del Bloque 41
 
-Revisor: colega de trabajo del autor.
+Le pedí a un colega de trabajo que leyera el registro sin una explicación mía y me dijera qué se había ejecutado, qué datos eran simulados y qué faltaba probar.
 
-Fecha y hora declaradas en la constancia recibida: 2026-12-09, 15:00 HSP (UTC-03:00).
-
-Documento leído: registro_ejecucion.md de la versión incorporada en c530004, con código medido 51d8329.
-
-El autor aportó la constancia reproducida abajo. Corresponde a una lectura del registro: no se le atribuye al colega una nueva ejecución de los verificadores, de Docker o de las pruebas. La revisión anterior del Bloque 38 es un antecedente distinto.
+La fecha que indicó fue el 9 de diciembre de 2026, a las 15:00 HSP (UTC-03:00). Leyó registro_ejecucion.md de la versión c530004, correspondiente al código 51d8329. Esta revisión fue una lectura del documento; no le pedí que instalara Docker ni repitiera las pruebas.
 
 ## Constancia recibida
 
@@ -30,25 +26,25 @@ El autor aportó la constancia reproducida abajo. Corresponde a una lectura del 
 > - Alcance: `51d8329` cubre un subconjunto; el selector de modelos queda fuera.
 > - "14/14 cumplidos" se lee como validación funcional y científica a la vez; solo sostiene lo primero.
 
-## Aclaraciones incorporadas
+## Qué aclaré después de la lectura
 
-Las observaciones se conservaron y se atendieron en las notas manuales del [registro](registro_ejecucion.md). Se mantuvieron intactos el código, el README, los escenarios, la bitácora, las mediciones y la zona automática.
+Conservé sus comentarios y corregí mis notas del [registro](registro_ejecucion.md):
 
-| Observación | Aclaración y decisión | Evidencia |
+| Lo que señaló | Qué aclaré | Dónde se puede comprobar |
 |---|---|---|
-| Siete iteraciones y seis conservadas | Se descartó la iteración 3; la 7 sí se conservó. La regla descartada trataba cualquier pregunta sobre A2 como una pregunta sobre su filtro y hacía fallar el control de la hora ausente. Se explica el recuento sin cambiar la tabla original. | Fila 3 de la [bitácora](bitacora_ajustes.md). |
-| Dos resultados de corridas distintos | El cierre corresponde a las dos corridas finales con veinte segundos de pausa: 14/14 y 14/14. El intento anterior con cinco segundos dio 13/14 y 14/14 y no se cuenta como aprobado. | [Medición final](evidencia_b41/medicion_cierre.md) e [intento anterior](evidencia_b41/revision_evidencia_429_20261207.md). |
-| Imágenes y estado healthy ambiguos | Son dos contenedores: la primera entrada identifica la imagen de la API; el identificador sha256 de la segunda corresponde a la interfaz. Healthy era el estado de cada contenedor en aquella ejecución, no una propiedad de una imagen sin ejecutar. | El generador ordena la salida por api e interfaz en registrar_ejecucion.py; las notas manuales ahora identifican ambas entradas. |
-| Gemini real frente a tres pruebas omitidas | La tabla de componentes describe la ruta HTTP registrada. La batería aislada se ejecutó con la clave vacía: pasó 363 pruebas y omitió los tres contratos que requieren proveedor real. Las dos corridas HTTP sí usaron Gemini. Se explicitan los dos ámbitos. | Función pruebas() de registrar_ejecucion.py y cifras originales del registro. |
-| Selector fuera del alcance | La exclusión es correcta y se conserva. El selector está en otra copia y no intervino en el cierre; no se añade para atender una observación documental. | Sección Qué no se probó del registro. |
-| 14/14 puede parecer una validación científica | La cifra corresponde a los criterios de catorce escenarios funcionales sobre dos notas simuladas. No acredita toda la funcionalidad del producto ni la corrección científica del catálogo de papers. | Escenarios originales y límites del registro. |
+| Siete ajustes y seis conservados | Descarté el ajuste 3 porque hacía responder sobre el filtro aunque se preguntara por la hora de A2. El ajuste 7 sí quedó. | [Bitácora](bitacora_ajustes.md). |
+| Dos resultados diferentes | El cierre usa las dos corridas con veinte segundos de pausa: 14/14 y 14/14. Dejé aparte el intento con cinco segundos, que tuvo un 429 del proveedor. | [Resultado final](evidencia_b41/medicion_cierre.md) e [intento anterior](evidencia_b41/revision_evidencia_429_20261207.md). |
+| No se distinguían las imágenes | La primera entrada es la API; el sha256 de la segunda identifica la interfaz. Son dos contenedores. Healthy era su estado durante la prueba. | Campo Imágenes y aclaración en el registro. |
+| Gemini real y tres pruebas omitidas | Las corridas HTTP usaron Gemini. La batería aislada se ejecutó sin clave y omitió los tres contratos que la necesitan. | Sección Qué no se probó del registro. |
+| El selector quedó fuera | Lo mantuve en otra copia. No formó parte de esta entrega. | Sección Qué no se probó del registro. |
+| 14/14 podía parecer una validación científica | Aclaré que son catorce casos funcionales sobre dos notas simuladas. Me falta evaluar de forma completa el catálogo científico. | Escenarios y límites del registro. |
 
-De las seis filas conservadas de la bitácora, cinco mejoran con el mismo denominador. La iteración 2 añade controles y pasa de doce a catorce escenarios; se conserva, pero no se cuenta como una mejora con el mismo conjunto. Esto explica también por qué el generador informa seis conservadas y el verificador de ejecución informa cinco mejoras.
+También expliqué el recuento de la bitácora: conservé seis ajustes, pero uno de ellos añadió casos y cambió el total de doce a catorce. El verificador cuenta como mejora solo los que mantienen el mismo conjunto; por eso informa cinco.
 
-## Resultado de esta lectura
+## Qué quedó de esta revisión
 
-La constancia identifica los componentes reales, los datos simulados, la ausencia de respaldo y los límites de lo probado. Sus seis observaciones de claridad quedaron registradas y dieron lugar a aclaraciones documentales. No se sustituyeron por una aprobación genérica ni se cambiaron las expectativas de las pruebas.
+Mi colega pudo identificar los componentes reales, los datos simulados y los límites de la prueba. Sus observaciones me sirvieron para explicar mejor los resultados.
 
-No consta una segunda lectura del colega después de estas aclaraciones. No se le atribuye aprobación de un texto que no ha comunicado haber leído.
+Después de aclarar mis notas comprobé que el registro siguiera cumpliendo sus seis condiciones. No cambié el código, el README, los escenarios, la bitácora ni la zona automática.
 
-La vigencia del registro se comprueba con verificar_registro.py después de incorporar estas notas. Los resultados de ejecución siguen perteneciendo al ensayo del 7 de diciembre; esta lectura no es una nueva corrida ni una evaluación científica.
+La constancia de arriba corresponde al texto que le envié originalmente. No tengo una segunda lectura suya de estas aclaraciones. Los resultados de las pruebas siguen siendo los de la ejecución del 7 de diciembre.

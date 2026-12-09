@@ -1,11 +1,18 @@
-# Estado de la versión del bloque 41
+# Estado del Bloque 41
 
-El código `51d8329` cumplió 14/14 en las dos corridas independientes, con el verificador de ejecución en 5/5 y el del registro en 6/6. La batería aislada dio 363 pruebas aprobadas, cero fallas y 3 omitidas. Las cifras y las respuestas completas están en [el registro](registro_ejecucion.md) y [su medición](evidencia_b41/medicion_cierre.md).
+Dejé el cierre del código 51d8329 con estos resultados:
 
-La revisión previa de evidencia quedó activada. E-13 se abstuvo sin fuentes en ambas corridas y E-07 conservó el intervalo y el filtro. Las preguntas y expectativas se mantuvieron. Se usaron veinte segundos entre preguntas; el [intento anterior con cinco segundos](evidencia_b41/revision_evidencia_429_20261207.md) encontró un 429 del proveedor y se conserva con su resultado fallido.
+- Dos corridas de 14/14 escenarios.
+- Verificador de ejecución: 5/5.
+- Verificador del registro: 6/6.
+- Batería aislada: 363 pruebas aprobadas, ninguna falla y tres omitidas.
 
-Este es el cierre técnico del ensayo, con dos notas simuladas y recuperación y modelo reales. No certifica todas las consultas científicas ni capacidad bajo carga. El README conserva el esquema de arquitectura y explica la carga y persistencia del catálogo propio. La revisión de entrega previa dio 7/7 y secretos 5/5 en ambas imágenes.
+Guardé las respuestas en [el registro](registro_ejecucion.md) y [la medición completa](evidencia_b41/medicion_cierre.md). En las dos corridas E-13 se abstuvo sin fuentes y E-07 respondió el intervalo y el filtro.
 
-Se recibió la [constancia de lectura de un colega](lectura_companero_b41_20261209.md), con fecha y hora declaradas del 9 de diciembre de 2026 a las 15:00 UTC-03:00. Identificó qué fue real, qué datos eran simulados y qué quedó sin probar. Sus seis observaciones de claridad se conservaron y se atendieron en las notas manuales del registro, sin cambiar el código ni la zona automática. No se le atribuye una segunda lectura posterior de las aclaraciones.
+Para esas pruebas usé una pausa de veinte segundos entre preguntas. Conservé también [el intento con cinco segundos](evidencia_b41/revision_evidencia_429_20261207.md), que recibió un 429 del proveedor.
 
-La lectura pendiente del Bloque 41 ya está registrada; la revisión anterior del Bloque 38 sigue siendo un antecedente distinto. La publicación continúa a decisión del autor. No se hizo push.
+El ensayo usa dos notas simuladas con la aplicación y el modelo reales. Me falta comprobar de forma completa las respuestas científicas y el comportamiento con varios usuarios. La imagen de la API dio 6/6 y la revisión de entrega previa, 7/7, con secretos 5/5 en ambas imágenes.
+
+Le pedí a un colega de trabajo que leyera el registro y guardé [su constancia](lectura_companero_b41_20261209.md). Aclaré los seis puntos que me señaló. Dejé intactos el código y la parte automática del registro.
+
+Publiqué la primera versión con esa lectura en GitHub el 9 de diciembre, en el commit 05e62f3. Después revisé la redacción de mis notas para explicar el trabajo con más claridad. El siguiente paso es enviar la entrega en la plataforma del curso.

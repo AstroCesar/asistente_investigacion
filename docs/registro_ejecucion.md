@@ -51,31 +51,33 @@
 
 ## Qué se observó
 
-Este registro corresponde al ensayo funcional del código 51d8329 sobre las dos notas simuladas. Las dos corridas finales, con veinte segundos de pausa entre escenarios, cumplieron 14/14 y el verificador de ejecución terminó en 5/5. Sus respuestas completas están en [la medición final](evidencia_b41/medicion_cierre.md). Esas son las corridas que sustentan las cifras de arriba; no certifican todas las funciones ni la calidad científica del catálogo de papers.
+Para este cierre probé el código 51d8329 con las dos notas de ensayo. En las dos corridas finales obtuve 14/14 y el verificador de ejecución terminó en 5/5. Dejé veinte segundos entre preguntas para espaciar las consultas al proveedor. Guardé las respuestas completas en [la medición final](evidencia_b41/medicion_cierre.md).
 
-E-13 se abstuvo sin fuentes en ambas y E-07 conservó el intervalo y el filtro. Las expectativas se mantuvieron. El intento anterior con cinco segundos de pausa dio 13/14 y 14/14 por un 429 del proveedor en E-05; se conserva en [la medición de disponibilidad](evidencia_b41/revision_evidencia_429_20261207.md) y no se cuenta como un cierre aprobado. Las medianas de las consultas HTTP 200 finales fueron 16.2 y 15.1 segundos; excluyen la pausa. Espaciar la prueba no demuestra capacidad bajo carga ni elimina los límites del proveedor.
+En E-13, la pregunta sobre una hora que las notas no informan, la app respondió sin inventar el dato y sin citar otro atributo. En E-07 reunió el intervalo y el filtro, con sus dos fuentes. Mantuve las preguntas y los resultados esperados.
 
-De las siete iteraciones de [la bitácora](bitacora_ajustes.md), se descartó la 3: la regla que trataba cualquier pregunta sobre A2 como una pregunta sobre el filtro hacía fallar el control de la hora ausente. Las otras seis, incluida la 7, se conservaron. Cinco mejoraron con el mismo denominador; la 2 añadió controles y cambió de doce a catorce escenarios.
+Antes había probado una pausa de cinco segundos. Ese intento dio 13/14 y 14/14 porque el proveedor devolvió un 429 en E-05. Lo dejé guardado en [la medición anterior](evidencia_b41/revision_evidencia_429_20261207.md). El resultado final de este registro corresponde a las dos corridas con veinte segundos de pausa. Las medianas de respuesta fueron 16,2 y 15,1 segundos, sin contar esa espera.
 
-El campo Imágenes de arriba contiene dos entradas, ordenadas por servicio:
+De los siete ajustes de [la bitácora](bitacora_ajustes.md), conservé seis y descarté el número 3: tratar cualquier pregunta sobre A2 como una pregunta sobre su filtro hacía fallar el caso de la hora ausente. La iteración 7 sí quedó incorporada. La número 2 añadió controles y pasó de doce a catorce escenarios; por eso el verificador cuenta cinco mejoras con el mismo conjunto, aunque haya seis ajustes conservados.
 
-| Servicio | Imagen identificada en la zona automática | Estado del contenedor en la ejecución |
+En el campo Imágenes aparecen dos contenedores, en este orden:
+
+| Servicio | Cómo aparece su imagen en el registro | Estado durante la prueba |
 |---|---|---|
-| API | Primera entrada: asistente-investigacion/api:0.8-b41 | healthy |
-| Interfaz | Segunda entrada: el identificador sha256 que comienza por f75bc832 | healthy |
+| API | asistente-investigacion/api:0.8-b41 | healthy |
+| Interfaz | Identificador sha256 que comienza por f75bc832 | healthy |
 
-Son dos contenedores distintos. Healthy describe su estado en aquella ejecución, no una propiedad de una imagen sin ejecutar.
+Healthy era el estado de cada contenedor en esa ejecución.
 
 ## Qué no se probó
 
-La tabla Componentes describe el recorrido HTTP registrado. En él fueron reales la interfaz, la API, la carga persistente, Chroma, Gemini y la revisión de evidencia; solo plan_transito.txt y registro_sesion.md eran datos simulados. No se usó respaldo.
+Usé la interfaz, la API, la carga persistente, Chroma, Gemini y la revisión de evidencia reales. Solo los datos de plan_transito.txt y registro_sesion.md eran simulados. No usé el componente de respaldo.
 
-La batería aislada es otra comprobación: pasó 363 pruebas, no tuvo fallas y omitió tres contratos que requieren proveedor real porque se ejecutó sin clave. Esas tres omisiones no describen las dos corridas HTTP, que sí usaron Gemini. Los dos ámbitos no se suman como una misma validación del proveedor.
+También ejecuté la batería aislada: pasaron 363 pruebas, ninguna falló y quedaron tres omitidas. Esos tres contratos necesitan una clave real y la batería se ejecutó sin ella. Las consultas HTTP de las dos corridas sí usaron Gemini.
 
-Las ocho sondas de contexto fijo dieron 8/8, pero no sustituyen una evaluación completa de los tres papers y la tabla. Este cierre no certifica todas las interpretaciones científicas, operaciones sobre columnas completas ni atención simultánea a varios usuarios. El selector de modelos está en otra copia y no participó.
+Estas pruebas comprueban los catorce casos del curso. Todavía me falta una evaluación completa de las respuestas sobre los tres papers y la tabla. Las ocho pruebas con contexto fijo dieron 8/8, pero no cubren toda la búsqueda científica. Tampoco probé cálculos sobre columnas completas, varios usuarios a la vez ni capacidad bajo carga. El selector de modelos está en otra copia y no participó.
 
-Se recibió la [constancia de lectura de un colega](lectura_companero_b41_20261209.md), con fecha y hora declaradas del 9 de diciembre de 2026 a las 15:00 UTC-03:00. Identificó las piezas reales, los datos simulados y los límites; sus seis observaciones motivaron estas aclaraciones manuales. No se le atribuyen nuevas ejecuciones ni una segunda lectura posterior. No se repitieron los escenarios ni la batería para esta actualización documental y la zona automática se conservó intacta.
+Le pasé el registro a un colega de trabajo. Me envió su [constancia de lectura](lectura_companero_b41_20261209.md), fechada el 9 de diciembre de 2026 a las 15:00 UTC-03:00, y aclaré los seis puntos que señaló. Su lectura fue sobre la versión anterior a estas aclaraciones. Para corregir mis notas no repetí las consultas al proveedor ni cambié la zona automática.
 
 ## Siguiente paso
 
-Publicar, con autorización del autor, la versión del cierre del Bloque 41 identificada por este registro.
+Voy a entregar esta versión en la plataforma del curso, con el enlace del repositorio y los resultados de los dos verificadores.
