@@ -51,16 +51,31 @@
 
 ## Qué se observó
 
-Las dos corridas cumplieron 14/14 y el verificador de ejecución terminó en 5/5. E-13 se abstuvo sin fuentes en ambas; la pregunta compuesta E-07 conservó el intervalo y el filtro. Las expectativas son las mismas. La batería aislada dio 363 pruebas aprobadas, ninguna falla y 3 omitidas.
+Este registro corresponde al ensayo funcional del código 51d8329 sobre las dos notas simuladas. Las dos corridas finales, con veinte segundos de pausa entre escenarios, cumplieron 14/14 y el verificador de ejecución terminó en 5/5. Sus respuestas completas están en [la medición final](evidencia_b41/medicion_cierre.md). Esas son las corridas que sustentan las cifras de arriba; no certifican todas las funciones ni la calidad científica del catálogo de papers.
 
-Las consultas HTTP 200 tuvieron medianas de 16.2 y 15.1 segundos. Esas medidas incluyen las llamadas del recorrido y excluyen la pausa de veinte segundos entre preguntas. Con cinco segundos de pausa, el intento anterior dio 13/14 y 14/14 por un 429 del proveedor en E-05; se conserva completo en [la medición de disponibilidad](evidencia_b41/revision_evidencia_429_20261207.md). Espaciar la prueba no demuestra capacidad bajo carga ni elimina los límites del proveedor.
+E-13 se abstuvo sin fuentes en ambas y E-07 conservó el intervalo y el filtro. Las expectativas se mantuvieron. El intento anterior con cinco segundos de pausa dio 13/14 y 14/14 por un 429 del proveedor en E-05; se conserva en [la medición de disponibilidad](evidencia_b41/revision_evidencia_429_20261207.md) y no se cuenta como un cierre aprobado. Las medianas de las consultas HTTP 200 finales fueron 16.2 y 15.1 segundos; excluyen la pausa. Espaciar la prueba no demuestra capacidad bajo carga ni elimina los límites del proveedor.
+
+De las siete iteraciones de [la bitácora](bitacora_ajustes.md), se descartó la 3: la regla que trataba cualquier pregunta sobre A2 como una pregunta sobre el filtro hacía fallar el control de la hora ausente. Las otras seis, incluida la 7, se conservaron. Cinco mejoraron con el mismo denominador; la 2 añadió controles y cambió de doce a catorce escenarios.
+
+El campo Imágenes de arriba contiene dos entradas, ordenadas por servicio:
+
+| Servicio | Imagen identificada en la zona automática | Estado del contenedor en la ejecución |
+|---|---|---|
+| API | Primera entrada: asistente-investigacion/api:0.8-b41 | healthy |
+| Interfaz | Segunda entrada: el identificador sha256 que comienza por f75bc832 | healthy |
+
+Son dos contenedores distintos. Healthy describe su estado en aquella ejecución, no una propiedad de una imagen sin ejecutar.
 
 ## Qué no se probó
 
-Se usaron dos notas simuladas en el catálogo de ensayo. La carga, Chroma, Gemini y la revisión de evidencia fueron reales; no se usó respaldo. Los tres contratos reales omitidos no recibieron clave en la batería aislada, mientras que las consultas HTTP sí usaron al proveedor.
+La tabla Componentes describe el recorrido HTTP registrado. En él fueron reales la interfaz, la API, la carga persistente, Chroma, Gemini y la revisión de evidencia; solo plan_transito.txt y registro_sesion.md eran datos simulados. No se usó respaldo.
 
-Las ocho sondas de contexto fijo dieron 8/8, pero no sustituyen una evaluación completa de los tres papers y la tabla. Este cierre no certifica todas las interpretaciones científicas, operaciones sobre columnas completas ni atención simultánea a varios usuarios. El selector de modelos está en otra copia y no participó. Sigue pendiente la lectura del registro actual por un compañero; la revisión del bloque 38 no la sustituye.
+La batería aislada es otra comprobación: pasó 363 pruebas, no tuvo fallas y omitió tres contratos que requieren proveedor real porque se ejecutó sin clave. Esas tres omisiones no describen las dos corridas HTTP, que sí usaron Gemini. Los dos ámbitos no se suman como una misma validación del proveedor.
+
+Las ocho sondas de contexto fijo dieron 8/8, pero no sustituyen una evaluación completa de los tres papers y la tabla. Este cierre no certifica todas las interpretaciones científicas, operaciones sobre columnas completas ni atención simultánea a varios usuarios. El selector de modelos está en otra copia y no participó.
+
+Se recibió la [constancia de lectura de un colega](lectura_companero_b41_20261209.md), con fecha y hora declaradas del 9 de diciembre de 2026 a las 15:00 UTC-03:00. Identificó las piezas reales, los datos simulados y los límites; sus seis observaciones motivaron estas aclaraciones manuales. No se le atribuyen nuevas ejecuciones ni una segunda lectura posterior. No se repitieron los escenarios ni la batería para esta actualización documental y la zona automática se conservó intacta.
 
 ## Siguiente paso
 
-Pedir a un compañero que lea este registro sin ayuda y explique qué piezas fueron reales, qué datos eran simulados y qué quedó sin probar.
+Publicar, con autorización del autor, la versión del cierre del Bloque 41 identificada por este registro.

@@ -27,6 +27,10 @@ El catálogo científico es distinto del ensayo: contiene tres papers y una tabl
 
 Para volver atrás se recupera una carpeta y un volumen nuevos. También se puede desactivar únicamente la revisión con `RAG_VERIFICAR_EVIDENCIA=0` y recrear la API. No se modificó el proyecto original ni se borró su catálogo.
 
-## Pendiente antes de entregar
+## Lectura del registro y publicación
 
-Falta la lectura del registro actual por un compañero sin ayuda y registrar lo que efectivamente observe. La revisión del bloque 38 no la sustituye. No se hizo push; la preparación sigue local.
+La [constancia recibida del colega](lectura_companero_b41_20261209.md) declara lectura el 9 de diciembre de 2026 a las 15:00 UTC-03:00. Identificó las piezas reales, las dos notas simuladas y los límites del ensayo. Se conservaron sus seis observaciones y se incorporaron aclaraciones en las notas manuales: iteración descartada, corridas finales, imágenes por servicio, pruebas aisladas frente a consultas HTTP y alcance funcional.
+
+La zona automática, el código, el README, los escenarios, la bitácora y los datos medidos se conservaron. El README fijado antes de medir mantiene la referencia a aquella lectura pendiente; su recepción y sus observaciones se documentan aquí y en el registro. Esta actualización documental no atribuye al colega nuevas ejecuciones ni una segunda lectura posterior.
+
+La lectura requerida del Bloque 41 queda registrada. La revisión del Bloque 38 no se usó como sustituto. Falta publicar la versión elegida cuando el autor lo autorice y realizar la entrega en la plataforma. No se hizo push.

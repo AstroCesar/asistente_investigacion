@@ -6,4 +6,6 @@ La revisión previa de evidencia quedó activada. E-13 se abstuvo sin fuentes en
 
 Este es el cierre técnico del ensayo, con dos notas simuladas y recuperación y modelo reales. No certifica todas las consultas científicas ni capacidad bajo carga. El README conserva el esquema de arquitectura y explica la carga y persistencia del catálogo propio. La revisión de entrega previa dio 7/7 y secretos 5/5 en ambas imágenes.
 
-Falta que un compañero lea el registro actual sin ayuda y explique qué piezas eran reales y qué quedó sin probar. La revisión anterior del bloque 38 no sustituye esa lectura. La publicación sigue a decisión del autor. No se hizo push.
+Se recibió la [constancia de lectura de un colega](lectura_companero_b41_20261209.md), con fecha y hora declaradas del 9 de diciembre de 2026 a las 15:00 UTC-03:00. Identificó qué fue real, qué datos eran simulados y qué quedó sin probar. Sus seis observaciones de claridad se conservaron y se atendieron en las notas manuales del registro, sin cambiar el código ni la zona automática. No se le atribuye una segunda lectura posterior de las aclaraciones.
+
+La lectura pendiente del Bloque 41 ya está registrada; la revisión anterior del Bloque 38 sigue siendo un antecedente distinto. La publicación continúa a decisión del autor. No se hizo push.

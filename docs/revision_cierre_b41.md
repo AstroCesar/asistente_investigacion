@@ -1,5 +1,7 @@
 # Revisión local del Bloque 41
 
+**Antecedente del cierre anterior:** el texto que sigue corresponde al código 50dc619 y sus 201 pruebas aprobadas. Se conserva sin trasladar sus cifras a la versión actual. El estado vigente está en [el control del Bloque 41](control_bloque41.md), [su registro](registro_ejecucion.md) y [la lectura del colega recibida el 9 de diciembre](lectura_companero_b41_20261209.md).
+
 Estado: **comprobaciones técnicas completas en esta copia**. La lectura del nuevo registro por otra persona y la promoción al proyecto principal quedan pendientes. No se publicó nada.
 
 ## Qué se comprobó
