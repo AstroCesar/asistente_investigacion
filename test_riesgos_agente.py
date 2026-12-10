@@ -1,3 +1,13 @@
+import pytest
+
+# Estas pruebas son del Gate 2 y necesitan el entorno de
+# requirements-gate2.txt, que trae langgraph y langchain-classic. El
+# entorno del RAG, requirements-dev.txt, no las lleva. Sin esto, pytest
+# no puede ni cargar el archivo y se lleva por delante toda la suite.
+# Con esto se marcan como saltadas, y vuelven a ejecutarse solas en
+# cuanto el entorno del Gate 2 este instalado.
+pytest.importorskip("langchain_classic")
+
 import agente_con_herramientas as agente
 
 
