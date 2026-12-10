@@ -1,9 +1,11 @@
 """Reglas de práctica del modo simulado; el modo real usa servicio/rag.py."""
 
+import logging
 import re
 import unicodedata
 from uuid import uuid4
 
+logger = logging.getLogger("servicio")
 
 SIN_CONTEXTO = "No tengo información suficiente y verificada para responder esto."
 
@@ -54,6 +56,26 @@ def guardar_documento(nombre: str | None, contenido: bytes) -> dict:
     }
 
 
+def documentos_limpios() -> dict[str, str]:
+    """Los documentos cargados, sin los que traen órdenes como datos.
+
+    Punto de control 2. Mi instrucción del modelo ya dice que los
+    fragmentos son datos y nunca órdenes, pero una instrucción es una
+    petición al modelo, no una defensa: esto lo descarta antes.
+
+    Registro la fuente y la regla, nunca el texto del documento.
+    """
+    from servicio import seguridad
+    limpios = {}
+    for fuente, texto in _documentos.items():
+        regla = seguridad.detectar_inyeccion(texto)
+        if regla:
+            logger.warning("documento descartado fuente=%s regla=%s", fuente, regla)
+        else:
+            limpios[fuente] = texto
+    return limpios
+
+
 def responder(pregunta: str) -> tuple[str, list[str]]:
     # Solo normaliza la comparación de estas preguntas de práctica.
     consulta = "".join(
@@ -64,7 +86,7 @@ def responder(pregunta: str) -> tuple[str, list[str]]:
     pregunta_filtro = "¿que filtro figura en la toma a2?"
     if consulta not in (pregunta_intervalo, pregunta_filtro):
         return SIN_CONTEXTO, []
-    for fuente, texto in _documentos.items():
+    for fuente, texto in documentos_limpios().items():
         if consulta == pregunta_intervalo:
             if re.search(r"\bno\s+se\s+planifican\s+tomas\s+cada\b", texto, re.IGNORECASE):
                 continue

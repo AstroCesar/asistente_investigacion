@@ -72,7 +72,7 @@ def comparar(traza, corpus, baseline_capturada=False):
         from servicio.comparacion import filtrar_propiedad
         contexto = filtrar_propiedad(contexto, d["consultas"], tema)
     return {
-        "traza_id": traza["id"], "pregunta": traza["pregunta"], "objetivo": d["objetivo"],
+        "traza_id": traza["id"], "pregunta": traza.get("pregunta", ""), "objetivo": d["objetivo"],
         "antes": {"seleccion": e["seleccion"], "contexto": original},
         "despues": {"seleccion": nueva, "contexto": contexto},
         "contexto_real_reproducido": True,

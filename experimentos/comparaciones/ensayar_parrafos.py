@@ -60,7 +60,7 @@ def ensayar(traza, corpus, estructuras):
             assert f["texto"] == s["texto"][p["inicio"]:p["fin"]]
             verificados.append({"fuente": f["fuente"], "seccion": s["titulo"], "caracteres": len(f["texto"])})
     assert sum(len(f["texto"]) for f in despues) <= max(24000, sum(len(f["texto"]) for f in antes))
-    return {"traza": traza["id"], "pregunta": traza["pregunta"], "contexto_anterior_reproducido": True,
+    return {"traza": traza["id"], "pregunta": traza.get("pregunta", ""), "contexto_anterior_reproducido": True,
             "antes": antes, "despues": despues, "parrafos_literales_verificados": verificados,
             "pasajes": {"antes": len(antes), "despues": len(despues)},
             "caracteres": {"antes": sum(len(f["texto"]) for f in antes),

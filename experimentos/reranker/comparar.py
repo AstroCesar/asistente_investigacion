@@ -240,14 +240,14 @@ def main():
     for caso in casos:
         traza = json.loads((args.entradas / caso["traza"]).read_text(encoding="utf-8"))
         pool, base, produccion = preparar_pool(traza)
-        consulta = traza["pregunta"] + "\n" + "\n".join(etapas(traza)["fuentes_candidatas"]["consultas"][:2])
+        consulta = traza.get("pregunta", "") + "\n" + "\n".join(etapas(traza)["fuentes_candidatas"]["consultas"][:2])
         ordenados, medida = modelo.ordenar(consulta, pool)
         cantidad = len(base)
         alternativas = {"produccion_capturada": produccion, "actual_mismo_pool": base, "reranker_mismo_pool": ordenados[:cantidad]}
         contexto_capturado = etapas(traza).get("entrada_modelo", {}).get("fragmentos")
         def preparar_contexto(nombre, seleccion):
             return contexto_capturado if nombre == "produccion_capturada" and contexto_capturado is not None else contexto(seleccion, traza, ventanas)
-        resultados.append({"id": caso["id"], "pregunta": traza["pregunta"], "traza": traza["id"],
+        resultados.append({"id": caso["id"], "pregunta": traza.get("pregunta", ""), "traza": traza["id"],
             "sha256_traza": hashlib.sha256((args.entradas / caso["traza"]).read_bytes()).hexdigest(),
             "candidatos": len(pool), "seleccionados": cantidad, "medida_reranker": medida,
             "metodos": {nombre: {"ids": [u["id"] for u in seleccion],

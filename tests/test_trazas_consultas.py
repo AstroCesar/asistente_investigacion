@@ -112,7 +112,11 @@ def test_consultas_simultaneas_no_mezclan_sus_etapas(entorno):
         list(ejecutor.map(consultar, ["uno", "dos"]))
     registros = [json.loads(p.read_text(encoding="utf-8")) for p in entorno.glob("*.json")]
     assert len(registros) == 2 and len({r["id"] for r in registros}) == 2
-    assert all(r["etapas"][0]["datos"]["nombre"] == r["pregunta"] for r in registros)
+    # La traza ya no guarda el texto de la pregunta, solo su longitud,
+    # asi que compruebo lo mismo sin el: cada traza conserva sus propios
+    # datos y ninguna se mezclo con la otra.
+    assert {r["etapas"][0]["datos"]["nombre"] for r in registros} == {"uno", "dos"}
+    assert all(r["pregunta_longitud"] == 3 for r in registros)
 
 
 def test_una_falla_de_escritura_no_reemplaza_la_respuesta_de_la_app(entorno, monkeypatch, caplog):
@@ -142,4 +146,6 @@ def test_se_puede_desactivar_y_leer_el_ultimo_registro_sin_proveedor(entorno, mo
         trazas.anotar("dato", "no guardar")
     assert len(list(entorno.glob("*.json"))) == 1
     assert trazas.main([]) == 0
-    assert json.loads(capsys.readouterr().out)["pregunta"] == "primera"
+    guardado = json.loads(capsys.readouterr().out)
+    assert guardado["pregunta_longitud"] == len("primera")
+    assert guardado["etapas"] == ["plan"]

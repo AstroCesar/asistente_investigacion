@@ -35,7 +35,7 @@ def documentos_del_plan(catalogo, plan, documentos):
 
 
 def consultar(catalogo, plan, documentos):
-    from servicio.rag import presentar_respuesta
+    from servicio.rag import presentar_respuesta, sin_fragmentos_sospechosos
 
     if plan.elemento not in {"referencias", "secciones", "tablas"} or plan.operacion not in {"contar", "listar", "leer", "comparar"}:
         return {"respuesta": "No está disponible esa operación sobre los documentos.", "fuentes": [], "evidencias": []}
@@ -118,4 +118,7 @@ def consultar(catalogo, plan, documentos):
     if not fragmentos or (plan.operacion == "comparar" and len(fragmentos) < len(elegidos)):
         return {"respuesta": "No se encontraron todas las secciones solicitadas en los archivos seleccionados.\n" + "\n".join(detalles),
                 "fuentes": [], "evidencias": []}
+    # Capa 2 tambien en esta rama: aqui los fragmentos son secciones
+    # enteras del documento, asi que es la puerta mas ancha de las tres.
+    fragmentos = sin_fragmentos_sospechosos(fragmentos)
     return presentar_respuesta(catalogo.proveedor.generar(plan.pregunta, fragmentos), fragmentos)

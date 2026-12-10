@@ -75,7 +75,12 @@ def consulta(pregunta):
     fecha = datetime.now(timezone.utc)
     traza = {"version": "traza-consulta-v1", "id": uuid4().hex,
              "fecha_utc": fecha.isoformat(), "fecha_utc_archivo": fecha.strftime("%Y%m%dT%H%M%S.%fZ"),
-             "pregunta": pregunta, "catalogo": os.getenv("RAG_CATALOGO", "ensayo"),
+             # La traza guarda lo que sirve para depurar sin el texto: la
+             # longitud. RNF-01 y CA-08 de mi ficha lo piden, y compose.yaml
+             # enciende las trazas en el contenedor, asi que aqui se escribiria
+             # en disco la pregunta de una persona real.
+             "pregunta_longitud": len(pregunta),
+             "catalogo": os.getenv("RAG_CATALOGO", "ensayo"),
              "codigo_sha256": codigo(), "etapas": [], "captura_incompleta": False}
     token = _actual.set(traza)
     inicio = time.monotonic()
@@ -101,7 +106,7 @@ def consulta(pregunta):
 def resumir(traza):
     etapas = {e["etapa"]: e["datos"] for e in traza["etapas"]}
     contexto = etapas.get("entrada_modelo", {}).get("fragmentos", [])
-    return {k: traza.get(k) for k in ("id", "fecha_utc", "catalogo", "pregunta", "estado", "duracion_ms", "captura_incompleta", "error")} | {
+    return {k: traza.get(k) for k in ("id", "fecha_utc", "catalogo", "pregunta_longitud", "estado", "duracion_ms", "captura_incompleta", "error")} | {
         "etapas": [e["etapa"] for e in traza["etapas"]],
         "plan": etapas.get("plan"), "pasajes_modelo": len(contexto),
         "fuentes_modelo": sorted({f["fuente"] for f in contexto}),

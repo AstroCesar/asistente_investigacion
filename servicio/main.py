@@ -1,12 +1,13 @@
 """Rutas HTTP para cargar documentos y consultar el catálogo activo."""
 
+import logging
 import os
 from typing import Annotated
 
 from fastapi import FastAPI, File, HTTPException, Path, UploadFile
 from fastapi.responses import JSONResponse
 
-from servicio import config, logica, respaldo, trazas
+from servicio import config, logica, respaldo, seguridad, trazas
 from servicio.errores import registrar
 from servicio.fallos_proveedor import motivo_fallo
 from servicio.esquemas import Consulta, DocumentoCargado, ErrorRespuesta, Respuesta, Salud
@@ -22,6 +23,8 @@ app = FastAPI(
     ),
 )
 registrar(app)
+
+logger = logging.getLogger("servicio")
 
 
 ERROR_400 = {"model": ErrorRespuesta, "description": "Archivo inválido."}
@@ -117,10 +120,36 @@ def ver_documento(
 )
 def consultar(consulta: Consulta):
     """Consulta los pasajes del catálogo o las reglas de práctica según el modo activo."""
+    # Punto de control 1: la pregunta, antes que nada. Va aquí y no
+    # dentro de _consultar porque trazas.consulta() ya escribe la
+    # pregunta en disco, y una pregunta rechazada no debería llegar a
+    # escribirse. Registro la regla y la longitud, nunca el texto.
+    regla = seguridad.detectar_inyeccion(consulta.pregunta)
+    if regla:
+        logger.warning("pregunta rechazada regla=%s longitud=%d", regla, len(consulta.pregunta))
+        return Respuesta(respuesta=seguridad.RECHAZO, fuentes=[])
     with trazas.consulta(consulta.pregunta):
-        resultado = _consultar(consulta)
+        resultado = _limpiar_salida(_consultar(consulta))
         trazas.anotar("respuesta_api", resultado.model_dump(exclude_none=True))
         return resultado
+
+
+def _limpiar_salida(resultado: Respuesta) -> Respuesta:
+    """Punto de control 3: lo que sale, justo antes de devolverlo.
+
+    Limpio la respuesta y también el extracto de cada evidencia: una
+    orden escondida en un fragmento saldría por ahí aunque el texto de
+    la respuesta esté limpio (servicio/rag.py:148).
+    """
+    internos = seguridad.lo_interno()
+    cambios = {"respuesta": seguridad.limpiar_salida(resultado.respuesta, internos=internos)}
+    if resultado.evidencias:
+        cambios["evidencias"] = [
+            {**e, "extracto": seguridad.limpiar_salida(e["extracto"], internos=internos)}
+            if "extracto" in e else e
+            for e in resultado.evidencias
+        ]
+    return resultado.model_copy(update=cambios)
 
 
 def _consultar(consulta: Consulta):

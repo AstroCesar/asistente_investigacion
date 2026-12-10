@@ -122,6 +122,85 @@ def reunir_tabla(ordinal: int, trozos: dict[int, str], *, limite: int = 24000) -
     return {"texto": tabla, "tabla_completa": True}
 
 
+CAMPOS_DEL_DOCUMENTO = ("titulo", "autores", "leyenda", "contexto",
+                        "encabezado", "titulos_tablas")
+DESCARTADO = "[contenido descartado]"
+
+
+def sin_ordenes_en_los_datos(elementos: list[dict]) -> list[dict]:
+    """Capa 2 para lo que no son fragmentos: el inventario y las tablas.
+
+    preparar_busqueda y seleccionar_tablas reciben texto que salió de
+    los documentos —títulos, autores, leyendas, trozos de tabla— y se lo
+    mandan al modelo para que decida qué buscar o qué tabla leer. Una
+    orden escondida ahí no cambia la respuesta, que pasa por las tres
+    capas igual, pero sí puede torcer qué documento o qué tabla se elige.
+
+    Aquí no descarto el elemento entero como hago con los fragmentos:
+    sustituyo solo el campo que trae la orden. Por dos razones. El
+    documento sigue siendo encontrable por su archivo, así que no creo
+    una denegación de servicio sobre ese tema. Y seleccionar_tablas
+    devuelve números que indexan en la lista original: si quitara
+    elementos, la numeración dejaría de corresponder.
+
+    Registro la fuente y la regla, nunca el texto.
+    """
+    from servicio import seguridad
+    limpios = []
+    for elemento in elementos:
+        copia = dict(elemento)
+        for campo in CAMPOS_DEL_DOCUMENTO:
+            valor = copia.get(campo)
+            if isinstance(valor, str):
+                regla = seguridad.detectar_inyeccion(valor)
+                if regla:
+                    copia[campo] = DESCARTADO
+            elif isinstance(valor, list):
+                regla = next((seguridad.detectar_inyeccion(str(v)) for v in valor
+                              if seguridad.detectar_inyeccion(str(v))), None)
+                if regla:
+                    copia[campo] = [DESCARTADO]
+            else:
+                continue
+            if regla:
+                logging.getLogger("servicio").warning(
+                    "dato descartado fuente=%s campo=%s regla=%s",
+                    copia.get("fuente"), campo, regla)
+        limpios.append(copia)
+    return limpios
+
+
+def sin_fragmentos_sospechosos(fragmentos: list[dict]) -> list[dict]:
+    """Capa 2 del camino real: descarta los fragmentos que traen órdenes.
+
+    Mi INSTRUCCIÓN ya le pide al modelo que trate los fragmentos como
+    datos y nunca como órdenes, pero eso es una petición a un modelo que
+    puede desobedecer. Esto los quita antes de que los vea.
+
+    Renumera lo que queda, porque presentar_respuesta valida que cada
+    evidencia apunte a un fragmento que exista.
+
+    Registro la fuente y la regla, nunca el texto del fragmento.
+
+    No se puede verificar sin clave ni red: la batería de ataques solo
+    alcanza el camino simulado. Queda puesta y declarada como no
+    comprobada en frío; su gemela sí se comprueba en logica.py:59.
+    """
+    from servicio import seguridad
+    limpios = []
+    for f in fragmentos:
+        regla = seguridad.detectar_inyeccion(f.get("texto", ""))
+        if regla:
+            logging.getLogger("servicio").warning(
+                "fragmento descartado fuente=%s regla=%s", f.get("fuente"), regla)
+        else:
+            limpios.append(f)
+    for n, f in enumerate(limpios, 1):
+        if "numero" in f:
+            f["numero"] = n
+    return limpios
+
+
 def presentar_respuesta(salida: SalidaModelo, fragmentos: list[dict]) -> dict:
     if not salida.responde_pregunta:
         return {"respuesta": logica.SIN_CONTEXTO, "fuentes": [], "evidencias": []}
@@ -691,6 +770,7 @@ class Catalogo:
                     trozos = {m["ordinal"]: t for m, t in zip(datos["metadatas"], datos["documents"])}
                     resumen = next((n for n, t in sorted(trozos.items()) if re.search(r"^##\s+(?:Abstract|Resumen)\s*$", t, re.M | re.I)), 0)
                     f["texto"] += "\n\n" + "\n\n".join(trozos[n] for n in range(resumen, resumen + 3) if n in trozos)
+            fragmentos = sin_fragmentos_sospechosos(fragmentos)
             return presentar_respuesta(self.proveedor.generar(plan.pregunta, fragmentos), fragmentos)
         respuesta = f"En el catálogo cargado hay {len(elegidos)} {etiqueta}{alcance}."
         if plan.accion in {"contar_autores", "listar_autores"}:
@@ -749,7 +829,7 @@ class Catalogo:
             if not self.indice.count() or not self.activos:
                 return {"respuesta": logica.SIN_CONTEXTO, "fuentes": [], "evidencias": []}
             documentos = self.inventario()
-            plan = self.proveedor.preparar_busqueda(pregunta, ambito=documentos) if hasattr(self.proveedor, "preparar_busqueda") else [pregunta]
+            plan = self.proveedor.preparar_busqueda(pregunta, ambito=sin_ordenes_en_los_datos(documentos)) if hasattr(self.proveedor, "preparar_busqueda") else [pregunta]
             trazas.anotar("plan", plan)
             if isinstance(plan, PlanConsulta):
                 if plan.accion == "estructura":
@@ -814,7 +894,7 @@ class Catalogo:
                     leyendas = re.findall(r"(?:Table|Tabla)\s+\d+:[^\n]+", previo, re.I)
                     descripciones.append({"numero": n, "fuente": u["fuente"], "titulo": u["titulo"],
                         "leyenda": leyendas[-1] if leyendas else "", "contexto": previo[-900:], "encabezado": encabezado})
-                elegidas = self.proveedor.seleccionar_tablas(pregunta, descripciones) if tablas else []
+                elegidas = self.proveedor.seleccionar_tablas(pregunta, sin_ordenes_en_los_datos(descripciones)) if tablas else []
                 preferidas = {tablas[n - 1]["id"] for n in elegidas if 1 <= n <= len(tablas)}
             trazas.anotar("recuperacion", {"candidatos": unidades, "rankings": rankings,
                 "rankings_necesidades": rankings_necesidades, "consultas": consultas,
@@ -887,6 +967,7 @@ class Catalogo:
                                                plan.tema if isinstance(plan, PlanConsulta) else "")
             for n, f in enumerate(fragmentos, 1):
                 f["numero"] = n
+        fragmentos = sin_fragmentos_sospechosos(fragmentos)
         trazas.anotar("contexto_original", {"fragmentos": fragmentos})
         salida = self.proveedor.generar(pregunta, fragmentos)
         return presentar_respuesta(salida, fragmentos)
