@@ -126,7 +126,7 @@ Completa la clave en tu equipo y conserva un `.env` existente. Obtén tu clave p
 | `TRAZAS_HABILITADAS` | Compose la deja en `0`: la traza guarda la pregunta entera, así que se enciende a propósito. Pon `TRAZAS_HABILITADAS=1` antes de `docker compose up` cuando necesites el diagnóstico de cada consulta. No añade llamadas al modelo. |
 | `TRAZAS_DIRECTORIO` | Directorio de trazas en el volumen: `/datos_rag/trazas`. |
 | `RAG_DIRECTORIO` | Directorio del índice persistente: `/datos_rag`, configurado en Compose. |
-| `RAG_HABILITADO` | Compose usa `1` para habilitar la ruta integrada. El modo activo sigue dependiendo de `MODELO`. |
+| `RAG_HABILITADO` | Enciende la ruta integrada. Si no se define vale `0` ([`servicio/respaldo.py:31`](servicio/respaldo.py)) y el modo real contesta 503 diciendo que el cliente de Gemini no está conectado. Compose la fija en `1`; arrancando a mano hay que ponerla en el `.env`. El modo activo sigue dependiendo de `MODELO`. |
 | `ESCENARIOS_PAUSA_SEGUNDOS` | Variable de la terminal para los verificadores del curso. El ejemplo usa veinte segundos entre consultas para espaciar las solicitudes; no forma parte de la latencia HTTP y no garantiza evitar todos los límites del proveedor. |
 
 La interfaz llama a `http://api:8000` dentro de la red de Compose. En el navegador se usan las direcciones publicadas de abajo.
