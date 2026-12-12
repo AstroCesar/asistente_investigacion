@@ -2,7 +2,7 @@
 
 La API de esta entrega guarda una traza por cada consulta aceptada en `POST /consultas`. La interfaz publicada en 8080 usa esa misma ruta de la API de 8000. La traza se escribe al terminar, también cuando hay una excepción, y conserva su identificador y fecha UTC.
 
-En `compose.yaml`, `TRAZAS_HABILITADAS` activa este registro y `TRAZAS_DIRECTORIO` señala `/datos_rag/trazas`. Esa carpeta pertenece al volumen del catálogo: se conserva al apagar normalmente la composición. Fuera de esta composición, la captura está desactivada por defecto. Para desactivarla aquí, cambia el primer valor a `"0"` y recrea la API con `docker compose up -d api`.
+En `compose.yaml`, `TRAZAS_HABILITADAS` activa este registro y `TRAZAS_DIRECTORIO` señala `/datos_rag/trazas`. Esa carpeta pertenece al volumen del catálogo: se conserva al apagar normalmente la composición. La captura está **desactivada por defecto**, aquí y fuera de esta composición, porque la traza guarda la pregunta entera. Para activarla, arranca con `TRAZAS_HABILITADAS=1 docker compose up -d api`, y vuelve a recrear la API sin esa variable cuando termines de diagnosticar.
 
 ## Qué se conserva
 

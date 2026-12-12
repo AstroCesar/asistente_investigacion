@@ -28,6 +28,14 @@ ARCHIVOS_ENTREGA = (
 # un prompt y .gitignore lo excluye; un clon nuevo no debe traerlo.
 ARCHIVOS_GENERADOS = {"prompt_activo.json"}
 
+# Archivos del proyecto de ejemplo del curso. Los nombro en el README
+# precisamente para decir que NO estan en mi arquitectura y donde esta
+# en su lugar cada cosa. Sin esta lista, ENT-4 los leia como archivos
+# mios que faltaban y marcaba un fallo por explicar bien una diferencia.
+# servicio/cadena.py salio de aqui: ya existe, es la puerta por la que
+# pasan mis dos salidas.
+ARCHIVOS_DEL_EJEMPLO = {"contratos.py", "diagnostico.py"}
+
 
 def leer(ruta: str) -> str | None:
     archivo = RAIZ / ruta
@@ -103,8 +111,9 @@ def archivos_existentes() -> tuple[bool, str]:
                if not enlace.startswith(("https://", "http://", "#"))]
     en_codigo = re.findall(r"(?<!`)`([^`\n]+)`(?!`)", texto)
     patron_archivo = r"[\w./-]+\.(?:py|md|txt|yaml|yml|json|jsonl|svg|png|toml)"
+    omitidos = ARCHIVOS_GENERADOS | ARCHIVOS_DEL_EJEMPLO
     citados = [nombre for nombre in en_codigo
-               if re.fullmatch(patron_archivo, nombre) and nombre not in ARCHIVOS_GENERADOS]
+               if re.fullmatch(patron_archivo, nombre) and nombre not in omitidos]
     rutas = sorted(set(ARCHIVOS_ENTREGA) | set(locales) | set(citados))
     def existe(ruta: str) -> bool:
         if (RAIZ / ruta).is_file():

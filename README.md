@@ -6,7 +6,35 @@ Está pensado para investigadores y estudiantes que trabajan con bibliografía a
 
 [Qué hace](#qué-hace-hoy) · [Arquitectura](#arquitectura-de-la-aplicación) · [Puesta en marcha](#requisitos) · [Cargar fuentes](#preparar-y-cargar-el-catálogo) · [Pruebas](#comprobaciones-y-estado-de-la-entrega) · [Avances del curso](#registro-del-trabajo) · [Documentación](#documentación-y-antecedentes)
 
-**Estado — 7 de diciembre de 2026:** revisión de evidencia incorporada para comprobar la abstención y preparar el cierre del Bloque 41. El resultado medido y sus límites están en el [registro de ejecución](docs/registro_ejecucion.md); los ensayos del componente se conservan en [su informe](docs/revision_evidencia.md).
+**Estado — 12 de diciembre de 2026:** entrego el Bloque 43, la matriz de riesgos con evidencia que se ejecuta y su verificador. Lo de antes sigue donde estaba: el resultado medido del Bloque 41 y sus límites, en el [registro de ejecución](docs/registro_ejecucion.md); los ensayos del componente, en [su informe](docs/revision_evidencia.md).
+
+---
+
+## Dónde está cada archivo que pide la entrega
+
+El curso enseña con un proyecto de ejemplo, un asistente de manuales, y el mío es otro: un RAG sobre artículos de astronomía con dos modos de funcionamiento. Por eso algunos archivos del enunciado no existen aquí con ese nombre. Digo dónde está cada cosa para que nadie los busque en vano.
+
+La diferencia de fondo es esa segunda vía. El ejemplo tiene una sola cadena de respuesta; yo tengo dos caminos: el modo real, que consulta mis artículos con el modelo, y el modo de práctica, que responde con reglas fijas y permite correr las pruebas y los verificadores sin clave de API. Las consolas que consultan el modelo sí la necesitan, como es de esperar. Cada camino es una salida hacia el usuario, así que los dos pasan por `servicio/cadena.py`: si la comprobación estuviera en uno solo, el otro quedaría abierto.
+
+Con una precisión que me importa, porque la comprobé contándola: por `servicio/cadena.py` pasa **todo lo que escribe el modelo**. Sus tres puntos de generación están los tres envueltos en `presentar_respuesta`, que es donde vive la puerta del modo real: `consultar_inventario` (`servicio/rag.py:805`), `consultar` (`servicio/rag.py:1003`) y `consultar` de la ruta de estructura (`servicio/consultas_estructura.py:124`). Lo que no pasa por `servicio/cadena.py` son dos ramas que no llaman al modelo y arman la respuesta a mano desde los datos del documento: la rama mecánica de `consultar_inventario` (`servicio/rag.py:820`) y la de `consultar` en la ruta de estructura (`servicio/consultas_estructura.py:113`). No inventan, porque no hay modelo que invente, pero reproducen lo que pedí en la pregunta. Las dos están declaradas como límites en R-06 y R-11 de mi matriz, con el arreglo de fondo anotado para después de la entrega.
+
+| El enunciado pide | En mi proyecto está en |
+|---|---|
+| `servicio/cadena.py`, con la comprobación de fundamentación activa en la salida | [`servicio/cadena.py`](servicio/cadena.py): la puerta por la que pasan las dos salidas antes de entregar nada. Las reglas que decide están en [`servicio/fundamentacion.py`](servicio/fundamentacion.py), y la llaman `presentar_respuesta` en el modo real (`servicio/rag.py:263`) y `_con_respaldo` en el de práctica (`servicio/main.py:177`) |
+| `riesgos.py` | [`riesgos.py`](riesgos.py), con once riesgos |
+| `docs/matriz_riesgos.md` | [`docs/matriz_riesgos.md`](docs/matriz_riesgos.md), que genera `python riesgos.py --escribir` |
+| `docs/registro_alucinaciones.md` | [`docs/registro_alucinaciones.md`](docs/registro_alucinaciones.md), que genera `python registrar_alucinaciones.py --escribir` |
+| `verificar_riesgos.py` | [`verificar_riesgos.py`](verificar_riesgos.py), seis reglas y veintitrés evidencias que se ejecutan |
+
+El ejemplo del curso nombra además `estado_envio`, `diagnostico.py` y un módulo `contratos.py`, que tampoco son archivos de esta arquitectura. Lo dejé anotado en su momento en [las pruebas parciales](docs/pruebas_parciales.md).
+
+Para comprobarlo sin leer una línea de código, desde la raíz y sin clave de API:
+
+```bash
+python verificar_riesgos.py        # 6 de 6, ejecutando las 23 evidencias
+python registrar_alucinaciones.py  # 3 de 5 detectadas; las otras dos, declaradas
+python verificar_mitigaciones.py   # 19 de 19, con 4 limitaciones declaradas
+```
 
 ---
 
@@ -93,7 +121,7 @@ Completa la clave en tu equipo y conserva un `.env` existente. Obtén tu clave p
 | `RAG_COMPARACION_ASPECTOS` | `1` conserva la selección de pasajes por aspectos para comparaciones. |
 | `RAG_CONTEXTO_PARRAFOS` | Mantener `0`: el ensayo con párrafos ampliados no se adoptó. |
 | `RAG_VERIFICAR_EVIDENCIA` | `1` revisa el respaldo antes de redactar; `0` permite volver al recorrido anterior. Usa `MODEL_NAME` y puede añadir una solicitud al proveedor. |
-| `TRAZAS_HABILITADAS` | Compose usa `1` para conservar el diagnóstico de cada consulta. No añade llamadas al modelo. |
+| `TRAZAS_HABILITADAS` | Compose la deja en `0`: la traza guarda la pregunta entera, así que se enciende a propósito. Pon `TRAZAS_HABILITADAS=1` antes de `docker compose up` cuando necesites el diagnóstico de cada consulta. No añade llamadas al modelo. |
 | `TRAZAS_DIRECTORIO` | Directorio de trazas en el volumen: `/datos_rag/trazas`. |
 | `RAG_DIRECTORIO` | Directorio del índice persistente: `/datos_rag`, configurado en Compose. |
 | `RAG_HABILITADO` | Compose usa `1` para habilitar la ruta integrada. El modo activo sigue dependiendo de `MODELO`. |
@@ -247,7 +275,7 @@ El [registro de ejecución](docs/registro_ejecucion.md) identifica la versión m
 | Componente de revisión | 20 pruebas aisladas; defecto de referencias detectado | [Contrato y pruebas](docs/revision_evidencia.md) |
 | Ocho sondas de proveedor con contexto fijo | 8/8; incluye datos ausentes, parciales y negativos documentados | [Resultados completos](docs/evaluaciones/revision_evidencia_20261207/resultados.json) |
 | Imagen de la API 0.8 | 6/6, incluidos los 16 casos HTTP de práctica | [Verificador de imagen](verificar_imagen.py) |
-| Archivos, configuración y secretos | 7/7; 5/5 de secretos en ambas imágenes | [Verificador de entrega](verificar_entrega.py) |
+| Archivos, configuración y secretos | 7/7 con Docker arrancado; 6/7 con el CLI de Compose pero sin el demonio; 4/7 sin Compose instalado | [Verificador de entrega](verificar_entrega.py). ENT-1 y ENT-5 leen `compose.yaml` llamando a Docker Compose, y ENT-7 inspecciona las imágenes: los tres necesitan Docker, y las otras cuatro comprobaciones no. Lo medí quitando `docker` del PATH. |
 | Recorrido real del curso antes de generar el registro | Dos corridas de 14/14; verificador 5/5 | [Medición de preparación](docs/evaluaciones/revision_evidencia_20261207/ejecucion_previa.json) |
 | Registro de la versión medida y su cierre | Consultar el documento generado y sus límites | [Registro de ejecución](docs/registro_ejecucion.md) |
 
@@ -266,8 +294,8 @@ Los resultados de esta tabla son antecedentes guardados del código anterior a l
 | Secretos | 5/5 por imagen | [Buscador](buscar_secretos.py): archivos, Git, plantilla y contenido de la imagen. |
 | Stack en modo simulado | 7/7, incluidos 16/16 casos HTTP | [Verificador](verificar_stack.py): dos servicios, respuesta citada, validación y apagado. No certifica las respuestas del RAG real. |
 | Red entre servicios | 2/2 | [Ensayo](ensayo_red_compose.py): localhost equivocado y API detenida. |
-| Documentación y archivos de entrega | 7/7 antes de esta revisión visual | [Verificador](verificar_entrega.py). Comprueba forma, rutas y secretos; no demuestra estabilidad científica ni cierra el Bloque 41. |
-| Escenarios del Bloque 41 con modelo real | 14/14 en la primera corrida; 13/14 en la segunda | [Medición completa](docs/evidencia_b41/medicion_cierre.md). E-13 volvió a citar otro atributo al faltar la hora. |
+| Documentación y archivos de entrega | 7/7 con Docker arrancado | [Verificador](verificar_entrega.py). Comprueba forma, rutas y secretos; no demuestra estabilidad científica ni cierra el Bloque 41. Sin Docker baja a 4/7 por las tres comprobaciones que lo necesitan. |
+| Escenarios del Bloque 41 con modelo real | 14/14 en las dos corridas | [Medición completa](docs/evidencia_b41/medicion_cierre.md): EJE-4 da 14 de 14 y EJE-5 las dos corridas iguales. E-13, la hora de A2 que las notas no informan, se abstuvo sin fuentes en las dos; que antes citara el filtro en su lugar fue el estado previo al contrato de salida, y está en [la bitácora de ajustes](docs/bitacora_ajustes.md). |
 | Verificador de ejecución | 4/5 | [Registro](docs/registro_ejecucion.md): falta repetibilidad de los criterios. |
 | Verificador del registro | 5/6 en la revisión previa | El resultado de ejecución no cumple el cierre. El cierre queda pendiente de una ejecución completa y repetible. |
 

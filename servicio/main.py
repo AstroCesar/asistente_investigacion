@@ -7,7 +7,7 @@ from typing import Annotated
 from fastapi import FastAPI, File, HTTPException, Path, UploadFile
 from fastapi.responses import JSONResponse
 
-from servicio import config, logica, respaldo, seguridad, trazas
+from servicio import cadena, config, logica, respaldo, seguridad, trazas
 from servicio.errores import registrar
 from servicio.fallos_proveedor import motivo_fallo
 from servicio.esquemas import Consulta, DocumentoCargado, ErrorRespuesta, Respuesta, Salud
@@ -129,7 +129,7 @@ def consultar(consulta: Consulta):
         logger.warning("pregunta rechazada regla=%s longitud=%d", regla, len(consulta.pregunta))
         return Respuesta(respuesta=seguridad.RECHAZO, fuentes=[])
     with trazas.consulta(consulta.pregunta):
-        resultado = _limpiar_salida(_consultar(consulta))
+        resultado = _con_respaldo(_limpiar_salida(_consultar(consulta)))
         trazas.anotar("respuesta_api", resultado.model_dump(exclude_none=True))
         return resultado
 
@@ -139,7 +139,7 @@ def _limpiar_salida(resultado: Respuesta) -> Respuesta:
 
     Limpio la respuesta y también el extracto de cada evidencia: una
     orden escondida en un fragmento saldría por ahí aunque el texto de
-    la respuesta esté limpio (servicio/rag.py:148).
+    la respuesta esté limpio (servicio/rag.py:226).
     """
     internos = seguridad.lo_interno()
     cambios = {"respuesta": seguridad.limpiar_salida(resultado.respuesta, internos=internos)}
@@ -150,6 +150,33 @@ def _limpiar_salida(resultado: Respuesta) -> Respuesta:
             for e in resultado.evidencias
         ]
     return resultado.model_copy(update=cambios)
+
+
+def _con_respaldo(resultado: Respuesta) -> Respuesta:
+    """Punto de control 4: ninguna respuesta sin algo que la sostenga.
+
+    La ruta real ya pasa por servicio/rag.py:presentar_respuesta, que
+    hace esta misma comprobacion contra los fragmentos recuperados, y
+    la reconozco porque trae evidencias. Esta puerta es la otra: las
+    respuestas de los modelos que no son el real salen por aqui y no
+    pasan por alli.
+
+    Va despues de _limpiar_salida, no antes, para comprobar el texto
+    que de verdad saldria. Eso vale para esta puerta. En la ruta real
+    el orden es el contrario: presentar_respuesta comprueba antes de
+    que main.py limpie. Lo dejo escrito porque la leccion pide el otro
+    orden; el efecto practico es nulo porque limpiar_salida solo
+    sustituye texto interno por una marca y nunca agrega una
+    afirmacion, pero no quiero un comentario que diga lo que no es.
+    """
+    if resultado.evidencias is not None:
+        return resultado
+    documentos = logica.documentos_limpios()
+    fragmentos = [{"fuente": f, "texto": documentos[f]}
+                  for f in resultado.fuentes if f in documentos]
+    if not cadena.bloqueos(resultado.respuesta, fragmentos):
+        return resultado
+    return Respuesta(respuesta=logica.SIN_CONTEXTO, fuentes=[])
 
 
 def _consultar(consulta: Consulta):

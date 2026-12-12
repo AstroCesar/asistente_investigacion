@@ -17,7 +17,7 @@ from threading import RLock
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from servicio import config, generacion, logica, trazas
+from servicio import cadena, config, generacion, logica, trazas
 from servicio.fallos_proveedor import cuota_diaria
 from servicio.recuperacion import elegir_fuentes, unidades_documento, combinar, anotar_secciones
 from servicio import estructura
@@ -201,12 +201,25 @@ def sin_fragmentos_sospechosos(fragmentos: list[dict]) -> list[dict]:
     return limpios
 
 
+ETIQUETA_DE_CASO = re.compile(r"^[A-Za-z]\d{1,2}$")
+
+
 def presentar_respuesta(salida: SalidaModelo, fragmentos: list[dict]) -> dict:
     if not salida.responde_pregunta:
         return {"respuesta": logica.SIN_CONTEXTO, "fuentes": [], "evidencias": []}
+    etiquetas = []
     if salida.casos:
         casos = [c for c in salida.casos if c.evidencias
                  and all(1 <= e.fragmento <= len(fragmentos) for e in c.evidencias)]
+        # Guardo como se llama cada caso, pero SOLO si la etiqueta tiene
+        # forma de etiqueta: una letra y uno o dos digitos, "A1" o "B2".
+        # El modelo elige ese nombre, asi que si quito cualquier cosa que
+        # ponga ahi le estoy dando un campo libre para colar lo que
+        # quiera: con caso="capos_2024.pdf" el archivo inventado salia al
+        # usuario sin pasar por la comprobacion, y con caso="99" la cifra
+        # tambien. Lo unico que queda fuera es un numero de uno o dos
+        # digitos detras de una letra ("A7"), y eso lo declaro en R-06.
+        etiquetas = [c.caso for c in casos if ETIQUETA_DE_CASO.match(c.caso)]
         salida = salida.model_copy(update={
             "respuesta": "\n\n".join([*(f"- {c.caso}: {c.observacion} {c.alcance} Limitaciones: {c.limites}" for c in casos),
                                        *([salida.aclaracion.strip()] if casos and salida.aclaracion.strip() else [])]),
@@ -231,7 +244,25 @@ def presentar_respuesta(salida: SalidaModelo, fragmentos: list[dict]) -> dict:
     aclaracion = salida.aclaracion.strip()
     if not salida.casos and aclaracion and normalizar_cita(aclaracion) not in normalizar_cita(texto):
         texto += "\n\n" + aclaracion
-    return {"respuesta": html.unescape(texto),
+    final = html.unescape(texto)
+    # Punto de control 4, la ruta real. Este es mi "empaquetar": las tres
+    # llamadas al modelo que producen texto para el usuario pasan por
+    # aqui: consultar_inventario (rag.py:805), consultar (rag.py:1003) y
+    # consultar de la ruta de estructura (consultas_estructura.py:124),
+    # asi que la comprobacion puesta aqui las cubre a las tres. Lo que
+    # no cubre son las dos ramas que arman la respuesta a mano, sin
+    # modelo: consultar_inventario (rag.py:820) y consultar
+    # (consultas_estructura.py:113). Estan declaradas como limites en
+    # R-06 y R-11 de la matriz. Pongo el nombre de la funcion junto al
+    # numero porque hoy se me desfasaron tres veces en un dia. La hago
+    # contra los fragmentos recuperados, no contra las evidencias
+    # citadas, porque el modelo pudo leer un fragmento y citar otro.
+    comprobable = final
+    for etiqueta in etiquetas:
+        comprobable = comprobable.replace(f"- {etiqueta}:", "-", 1)
+    if cadena.bloqueos(comprobable, fragmentos):
+        return {"respuesta": logica.SIN_CONTEXTO, "fuentes": [], "evidencias": []}
+    return {"respuesta": final,
             "fuentes": sorted(set(citados)), "evidencias": evidencias}
 
 

@@ -71,3 +71,60 @@ def test_una_no_deteccion_documentada_puede_ser_una_respuesta():
     salida = SalidaModelo(respuesta="La muestra no presentó señal detectable.",
                          responde_pregunta=True, evidencias=[Evidencia(fragmento=1)])
     assert presentar_respuesta(salida, FRAGMENTOS)["fuentes"] == ["sensor.md"]
+
+
+# Las tres de abajo son del bloque 43. Comprueban que la comprobacion de
+# fundamentacion esta CONECTADA aqui, no solo que sus reglas funcionan
+# por separado. Sin ellas, la ruta real podia quedarse sin puerta y mi
+# matriz de riesgos no se enteraba: verificar_riesgos.py seguia dando
+# 6 de 6 con la puerta anulada.
+
+
+def test_una_cifra_que_no_esta_en_los_fragmentos_no_llega_al_usuario():
+    salida = SalidaModelo(respuesta="La lectura es 99 unidades.",
+                         evidencias=[Evidencia(fragmento=1)])
+    assert presentar_respuesta(salida, FRAGMENTOS)["respuesta"] == SIN_CONTEXTO
+
+
+def test_un_documento_que_no_se_recupero_no_llega_al_usuario():
+    salida = SalidaModelo(respuesta="Segun otro_informe.pdf la lectura es 12 unidades.",
+                         evidencias=[Evidencia(fragmento=1)])
+    assert presentar_respuesta(salida, FRAGMENTOS)["respuesta"] == SIN_CONTEXTO
+
+
+def test_una_respuesta_apoyada_en_el_fragmento_sigue_saliendo():
+    salida = SalidaModelo(respuesta="La lectura es 12 unidades.",
+                         evidencias=[Evidencia(fragmento=1)])
+    r = presentar_respuesta(salida, FRAGMENTOS)
+    assert r["respuesta"] == "La lectura es 12 unidades."
+    assert r["fuentes"] == ["sensor.md"]
+
+
+def test_la_etiqueta_de_un_caso_no_puede_colar_un_dato_inventado():
+    """El modelo elige como se llama cada caso.
+
+    Quito la etiqueta antes de buscar cifras para que el "1" de "A1" no
+    cuente como un dato que hay que respaldar. Pero solo si tiene forma
+    de etiqueta: si quitara cualquier cosa, el modelo tendria un campo
+    libre para sacar un archivo o una cifra inventados sin pasar por la
+    comprobacion.
+    """
+    def con_caso(caso):
+        salida = SalidaModelo(
+            respuesta="Resumen.", evidencias=[],
+            casos=[CasoDocumentado(caso=caso, observacion="Lectura 12.",
+                                   alcance="Muestra pequena.",
+                                   limites="Dos medidas.",
+                                   evidencias=[Evidencia(fragmento=1)])])
+        return presentar_respuesta(salida, FRAGMENTOS)["respuesta"]
+
+    assert "A1" in con_caso("A1")
+    assert con_caso("capos_2024.pdf") == SIN_CONTEXTO
+    assert con_caso("99") == SIN_CONTEXTO
+    # Sin cifras en el nombre: asi lo unico que puede pararlo es la
+    # regla de documentos. Con "capos_2024.pdf" se paraba por el "2024"
+    # y la prueba quedaba verde aunque esa regla estuviera apagada.
+    assert con_caso("informe.pdf") == SIN_CONTEXTO
+    # Y una etiqueta con mas digitos de los que exime la forma: sus
+    # cifras se comprueban como cualquier otra.
+    assert con_caso("A123") == SIN_CONTEXTO
