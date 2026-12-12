@@ -1,3 +1,5 @@
+> **Documento histórico conservado.** Es el README que validé al cerrar el Bloque 41. Sus comandos, cifras y resultados pertenecen a esa versión. El README principal del repositorio explica el estado actual.
+
 # Asistente de investigación
 
 Este prototipo permite reunir las fuentes de un estudio, preguntar sobre ellas y volver al archivo que respalda cada dato. Recibe TXT y Markdown, conserva un índice de Chroma y usa Gemini para interpretar preguntas y responder con pasajes del catálogo elegido.

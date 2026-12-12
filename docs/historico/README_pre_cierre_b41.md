@@ -1,3 +1,5 @@
+> **Documento histórico conservado.** Describe una copia de laboratorio anterior al cierre del Bloque 41, y la ruta que menciona no existe en un clon recién bajado. Sus comandos pertenecen a esa etapa, cuando la API de práctica y el RAG funcionaban por separado. El README principal del repositorio explica el estado actual.
+
 # Laboratorio local de integración RAG
 
 Esta es una copia experimental. El proyecto original y su historial se conservan en `../asistente_investigacion`. Las instrucciones y resultados de esta prueba están en [docs/integracion_rag.md](docs/integracion_rag.md).

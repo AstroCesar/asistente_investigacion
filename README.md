@@ -169,16 +169,19 @@ La [guía de preparación](docs/guia_preparacion_fuentes.md) define cabeceras, s
 
 La copia científica utilizada en las pruebas conserva cuatro documentos y 704 fragmentos. Esa cifra describe el índice preparado en este equipo, no un número garantizado para cualquier receta de fragmentación ni el contenido automático de un clon nuevo.
 
-Un clon nuevo no trae el índice generado ni los embeddings. Puedes cargar tus fuentes por `POST /documentos` en la documentación de la API, un archivo por solicitud. Para usar el ejemplo incluido:
+Un clon nuevo no trae el índice generado ni los embeddings. La API recibe **un archivo por solicitud** (`POST /documentos`): esa es la puerta que necesita quien sube un paper desde el navegador. Para cargar un catálogo completo no hay que escribir una línea por archivo; se recorre la carpeta desde PowerShell.
 
 ```powershell
-curl.exe -F "archivo=@datos/catalogo_ejemplo/papers/fernandez_trincado_2022_tonantzintla_2.md" http://127.0.0.1:8000/documentos
-curl.exe -F "archivo=@datos/catalogo_ejemplo/papers/geisler_2025_capos.md" http://127.0.0.1:8000/documentos
-curl.exe -F "archivo=@datos/catalogo_ejemplo/papers/haro_moya_2026_vvv_cl001.md" http://127.0.0.1:8000/documentos
+Get-ChildItem datos\catalogo_ejemplo -Recurse -Include *.md | ForEach-Object { curl.exe -F "archivo=@$($_.FullName)" http://127.0.0.1:8000/documentos }
+```
+
+Eso carga los cuatro documentos del ejemplo, los artículos y la tabla, sin importar en qué subcarpeta estén. Para un solo archivo:
+
+```powershell
 curl.exe -F "archivo=@datos/catalogo_ejemplo/tablas/observaciones.md" http://127.0.0.1:8000/documentos
 ```
 
-Cada carga correcta devuelve HTTP 201, `estado: indexado`, su identificador y un número positivo de fragmentos. La primera carga consume cuota de embeddings. Un fragmento no equivale a un paper.
+Cada carga correcta devuelve HTTP 201, `estado: indexado`, su identificador y un número positivo de fragmentos. La primera carga consume cuota de embeddings; volver a pasar el mismo archivo no la gasta otra vez, porque la huella que compara `guardar` (servicio/rag.py:825) reconoce lo ya indexado y devuelve el documento existente. El ciclo no se detiene cuando un archivo falla: con cuatro lo ves en pantalla, con muchos conviene mirar después el registro del servicio. Un fragmento no equivale a un paper.
 
 El [procedimiento de catálogos](docs/procedimiento_catalogos.md) explica cómo comprobar una carga, registrar sus fuentes y volver a abrir el estudio. La revisión local de estructura no certifica la interpretación científica. Una revisión previa adicional con IA es una propuesta futura.
 
