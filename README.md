@@ -28,6 +28,8 @@ Con una precisión que me importa, porque la comprobé contándola: por `servici
 
 El ejemplo del curso nombra además `estado_envio`, `diagnostico.py` y un módulo `contratos.py`, que tampoco son archivos de esta arquitectura. Lo dejé anotado en su momento en [las pruebas parciales](docs/pruebas_parciales.md).
 
+Y un aviso para que nadie abra el archivo equivocado: en la raíz hay un [`matriz_riesgos.py`](matriz_riesgos.py) de 101 líneas que es de un bloque anterior, con una matriz mucho más sencilla. **La de esta entrega es [`riesgos.py`](riesgos.py)**, de casi 500. Conservo la vieja porque es la evidencia de aquel bloque, no porque siga en uso.
+
 Para comprobarlo sin leer una línea de código, desde la raíz y sin clave de API:
 
 ```bash
