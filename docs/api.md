@@ -4,7 +4,7 @@ Generado por `generar_api_md.py`: cada respuesta es la que el servicio devuelve.
 
 Direccion base: http://127.0.0.1:8000
 
-Las respuestas de abajo son las del modo de practica, sin indice y sin clave, que es como arranca el servicio recien clonado. Los ejemplos que llevan una linea con `MODELO=real` piden el modo real sin configurarlo, para mostrar como se ve ese fallo.
+Las respuestas de abajo son las del modo de practica, sin indice y sin clave. Es lo que se obtiene al arrancar sin un archivo `.env`, porque `MODELO` vale `simulado` cuando nadie la define; la plantilla `.env.example` trae `MODELO=real`, asi que copiada tal cual el servicio pide el modo real. En practica no se rellenan `evidencias` ni `catalogo`, y por eso no aparecen en los JSON de abajo aunque el contrato los declare. Los ejemplos que llevan una linea con `MODELO=real` piden el modo real sin configurarlo, para mostrar como se ve ese fallo.
 
 ## GET /salud
 
@@ -16,6 +16,16 @@ Comprobar el servicio.
 |--------|-------------|
 | 200 | Respuesta correcta. |
 | 503 | El modo real solicitado no está disponible. |
+
+**Cuerpo de la respuesta correcta**
+
+| Campo | Descripcion |
+|-------|-------------|
+| `catalogo` | Catálogo seleccionado en el modo real. |
+| `estado` | Estado de la configuración local del servicio. |
+| `modelo_activo` | Modo que atiende consultas: simulado, respaldo o real. |
+| `entorno` | Entorno declarado al arrancar el contenedor. |
+| `modelo` | Indica si la clave está presente, sin mostrarla. |
 
 **Ejemplos**
 
@@ -75,6 +85,16 @@ Indexa el texto en modo real; en práctica conserva la carga temporal.
 | 201 | Documento cargado. |
 | 400 | Archivo inválido. |
 | 422 | Entrada inválida. |
+
+**Cuerpo de la respuesta correcta**
+
+| Campo | Descripcion |
+|-------|-------------|
+| `revision_recuperacion` | Revisión local de estructura y acceso a apartados; no valida respuestas científicas. |
+| `documento_id` | Identificador opaco para consultar esta carga. |
+| `fuente` | Nombre del archivo recibido. |
+| `estado` | Dónde quedó guardado el contenido en esta etapa. |
+| `fragmentos_indexados` | Fragmentos persistidos en Chroma; cero en los modos de práctica. |
 
 **Ejemplos**
 
@@ -154,6 +174,16 @@ Devuelve los datos de la carga, sin mostrar el texto del archivo.
 | 404 | El documento no existe. |
 | 422 | Entrada inválida. |
 
+**Cuerpo de la respuesta correcta**
+
+| Campo | Descripcion |
+|-------|-------------|
+| `revision_recuperacion` | Revisión local de estructura y acceso a apartados; no valida respuestas científicas. |
+| `documento_id` | Identificador opaco para consultar esta carga. |
+| `fuente` | Nombre del archivo recibido. |
+| `estado` | Dónde quedó guardado el contenido en esta etapa. |
+| `fragmentos_indexados` | Fragmentos persistidos en Chroma; cero en los modos de práctica. |
+
 **Ejemplos**
 
 #### E-06. Ver un documento que se cargo
@@ -229,6 +259,14 @@ Consulta los pasajes del catálogo o las reglas de práctica según el modo acti
 | 200 | Respuesta correcta. |
 | 422 | Entrada inválida. |
 | 503 | Modo real no disponible. |
+
+**Cuerpo de la respuesta correcta**
+
+| Campo | Descripcion |
+|-------|-------------|
+| `evidencias` | Pasajes originales seleccionados por el modelo en la ruta RAG. |
+| `respuesta` | Texto de la respuesta o aviso de información insuficiente. |
+| `fuentes` | Nombres de los archivos cargados que respaldan la respuesta; vacía si no hay. |
 
 **Ejemplos**
 
@@ -312,7 +350,11 @@ Respuesta: estado **503**.
 
 ## Formato de los errores
 
-Todos los errores tienen la misma forma:
+Tienen esta forma `POST /documentos 400`, `POST /documentos 422`, `GET /documentos/{documento_id} 404`, `GET /documentos/{documento_id} 422`, `POST /consultas 422`, `POST /consultas 503`.
+
+No la tienen `GET /salud 503`: informan su estado en su propio cuerpo, como se ve en el ejemplo de esa operacion.
+
+Sus campos son:
 
 | Campo | Descripcion |
 |-------|-------------|

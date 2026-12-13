@@ -215,6 +215,20 @@ def seccion_operacion(spec, metodo, ruta, op, hechos):
         lineas.append(
             f"| {codigo} | {CORRECTA.get(codigo, r['description'])} |"
         )
+    cuerpo = esquema_exito(spec, op)
+    if cuerpo:
+        lineas += [
+            "",
+            "**Cuerpo de la respuesta correcta**",
+            "",
+            "| Campo | Descripcion |",
+            "|-------|-------------|",
+        ]
+        for nombre, e in cuerpo["properties"].items():
+            lineas.append(
+                f"| `{nombre}` | "
+                f"{e.get('description', e.get('title', ''))} |"
+            )
     lineas += ["", "**Ejemplos**", ""]
     for ej in EJEMPLOS:
         es_esta = ej["metodo"] == metodo.upper()
@@ -223,12 +237,55 @@ def seccion_operacion(spec, metodo, ruta, op, hechos):
     return lineas
 
 
+def esquema_exito(spec, op):
+    """Esquema del cuerpo que devuelve la operacion cuando sale bien."""
+    for codigo, r in op["responses"].items():
+        if not codigo.startswith("2"):
+            continue
+        ref = r.get("content", {}).get(
+            "application/json", {}).get("schema", {}).get("$ref")
+        if ref:
+            return esquema_de(spec, ref)
+    return None
+
+
+def respuestas_con_error(spec):
+    """Respuestas que devuelven el cuerpo de error comun."""
+    return [
+        f"{metodo.upper()} {ruta} {codigo}"
+        for ruta, metodos in spec["paths"].items()
+        for metodo, op in metodos.items()
+        for codigo, r in op["responses"].items()
+        if "ErrorRespuesta" in json.dumps(r.get("content", {}))
+    ]
+
+
 def seccion_errores(spec):
     campos = esquema_de(spec, "#/components/schemas/ErrorRespuesta")
+    comunes = respuestas_con_error(spec)
+    aparte = [
+        f"{metodo.upper()} {ruta} {codigo}"
+        for ruta, metodos in spec["paths"].items()
+        for metodo, op in metodos.items()
+        for codigo in op["responses"]
+        if codigo >= "400"
+        and f"{metodo.upper()} {ruta} {codigo}" not in comunes
+    ]
     lineas = [
         "## Formato de los errores",
         "",
-        "Todos los errores tienen la misma forma:",
+        "Tienen esta forma " + ", ".join(f"`{x}`" for x in comunes) + ".",
+        "",
+    ]
+    if aparte:
+        lineas += [
+            "No la tienen " + ", ".join(f"`{x}`" for x in aparte)
+            + ": informan su estado en su propio cuerpo, como se ve en "
+            "el ejemplo de esa operacion.",
+            "",
+        ]
+    lineas += [
+        "Sus campos son:",
         "",
         "| Campo | Descripcion |",
         "|-------|-------------|",
@@ -274,7 +331,12 @@ def documento(cliente, spec, hechos):
         f"Direccion base: {BASE}",
         "",
         "Las respuestas de abajo son las del modo de practica, sin indice "
-        "y sin clave, que es como arranca el servicio recien clonado. Los "
+        "y sin clave. Es lo que se obtiene al arrancar sin un archivo "
+        "`.env`, porque `MODELO` vale `simulado` cuando nadie la define; "
+        "la plantilla `.env.example` trae `MODELO=real`, asi que copiada "
+        "tal cual el servicio pide el modo real. En practica no se "
+        "rellenan `evidencias` ni `catalogo`, y por eso no aparecen en "
+        "los JSON de abajo aunque el contrato los declare. Los "
         "ejemplos que llevan una linea con `MODELO=real` piden el modo "
         "real sin configurarlo, para mostrar como se ve ese fallo.",
         "",
