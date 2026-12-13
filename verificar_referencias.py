@@ -29,7 +29,10 @@ REVISADOS = ["riesgos.py", "README.md", "verificar_mitigaciones.py",
 # El README escribe `consultar` (`servicio/rag.py:802`), con comillas
 # entre medias, asi que las quito antes de buscar.
 CON_FUNCION = re.compile(r"(\w+)`? \(`?((?:[\w/]+/)?[\w]+\.py):(\d+)")
-SUELTA = re.compile(r"(?<![\w(])([\w/]+\.py):(\d+)")
+# La barra va en la exclusion: sin ella, servicio/main.py:177 tambien
+# casaba empezando en main.py, e inventaba una referencia al main.py de la
+# raiz. Lo vi al quitar las comillas invertidas de las referencias.
+SUELTA = re.compile(r"(?<![\w(/])([\w/]+\.py):(\d+)")
 
 
 def resolver(ruta: str) -> Path | None:

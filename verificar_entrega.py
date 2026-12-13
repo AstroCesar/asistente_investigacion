@@ -10,11 +10,20 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent
 REVISION = RAIZ / "docs" / "verificacion_cruzada.md"
+# Las secciones que el bloque 44 pide, con los nombres que uso yo. La
+# descripcion inicial no esta aqui porque no es un titulo: son las lineas
+# de arriba del todo, y eso lo juzga una persona, no un script.
 SECCIONES = (
     "Requisitos",
+    "Instalación para desarrollo",
     "Configuración",
     "Cómo arrancar",
     "Cómo comprobar que funciona",
+    "Pruebas",
+    "Ensayos de modelos y decisiones",
+    "Alcance pendiente",
+    "Estructura del repositorio",
+    "Limitaciones conocidas",
     "Cómo detener",
     "Problemas frecuentes",
 )
@@ -86,20 +95,49 @@ def readme_con_secciones() -> tuple[bool, str]:
     if leer("README.md") is None:
         return False, "falta README.md"
     faltan = [titulo for titulo in SECCIONES if titulo not in secciones_readme()]
-    return not faltan, ("están las seis secciones" if not faltan
+    return not faltan, (f"están las {len(SECCIONES)} secciones" if not faltan
                         else f"faltan secciones: {faltan}")
 
 
+def variables_del_servicio() -> list[str]:
+    """Nombres de entorno que lee el codigo de servicio/.
+
+    Los saco del codigo y no de .env.example ni de compose.yaml porque el
+    codigo es la fuente de verdad: una variable puede tener valor por
+    omision y no aparecer en ninguno de los dos. Me paso justo eso con
+    EMBEDDING_MODEL, que servicio/rag.py:420 lee con
+    gemini-embedding-001 por omision y no estaba documentada en ningun
+    sitio. Cambiarla obliga a preparar el indice de nuevo, asi que no es
+    un detalle.
+    """
+    nombres = set()
+    for archivo in sorted((RAIZ / "servicio").glob("*.py")):
+        texto = archivo.read_text(encoding="utf-8")
+        nombres.update(re.findall(
+            r"(?:getenv\(\s*|environ\.get\(\s*|environ\[\s*)[\"\']([A-Z][A-Z0-9_]*)[\"\']",
+            texto))
+    return sorted(nombres)
+
+
 def variables_documentadas() -> tuple[bool, str]:
+    """Comprueba las dos direcciones: el ejemplo y el codigo.
+
+    Antes solo miraba .env.example contra el README, que es comparar una
+    copia con otra copia: lo que no estuviera en el ejemplo tampoco se
+    echaba de menos en el README.
+    """
     ejemplo = leer(".env.example")
     secciones = secciones_readme()
     if ejemplo is None or "Configuración" not in secciones:
         return False, "falta .env.example o la sección Configuración"
-    nombres = re.findall(r"^([A-Z][A-Z0-9_]*)=", ejemplo, re.MULTILINE)
-    sin_explicar = [nombre for nombre in nombres
-                    if not re.search(rf"\b{re.escape(nombre)}\b", secciones["Configuración"])]
-    return not sin_explicar, (f"explica {nombres}" if not sin_explicar
-                              else f"variables sin explicar: {sin_explicar}")
+    del_ejemplo = re.findall(r"^([A-Z][A-Z0-9_]*)=", ejemplo, re.MULTILINE)
+    del_codigo = variables_del_servicio()
+    explicadas = secciones["Configuración"]
+    sin_explicar = [nombre for nombre in sorted(set(del_ejemplo) | set(del_codigo))
+                    if not re.search(rf"\b{re.escape(nombre)}\b", explicadas)]
+    return not sin_explicar, (
+        f"explica {len(del_ejemplo)} de .env.example y {len(del_codigo)} que lee servicio/"
+        if not sin_explicar else f"variables sin explicar: {sin_explicar}")
 
 
 def archivos_existentes() -> tuple[bool, str]:

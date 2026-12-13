@@ -16,21 +16,21 @@ El curso enseña con un proyecto de ejemplo, un asistente de manuales, y el mío
 
 La diferencia de fondo es esa segunda vía. El ejemplo tiene una sola cadena de respuesta; yo tengo dos caminos: el modo real, que consulta mis artículos con el modelo, y el modo de práctica, que responde con reglas fijas y permite correr las pruebas y los verificadores sin clave de API. Las consolas que consultan el modelo sí la necesitan, como es de esperar. Cada camino es una salida hacia el usuario, así que los dos pasan por `servicio/cadena.py`: si la comprobación estuviera en uno solo, el otro quedaría abierto.
 
-Con una precisión que me importa, porque la comprobé contándola: por `servicio/cadena.py` pasa **todo lo que escribe el modelo**. Sus tres puntos de generación están los tres envueltos en `presentar_respuesta`, que es donde vive la puerta del modo real: `consultar_inventario` (`servicio/rag.py:805`), `consultar` (`servicio/rag.py:1003`) y `consultar` de la ruta de estructura (`servicio/consultas_estructura.py:124`). Lo que no pasa por `servicio/cadena.py` son dos ramas que no llaman al modelo y arman la respuesta a mano desde los datos del documento: la rama mecánica de `consultar_inventario` (`servicio/rag.py:820`) y la de `consultar` en la ruta de estructura (`servicio/consultas_estructura.py:113`). No inventan, porque no hay modelo que invente, pero reproducen lo que pedí en la pregunta. Las dos están declaradas como límites en R-06 y R-11 de mi matriz, con el arreglo de fondo anotado para después de la entrega.
+Con una precisión que me importa, porque la comprobé contándola: por `servicio/cadena.py` pasa **todo lo que escribe el modelo**. Sus tres puntos de generación están los tres envueltos en `presentar_respuesta`, que es donde vive la puerta del modo real: `consultar_inventario` (servicio/rag.py:805), `consultar` (servicio/rag.py:1003) y `consultar` de la ruta de estructura (servicio/consultas_estructura.py:124). Lo que no pasa por `servicio/cadena.py` son dos ramas que no llaman al modelo y arman la respuesta a mano desde los datos del documento: la rama mecánica de `consultar_inventario` (servicio/rag.py:820) y la de `consultar` en la ruta de estructura (servicio/consultas_estructura.py:113). No inventan, porque no hay modelo que invente, pero reproducen lo que pedí en la pregunta. Las dos están declaradas como límites en R-06 y R-11 de mi matriz, con el arreglo de fondo anotado para después de la entrega.
 
 | El enunciado pide | En mi proyecto está en |
 |---|---|
-| `servicio/cadena.py`, con la comprobación de fundamentación activa en la salida | [`servicio/cadena.py`](servicio/cadena.py): la puerta por la que pasan las dos salidas antes de entregar nada. Las reglas que decide están en [`servicio/fundamentacion.py`](servicio/fundamentacion.py), y la llaman `presentar_respuesta` en el modo real (`servicio/rag.py:263`) y `_con_respaldo` en el de práctica (`servicio/main.py:177`) |
+| `servicio/cadena.py`, con la comprobación de fundamentación activa en la salida | [`servicio/cadena.py`](servicio/cadena.py): la puerta por la que pasan las dos salidas antes de entregar nada. Las reglas que decide están en [`servicio/fundamentacion.py`](servicio/fundamentacion.py), y la llaman `presentar_respuesta` en el modo real (servicio/rag.py:263) y `_con_respaldo` en el de práctica (servicio/main.py:177) |
 | `riesgos.py` | [`riesgos.py`](riesgos.py), con once riesgos |
 | `docs/matriz_riesgos.md` | [`docs/matriz_riesgos.md`](docs/matriz_riesgos.md), que genera `python riesgos.py --escribir` |
 | `docs/registro_alucinaciones.md` | [`docs/registro_alucinaciones.md`](docs/registro_alucinaciones.md), que genera `python registrar_alucinaciones.py --escribir` |
 | `verificar_riesgos.py` | [`verificar_riesgos.py`](verificar_riesgos.py), seis reglas y veintitrés evidencias que se ejecutan |
 
-El ejemplo del curso nombra además `estado_envio`, `diagnostico.py` y un módulo `contratos.py`, que tampoco son archivos de esta arquitectura. Lo dejé anotado en su momento en [las pruebas parciales](docs/pruebas_parciales.md).
+El ejemplo del curso nombra además `estado_envio`, diagnostico.py y un módulo contratos.py, que tampoco son archivos de esta arquitectura. Lo dejé anotado en su momento en [las pruebas parciales](docs/pruebas_parciales.md).
 
 Y un aviso para que nadie abra el archivo equivocado: en la raíz hay un [`matriz_riesgos.py`](matriz_riesgos.py) de 101 líneas que es de un bloque anterior, con una matriz mucho más sencilla. **La de esta entrega es [`riesgos.py`](riesgos.py)**, de casi 500. Conservo la vieja porque es la evidencia de aquel bloque, no porque siga en uso.
 
-Para comprobarlo sin leer una línea de código, desde la raíz y sin clave de API:
+Para comprobarlo sin leer una línea de código y sin clave de API. Son tres scripts de Python que importan `fastapi`, así que antes necesitas el entorno de desarrollo: los pasos están en [Instalación para desarrollo](#instalación-para-desarrollo). Después, desde la raíz:
 
 ```bash
 python verificar_riesgos.py        # 6 de 6, ejecutando las 23 evidencias
@@ -101,6 +101,24 @@ Los comandos parten de la raíz del repositorio. Los ejemplos usan PowerShell; e
 
 ---
 
+## Instalación para desarrollo
+
+Solo hace falta para ejecutar las pruebas y los verificadores locales. Para usar la aplicación con Docker no hace falta. Desde la raíz del repositorio:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-dev.txt
+```
+
+En Bash la activación es `source .venv/bin/activate`.
+
+Si PowerShell contesta que la ejecución de scripts está deshabilitada, no hace falta pelearse con la política del sistema: sáltate la activación y usa `.\.venv\Scripts\python.exe` en lugar de `python` en todos los comandos siguientes.
+
+El archivo es [requirements-dev.txt](requirements-dev.txt) y no [requirements.txt](requirements.txt): el primero es el único que trae pytest. La imagen de la API instala [requirements-rag.txt](requirements-rag.txt), que es otro y no se usa aquí.
+
+---
+
 ## Configuración
 
 Si todavía no tienes `.env`, crea tu copia local:
@@ -111,23 +129,27 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 
 Completa la clave en tu equipo y conserva un `.env` existente. Obtén tu clave personal en [Google AI Studio](https://aistudio.google.com/apikey). No se incluye en Git ni en la imagen.
 
+El ejemplo viene con `MODELO=real`, que es como se entrega. **Si no tienes clave y solo quieres ver la aplicación funcionando, cambia esa línea a `MODELO=simulado` en tu `.env`:** responde con las reglas fijas de práctica, sin consultar a Gemini. Las pruebas y los verificadores locales no necesitan clave ni ese cambio.
+
 | Variable | Qué significa |
 |---|---|
-| `API_KEY` | Secreto del proveedor. Obligatorio en modo real; no lo escribas en respuestas, capturas o documentación. |
-| `MODEL_NAME` | Modelo de preparación de búsquedas y selección de tablas: `gemini-3.5-flash-lite`. |
-| `MODEL_RESPUESTA` | Modelo que redacta: `gemini-3.5-flash-lite` en esta entrega. |
-| `MODELO` | `real` conecta el catálogo a Gemini; `simulado` conserva las reglas de práctica del curso. |
-| `PERMITIR_RESPALDO` | `0` en esta entrega. `1` permite el sustituto de práctica si el cliente solicitado no puede iniciarse. No oculta errores posteriores del proveedor. |
-| `ENTORNO` | Configuración de entorno: `desarrollo` por omisión. |
-| `RAG_CATALOGO` | Catálogo activo; inicialmente `cumulos-prototipo`. El mismo nombre y volumen permiten volver a abrirlo. |
-| `RAG_COMPARACION_ASPECTOS` | `1` conserva la selección de pasajes por aspectos para comparaciones. |
-| `RAG_CONTEXTO_PARRAFOS` | Mantener `0`: el ensayo con párrafos ampliados no se adoptó. |
-| `RAG_VERIFICAR_EVIDENCIA` | `1` revisa el respaldo antes de redactar; `0` permite volver al recorrido anterior. Usa `MODEL_NAME` y puede añadir una solicitud al proveedor. |
-| `TRAZAS_HABILITADAS` | Compose la deja en `0`: la traza guarda la pregunta entera, así que se enciende a propósito. Pon `TRAZAS_HABILITADAS=1` antes de `docker compose up` cuando necesites el diagnóstico de cada consulta. No añade llamadas al modelo. |
-| `TRAZAS_DIRECTORIO` | Directorio de trazas en el volumen: `/datos_rag/trazas`. |
-| `RAG_DIRECTORIO` | Directorio del índice persistente: `/datos_rag`, configurado en Compose. |
-| `RAG_HABILITADO` | Enciende la ruta integrada. Si no se define vale `0` ([`servicio/respaldo.py:31`](servicio/respaldo.py)) y el modo real contesta 503 diciendo que el cliente de Gemini no está conectado. Compose la fija en `1`; arrancando a mano hay que ponerla en el `.env`. El modo activo sigue dependiendo de `MODELO`. |
-| `ESCENARIOS_PAUSA_SEGUNDOS` | Variable de la terminal para los verificadores del curso. El ejemplo usa veinte segundos entre consultas para espaciar las solicitudes; no forma parte de la latencia HTTP y no garantiza evitar todos los límites del proveedor. |
+| `API_KEY` (secreto) | Secreto del proveedor. Obligatorio en modo real; no lo escribas en respuestas, capturas o documentación. |
+| `MODEL_NAME` (configuración) | Modelo de preparación de búsquedas y selección de tablas: `gemini-3.5-flash-lite`. |
+| `MODEL_RESPUESTA` (configuración) | Modelo que redacta: `gemini-3.5-flash-lite` en esta entrega. |
+| `EMBEDDING_MODEL` (configuración) | Modelo que calcula los vectores del índice: `gemini-embedding-001` por omisión ([servicio/rag.py:420](servicio/rag.py)). Cambiarlo no basta con reiniciar: los vectores guardados son de la receta anterior y hay que preparar el índice de nuevo. |
+| `MODELO` (configuración) | `real` conecta el catálogo a Gemini; `simulado` conserva las reglas de práctica del curso. |
+| `PERMITIR_RESPALDO` (configuración) | `0` en esta entrega. `1` permite el sustituto de práctica si el cliente solicitado no puede iniciarse. No oculta errores posteriores del proveedor. |
+| `ENTORNO` (configuración) | Configuración de entorno: `desarrollo` por omisión. |
+| `RAG_CATALOGO` (configuración) | Catálogo activo; inicialmente `cumulos-prototipo`. El mismo nombre y volumen permiten volver a abrirlo. |
+| `RAG_COMPARACION_ASPECTOS` (configuración) | `1` conserva la selección de pasajes por aspectos para comparaciones. |
+| `RAG_CONTEXTO_PARRAFOS` (configuración) | Mantener `0`: el ensayo con párrafos ampliados no se adoptó. |
+| `RAG_VERIFICAR_EVIDENCIA` (configuración) | `1` revisa el respaldo antes de redactar; `0` permite volver al recorrido anterior. Usa `MODEL_NAME` y puede añadir una solicitud al proveedor. |
+| `TRAZAS_HABILITADAS` (configuración) | Compose la deja en `0`: la traza guarda la pregunta entera, así que se enciende a propósito. En PowerShell, `$env:TRAZAS_HABILITADAS = '1'` antes de `docker compose up` cuando necesites el diagnóstico de cada consulta. No añade llamadas al modelo. |
+| `TRAZAS_DIRECTORIO` (configuración) | Directorio de trazas en el volumen: `/datos_rag/trazas`. |
+| `RAG_DIRECTORIO` (configuración) | Directorio del índice persistente: `/datos_rag`, configurado en Compose. |
+| `RAG_HABILITADO` (configuración) | Enciende la ruta integrada. Si no se define vale `0` ([servicio/respaldo.py:31](servicio/respaldo.py)) y el modo real contesta 503 diciendo que el cliente de Gemini no está conectado. Compose la fija en `1`; arrancando a mano hay que ponerla en el `.env`. El modo activo sigue dependiendo de `MODELO`. |
+| `API_URL` (configuración) | Direccion de la API que usa la interfaz: `http://api:8000` dentro de la red de Compose (interfaz/main.py:12). Solo la lee el servicio de interfaz; cambiala si publicas la API en otra direccion. |
+| `ESCENARIOS_PAUSA_SEGUNDOS` (configuración) | Variable de la terminal para los verificadores del curso. El ejemplo usa veinte segundos entre consultas para espaciar las solicitudes; no forma parte de la latencia HTTP y no garantiza evitar todos los límites del proveedor. |
 
 La interfaz llama a `http://api:8000` dentro de la red de Compose. En el navegador se usan las direcciones publicadas de abajo.
 
@@ -140,6 +162,14 @@ docker compose config --quiet
 docker compose up -d --build --wait --wait-timeout 90
 docker compose ps
 ```
+
+Sin Docker, con el entorno de desarrollo instalado y desde la raíz, arranca solo la API:
+
+```powershell
+python -m uvicorn servicio.main:app --port 8000
+```
+
+Así arranca en modo de práctica, sin clave y sin índice. Queda en primer plano; se corta con Ctrl+C. La interfaz web no se levanta por esta vía.
 
 API e interfaz deben aparecer en `healthy`:
 
@@ -181,13 +211,13 @@ Eso carga los cuatro documentos del ejemplo, los artículos y la tabla, sin impo
 curl.exe -F "archivo=@datos/catalogo_ejemplo/tablas/observaciones.md" http://127.0.0.1:8000/documentos
 ```
 
-Cada carga correcta devuelve HTTP 201, `estado: indexado`, su identificador y un número positivo de fragmentos. La primera carga consume cuota de embeddings; volver a pasar el mismo archivo no la gasta otra vez, porque la huella que compara `guardar` (servicio/rag.py:825) reconoce lo ya indexado y devuelve el documento existente. El ciclo no se detiene cuando un archivo falla: con cuatro lo ves en pantalla, con muchos conviene mirar después el registro del servicio. Un fragmento no equivale a un paper.
+Cada carga correcta imprime su JSON con `estado: indexado`, un identificador `DOC-...` y un número positivo de fragmentos. Ese JSON es la señal de que fue bien: `curl.exe` no muestra el código HTTP salvo que se lo pidas con `-w "%{http_code}"`. La primera carga consume cuota de embeddings; volver a pasar el mismo archivo no la gasta otra vez, porque la huella que compara `guardar` (servicio/rag.py:825) reconoce lo ya indexado y devuelve el documento existente. El ciclo no se detiene cuando un archivo falla: con cuatro lo ves en pantalla, con muchos conviene mirar después el registro del servicio. Un fragmento no equivale a un paper.
 
 El [procedimiento de catálogos](docs/procedimiento_catalogos.md) explica cómo comprobar una carga, registrar sus fuentes y volver a abrir el estudio. La revisión local de estructura no certifica la interpretación científica. Una revisión previa adicional con IA es una propuesta futura.
 
 ### Organización, límites y conservación
 
-En tu equipo puedes separar `papers/` y `tablas/`. La API recibe cada archivo por separado y conserva su nombre, no su carpeta de origen. Usa nombres distintos; una carga posterior con el mismo nombre sustituye su versión activa.
+En tu equipo puedes separar `datos/catalogo_ejemplo/papers/` y `datos/catalogo_ejemplo/tablas/`. La API recibe cada archivo por separado y conserva su nombre, no su carpeta de origen. Usa nombres distintos; una carga posterior con el mismo nombre sustituye su versión activa.
 
 El catálogo se elige con `RAG_CATALOGO`. Mantener el mismo nombre y volumen permite retomar el estudio después de cerrar la app o reiniciar el PC, sin reenviar las fuentes. Otro identificador abre otro catálogo dentro del almacenamiento conservado. La instancia consulta un catálogo activo; todavía no hay selector visual, cuentas de usuario ni combinación de estudios desde el chat.
 
@@ -201,14 +231,17 @@ Antes de incorporar un estudio nuevo, revisa sus archivos, comprueba que figuren
 
 1. Comprueba las dos rutas de salud y `docker compose ps`.
 2. Después de cargar el ejemplo, pregunta en la interfaz: «En la tabla observaciones.md, ¿qué metalicidad y error figuran para Ton_2 y VVV-CL001? Si falta algún error, indícalo; usa solo esa tabla.» Debe conservar −0.73 y 0.03 para Ton_2, −2.45 y error ausente para VVV-CL001, con fuente [observaciones.md](datos/catalogo_ejemplo/tablas/observaciones.md).
-3. Prueba una pregunta sobre un dato ausente. Una abstención conserva `fuentes: []`; un error del proveedor se identifica como disponibilidad.
-4. Para comprobar los componentes localmente:
+3. Prueba la abstención con un dato que no está en el catálogo. El caso que tengo medido es MP-01 de [la matriz de pruebas](docs/matriz_pruebas.md): en `POST /consultas` de http://127.0.0.1:8000/docs, envía `{"pregunta": "¿Cuál es la masa de Júpiter?"}`. Debe contestar 200, decir que no tiene información suficiente y verificada, y devolver `fuentes: []`. Un error del proveedor es otra cosa y se identifica como disponibilidad.
+Los tres pasos de arriba son del modo real y necesitan clave. **Si arrancaste con `MODELO=simulado`**, el recorrido es otro y no gasta nada:
+
+- `/salud` de la API debe decir `estado: ok` y `modelo_activo: simulado`.
+- Sube [docs/datos_prueba/registro_sesion.md](docs/datos_prueba/registro_sesion.md) por `POST /documentos`.
+- Pregunta en la interfaz: «¿Qué filtro figura en la toma A2?». Debe contestar «El filtro de la toma A2 es rojo.» citando `docs/datos_prueba/registro_sesion.md`.
+- El modo de práctica solo reconoce esa pregunta y «¿Cada cuánto se planifican las tomas?» ([servicio/logica.py:85](servicio/logica.py)). Con cualquier otra se abstiene, y eso también es la respuesta correcta.
+
+4. Para comprobar los componentes localmente, con el entorno de desarrollo ya instalado:
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements-dev.txt
-python -m pytest -q
 python verificar_dockerfile.py
 python verificar_dockerfile.py interfaz/Dockerfile
 python buscar_secretos.py asistente-investigacion/api:0.8-b41
@@ -228,10 +261,19 @@ docker compose up -d --wait --wait-timeout 90
 python verificar_ejecucion.py
 if ($LASTEXITCODE -ne 0) { throw "Revisa la ejecución antes de generar el registro." }
 python registrar_ejecucion.py
+```
+
+Aquí hay una parada a mano y por eso el bloque termina ahí. Abre [el registro de ejecución](docs/registro_ejecucion.md) y completa `Qué se observó`, `Qué no se probó` y un único `Siguiente paso`. El generador escribe entre sus marcas automáticas; esos tres campos son tuyos. Cuando estén escritos:
+
+```powershell
 python verificar_registro.py
 ```
 
-El verificador de ejecución debe terminar en **5/5** antes del registro. La pausa de veinte segundos reduce las solicitudes seguidas y se mide aparte de la latencia. Una repetición anterior recibió un 429 del proveedor con cinco segundos de pausa; el intento completo se conserva en [su medición](docs/evidencia_b41/revision_evidencia_429_20261207.md). El generador vuelve a medir y escribe entre las marcas automáticas. Completa debajo `Qué se observó`, `Qué no se probó` y un único `Siguiente paso`; luego el verificador del registro debe dar **6/6**. Las pruebas de estos scripts provocan defectos en copias temporales.
+Debe dar **6/6** cuando el registro corresponde al código que acabas de probar. Si lo ejecutas antes de rellenar los tres campos, falla, y es lo correcto.
+
+Sobre el registro que viene en el repositorio: es el del cierre del Bloque 41, del commit `51d8329`, y **hoy da 5/6**. Lo que falla es REG-3, que avisa de que el código ha cambiado desde entonces, y es verdad: han cambiado medio centenar de archivos entre aquel commit y el actual. Esa cifra no es un fallo que arreglar, es el verificador diciendo que un registro describe una ejecución concreta y no el código de hoy. Para tener 6/6 en tu clon, genera tu propio registro con tu commit.
+
+El verificador de ejecución debe terminar en **5/5** antes del registro. La pausa de veinte segundos reduce las solicitudes seguidas y se mide aparte de la latencia. Una repetición anterior recibió un 429 del proveedor con cinco segundos de pausa; el intento completo se conserva en [su medición](docs/evidencia_b41/revision_evidencia_429_20261207.md). El generador vuelve a medir y escribe entre las marcas automáticas. Las pruebas de estos scripts provocan defectos en copias temporales.
 
 El resultado vigente y su commit están en [el registro de ejecución](docs/registro_ejecucion.md), junto a [los escenarios](escenarios.py), [la bitácora](docs/bitacora_ajustes.md) y [la declaración de respaldo](docs/respaldos.md). La lectura del nuevo registro por un compañero se documenta cuando ocurra; la revisión del bloque 38 no la sustituye.
 
@@ -245,6 +287,20 @@ docker compose up -d --wait --wait-timeout 90
 
 ---
 
+## Pruebas
+
+Con el entorno de desarrollo instalado y desde la raíz del repositorio:
+
+```powershell
+python -m pytest -q
+```
+
+No consultan a Gemini ni necesitan clave: cubren las piezas del servicio con dobles, entre ellas la fragmentación, la recuperación, la cadena que decide si una respuesta sale, las rutas HTTP y los propios verificadores del curso. Las que necesitan el entorno del Gate 2 se marcan como omitidas en vez de fallar, así que un clon recién bajado las salta.
+
+La salida termina diciendo cuántas pasaron y cuántas se omitieron. No escribo aquí el número porque cambia con cada prueba nueva; el comando es el que manda.
+
+---
+
 ## Ensayos de modelos y decisiones
 
 | Modelo | Qué se observó | Decisión |
@@ -254,6 +310,18 @@ docker compose up -d --wait --wait-timeout 90
 | Gemini 3.8 Flash | Una de cuatro generaciones terminó; las otras tuvieron errores y hubo demoras. | No se adoptó. |
 
 Son ensayos locales acotados, no un benchmark oficial ni una prueba de superioridad general. Véanse [la comparación con 3.8](docs/comparacion_generacion_20261205.md), [el ensayo con 3.6](docs/ensayo_gemini36_20261205.md) y [la prueba posterior desde la app](docs/prueba_modelos_app_20261206.md). La [decisión inicial del curso](docs/decision-arquitectura.md) es un antecedente histórico, no el diagrama ni las tarifas actuales del RAG.
+
+### Decisiones técnicas
+
+Las pocas elecciones que otra persona podría querer cambiar, cada una con lo que cuesta.
+
+**Dos modos en vez de uno.** El modo real consulta Gemini sobre el índice persistente; el simulado responde con reglas fijas, sin modelo ni clave. Lo hice así para que quien reciba el repositorio pueda arrancarlo y correr las pruebas sin pedirme una clave. Cuesta tener dos caminos de salida en vez de uno, y por eso la comprobación de fundamentación vive junta en [servicio/cadena.py](servicio/cadena.py): si estuviera repetida en los dos, se me separarían sin enterarme.
+
+**Las tablas se fragmentan por objeto, no por filas.** Cada cúmulo queda en un fragmento con sus columnas de las nueve secciones juntas. Lo elegí porque la pregunta normal sobre una tabla científica es por un objeto concreto, y así llega entero en lugar de partido. Cuesta caro y está medido: ninguna porción contiene la tabla completa, así que contar sus filas o buscar el mínimo de una columna no funciona. Es el R-11 de la matriz de riesgos y está en el alcance pendiente.
+
+**Embeddings del proveedor, no locales.** Uso `gemini-embedding-001` a 768 dimensiones en vez de un modelo que corra en la máquina. Lo elegí por la calidad sobre texto científico en inglés y por no sumar una dependencia pesada a la imagen. Cuesta que indexar gaste cuota y necesite conexión, y que cambiar `EMBEDDING_MODEL` obligue a preparar el índice otra vez.
+
+**El índice vive en un volumen, no en el repositorio.** Un clon recibe el código y las fuentes, no los vectores. Lo hice así porque el índice pesa y depende de la receta de fragmentación: subirlo sería publicar algo que caduca con el próximo cambio. Cuesta que quien baja el proyecto tenga que cargar el catálogo antes de preguntar, y que esa primera carga gaste cuota.
 
 ### Técnicas probadas
 
@@ -340,7 +408,7 @@ Estas rondas pertenecen a sus versiones y condiciones. Se conservan los fallos y
 
 ---
 
-## Cómo está organizado
+## Estructura del repositorio
 
 ```text
 servicio/                     API, carga, recuperación, estructura y generación
@@ -374,6 +442,7 @@ Se conserva el volumen con los catálogos. Para continuar, usa el mismo identifi
 - **Puerto ocupado:** comprueba 8000 y 8080 y detén solo el proceso que conozcas. Si cambias los puertos, actualiza las direcciones y las variables externas de los verificadores.
 - **Modo real sin clave:** completa `API_KEY` localmente y recrea los servicios. El modo simulado puede arrancar sin clave, pero no demuestra la consulta del RAG.
 - **Error 503/504 o cuota agotada:** conserva el fallo y vuelve a intentar más tarde. No significa que el artículo carezca del dato; tampoco se sustituye por una respuesta simulada en silencio.
+- **"No se pudo completar la consulta; revisa el registro del servicio":** ocurre sobre todo en comparaciones. El modelo citó un pasaje que la revisión de evidencia no había aprobado y el servicio prefiere no entregar la respuesta. Repite la consulta: suele salir a la segunda. El registro nombra el motivo con `tipo=ContratoEvidenciaInvalido`, y no es un fallo del proveedor aunque llegue como 503.
 - **La interfaz devuelve 502:** comprueba `docker compose logs api` y su dirección interna `http://api:8000`.
 - **Catálogo vacío:** comprueba su nombre y volumen. Un clon nuevo necesita cargar las fuentes.
 - **Conteo bibliográfico o de artículos dudoso:** revisa la cabecera y delimitación de la guía. Un total desconocido no se convierte en cero.
@@ -383,6 +452,17 @@ Se conserva el volumen con los catálogos. Para continuar, usa el mismo identifi
 ---
 
 La evaluación de tablas grandes, el historial de conversación, las cuentas de usuario y el selector visual de catálogos quedan para etapas posteriores. El alcance y las limitaciones de esta entrega se mantienen explícitos en su registro.
+
+---
+
+## Limitaciones conocidas
+
+- **No recorre una tabla entera.** Las tablas se fragmentan por objeto: cada cúmulo queda completo en un fragmento, con sus columnas de todas las secciones. Por eso preguntar por un objeto con su nombre funciona, y contar las filas o buscar el mínimo de una columna no: ninguna porción contiene la tabla completa. Medido el 11 de diciembre con el modelo real: a «cuántos cúmulos aparecen listados en observaciones.md» acertó 1 de 5 veces, y las otras cuatro contestó «9 tablas en el archivo», que es verdad y no es la pregunta. Está declarado como R-11 en [la matriz de riesgos](docs/matriz_riesgos.md).
+- **Puede responder sobre otro atributo del mismo tema.** Es el mismo R-11. La respuesta sale bien formada y con su fuente citada, así que no se parece a un fallo. Ninguna defensa la objeta porque no hay nada inventado que objetar.
+- **La comparación entre artículos puede omitir un resultado** que estaba en el contexto recuperado. Conservado en [el registro científico breve](docs/pruebas_estable35_20261206.md).
+- **El modo de práctica reconoce dos preguntas y nada más:** «¿Cada cuánto se planifican las tomas?» y «¿Qué filtro figura en la toma A2?» (servicio/logica.py:85). Con cualquier otra se abstiene, aunque el dato esté en el archivo cargado, y la comparación es literal: sin los signos de interrogación tampoco la reconoce. No es un fallo del catálogo, es que ese modo no consulta ningún modelo.
+- **Las estadísticas de una columna completa no están.** Máximos, mínimos y promedios piden recorrer la columna entera, conservar su alcance y tratar los valores ausentes. No hay una ruta numérica que lo haga.
+- **Una cita válida no certifica la interpretación científica.** El recorrido localiza evidencia; leer el trabajo original sigue siendo necesario.
 
 ---
 
