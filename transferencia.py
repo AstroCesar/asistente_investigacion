@@ -149,11 +149,14 @@ OBSERVACIONES = [
         "que_paso": "No sabia que catalogo estaba activo al preguntar. "
         "Uno pregunta y ya; no eligio ningun catalogo.",
         "pregunto": False,
-        "causa": "producto",
-        "arreglo": "Se declara como limitacion: el catalogo activo se "
-        "fija por entorno y la API no lo recibe ni lo devuelve.",
-        "ref": "LIM-03",
-        "estado": "declarada",
+        "causa": "documentacion",
+        "arreglo": "Reclasificada al registrar las limitaciones: el "
+        "dato si existe. /salud devuelve el catalogo activo en modo "
+        "real y cada respuesta cita sus fuentes; lo que faltaba era "
+        "decirlo. La tabla de campos de la respuesta, que anadi en la "
+        "pasada 3, lo documenta. No es del producto.",
+        "verificacion": ("docs/api.md", "seleccionado en el modo real"),
+        "estado": "resuelta",
     },
     {
         "id": "T-03",

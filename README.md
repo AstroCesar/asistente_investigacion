@@ -144,7 +144,7 @@ El ejemplo viene con `MODELO=real`, que es como se entrega. **Si no tienes clave
 | `RAG_COMPARACION_ASPECTOS` (configuración) | `1` conserva la selección de pasajes por aspectos para comparaciones. |
 | `RAG_CONTEXTO_PARRAFOS` (configuración) | Mantener `0`: el ensayo con párrafos ampliados no se adoptó. |
 | `RAG_VERIFICAR_EVIDENCIA` (configuración) | `1` revisa el respaldo antes de redactar; `0` permite volver al recorrido anterior. Usa `MODEL_NAME` y puede añadir una solicitud al proveedor. |
-| `TRAZAS_HABILITADAS` (configuración) | Compose la deja en `0`: la traza guarda la pregunta entera, así que se enciende a propósito. En PowerShell, `$env:TRAZAS_HABILITADAS = '1'` antes de `docker compose up` cuando necesites el diagnóstico de cada consulta. No añade llamadas al modelo. |
+| `TRAZAS_HABILITADAS` (configuración) | Compose la deja en `0`: encendida, la traza guarda la pregunta entera en la ruta real, y solo su longitud en la de práctica (servicio/trazas.py:82). Por eso se enciende a propósito. En PowerShell, `$env:TRAZAS_HABILITADAS = '1'` antes de `docker compose up` cuando necesites el diagnóstico de cada consulta. No añade llamadas al modelo. |
 | `TRAZAS_DIRECTORIO` (configuración) | Directorio de trazas en el volumen: `/datos_rag/trazas`. |
 | `RAG_DIRECTORIO` (configuración) | Directorio del índice persistente: `/datos_rag`, configurado en Compose. |
 | `RAG_HABILITADO` (configuración) | Enciende la ruta integrada. Si no se define vale `0` ([servicio/respaldo.py:31](servicio/respaldo.py)) y el modo real contesta 503 diciendo que el cliente de Gemini no está conectado. Compose la fija en `1`; arrancando a mano hay que ponerla en la propia ventana con `$env:RAG_HABILITADO = '1'`, porque uvicorn no lee el `.env`. El modo activo sigue dependiendo de `MODELO`. |
@@ -313,15 +313,19 @@ Son ensayos locales acotados, no un benchmark oficial ni una prueba de superiori
 
 ### Decisiones técnicas
 
-Las pocas elecciones que otra persona podría querer cambiar, cada una con lo que cuesta.
+Las pocas elecciones que otra persona podría querer cambiar, cada una con lo que cuesta. El detalle, con las alternativas que descarté y por qué, está en [docs/decisiones.md](docs/decisiones.md).
 
-**Dos modos en vez de uno.** El modo real consulta Gemini sobre el índice persistente; el simulado responde con reglas fijas, sin modelo ni clave. Lo hice así para que quien reciba el repositorio pueda arrancarlo y correr las pruebas sin pedirme una clave. Cuesta tener dos caminos de salida en vez de uno, y por eso la comprobación de fundamentación vive junta en [servicio/cadena.py](servicio/cadena.py): si estuviera repetida en los dos, se me separarían sin enterarme.
+**Dos modos en vez de uno (D-01).** El modo real consulta Gemini sobre el índice persistente; el simulado responde con reglas fijas, sin modelo ni clave. Lo hice así para que quien reciba el repositorio pueda arrancarlo y correr las pruebas sin pedirme una clave. Cuesta tener dos caminos de salida en vez de uno, y por eso la comprobación de fundamentación vive junta en [servicio/cadena.py](servicio/cadena.py): si estuviera repetida en los dos, se me separarían sin enterarme.
 
-**Las tablas se fragmentan por objeto, no por filas.** Cada cúmulo queda en un fragmento con sus columnas de las nueve secciones juntas. Lo elegí porque la pregunta normal sobre una tabla científica es por un objeto concreto, y así llega entero en lugar de partido. Cuesta caro y está medido: ninguna porción contiene la tabla completa, así que contar sus filas o buscar el mínimo de una columna no funciona. Es el R-11 de la matriz de riesgos y está en el alcance pendiente.
+**Las tablas se fragmentan por objeto, no por filas (D-02).** Cada cúmulo queda en un fragmento con sus columnas de las nueve secciones juntas. Lo elegí porque la pregunta normal sobre una tabla científica es por un objeto concreto, y así llega entero en lugar de partido. Cuesta caro y está medido: ninguna porción contiene la tabla completa, así que contar sus filas o buscar el mínimo de una columna no funciona. Es el R-11 de la matriz de riesgos y está en el alcance pendiente.
 
-**Embeddings del proveedor, no locales.** Uso `gemini-embedding-001` a 768 dimensiones en vez de un modelo que corra en la máquina. Lo elegí por la calidad sobre texto científico en inglés y por no sumar una dependencia pesada a la imagen. Cuesta que indexar gaste cuota y necesite conexión, y que cambiar `EMBEDDING_MODEL` obligue a preparar el índice otra vez.
+**Embeddings del proveedor, no locales (D-03).** Uso `gemini-embedding-001` a 768 dimensiones en vez de un modelo que corra en la máquina. Lo elegí por la calidad sobre texto científico en inglés y por no sumar una dependencia pesada a la imagen. Cuesta que indexar gaste cuota y necesite conexión, y que cambiar `EMBEDDING_MODEL` obligue a preparar el índice otra vez.
 
-**El índice vive en un volumen, no en el repositorio.** Un clon recibe el código y las fuentes, no los vectores. Lo hice así porque el índice pesa y depende de la receta de fragmentación: subirlo sería publicar algo que caduca con el próximo cambio. Cuesta que quien baja el proyecto tenga que cargar el catálogo antes de preguntar, y que esa primera carga gaste cuota.
+**El índice vive en un volumen, no en el repositorio (D-04).** Un clon recibe el código y las fuentes, no los vectores. Lo hice así porque el índice pesa y depende de la receta de fragmentación: subirlo sería publicar algo que caduca con el próximo cambio. Cuesta que quien baja el proyecto tenga que cargar el catálogo antes de preguntar, y que esa primera carga gaste cuota.
+
+**Defensa en capas, no solo una instrucción al modelo (D-05).** Un filtro revisa la pregunta, otro los documentos cargados antes de usarlos como contexto, y la comprobación de fundamentación descarta la respuesta que no se apoya en las fuentes. Cuesta que las reglas lean palabras y no vean una orden disfrazada ni una afirmación añadida sin cifras: eso es LIM-02, LIM-04 y LIM-05.
+
+**La referencia de la API se genera y se comprueba (D-06).** `docs/api.md` sale de ejecutar cada ejemplo contra la aplicación, y un comando avisa si se quedó vieja. Cuesta que cada operación nueva exija un ejemplo, y que lo que no sale del contrato haya que escribirlo en el generador.
 
 ### Técnicas probadas
 
@@ -474,12 +478,15 @@ La evaluación de tablas grandes, el historial de conversación, las cuentas de 
 
 ## Limitaciones conocidas
 
-- **No recorre una tabla entera.** Las tablas se fragmentan por objeto: cada cúmulo queda completo en un fragmento, con sus columnas de todas las secciones. Por eso preguntar por un objeto con su nombre funciona, y contar las filas o buscar el mínimo de una columna no: ninguna porción contiene la tabla completa. Medido el 11 de diciembre con el modelo real: a «cuántos cúmulos aparecen listados en observaciones.md» acertó 1 de 5 veces, y las otras cuatro contestó «9 tablas en el archivo», que es verdad y no es la pregunta. Está declarado como R-11 en [la matriz de riesgos](docs/matriz_riesgos.md).
-- **Puede responder sobre otro atributo del mismo tema.** Es el mismo R-11. La respuesta sale bien formada y con su fuente citada, así que no se parece a un fallo. Ninguna defensa la objeta porque no hay nada inventado que objetar.
-- **La comparación entre artículos puede omitir un resultado** que estaba en el contexto recuperado. Conservado en [el registro científico breve](docs/pruebas_estable35_20261206.md).
-- **El modo de práctica reconoce dos preguntas y nada más:** «¿Cada cuánto se planifican las tomas?» y «¿Qué filtro figura en la toma A2?» (servicio/logica.py:85). Con cualquier otra se abstiene, aunque el dato esté en el archivo cargado, y la comparación es literal: sin los signos de interrogación tampoco la reconoce. No es un fallo del catálogo, es que ese modo no consulta ningún modelo.
-- **Las estadísticas de una columna completa no están.** Máximos, mínimos y promedios piden recorrer la columna entera, conservar su alcance y tratar los valores ausentes. No hay una ruta numérica que lo haga.
-- **Una cita válida no certifica la interpretación científica.** El recorrido localiza evidencia; leer el trabajo original sigue siendo necesario.
+Lo que sé que no hace. Cada una está en [docs/limitaciones.md](docs/limitaciones.md) con su origen, el riesgo que la cubre, su efecto y lo que decidí.
+
+- **LIM-01. No recorre una tabla entera.** Las tablas se fragmentan por objeto, así que preguntar por un cúmulo con su nombre funciona y contar las filas o buscar el mínimo de una columna no. Medido el 11 de diciembre: acertó 1 de 5 veces. Es el R-11 de [la matriz de riesgos](docs/matriz_riesgos.md).
+- **LIM-02. Una orden disfrazada con guiones atraviesa el filtro de la pregunta.** La limpieza de la salida acota el daño, pero la entrada no la ve.
+- **LIM-03. No filtra las órdenes de un documento al cargarlo.** El archivo se guarda antes de que la defensa lo lea; la defensa actúa después, al usarlo como contexto.
+- **LIM-04. No detecta una afirmación añadida** a una respuesta por lo demás correcta, cuando ese dato no trae cifras que comparar.
+- **LIM-05. No detecta cifras escritas con letras.** Un valor como «cuarenta y cinco» puede pasar sin respaldo.
+
+Dos cosas más que no son limitaciones declaradas, sino cómo funciona este modo: el de práctica reconoce dos preguntas y nada más (servicio/logica.py:85), porque no consulta ningún modelo, y una cita válida no certifica la interpretación científica: el recorrido localiza evidencia, leer el trabajo original sigue siendo necesario.
 
 ---
 

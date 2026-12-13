@@ -382,7 +382,8 @@ RIESGOS = [
         "estado": "parcial",
         "residual": {"probabilidad": 3, "impacto": 4},
         "limites": ["confusion a nivel de embeddings",
-                    "ruta estructura: rama mecanica de consultar (consultas_estructura.py:113)"],
+                    "ruta estructura: rama mecanica de consultar (consultas_estructura.py:113)",
+                    "T-03"],
         "nota": "Lo medi el 11 de diciembre con el modelo real y mis "
         "papers cargados, y es peor de lo que yo habia escrito. A "
         "'cuantos cumulos aparecen listados en observaciones.md' "

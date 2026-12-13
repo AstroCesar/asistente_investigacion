@@ -30,3 +30,31 @@ def test_contrato_cada_fragmento_tiene_texto_y_metadatos():
             assert isinstance(chunk.page_content, str) and chunk.page_content
             assert isinstance(chunk.metadata, dict)
             assert isinstance(chunk.metadata.get("fuente"), str)
+
+
+def test_limitacion_lim_01_ninguna_porcion_trae_la_tabla_entera():
+    """Fija lo que hoy no hace: ver LIM-01 en docs/limitaciones.md.
+
+    Si alguien cambia la receta para que la tabla entera quepa en un
+    fragmento, esta prueba falla y avisa de que hay que actualizar el
+    documento, el riesgo R-11 y la decision D-02.
+    """
+    from servicio.rag import fragmentar
+
+    tabla = (
+        "## Observaciones\n\n"
+        "| Objeto | Metalicidad | Error |\n"
+        "|---|---|---|\n"
+        "| NGC_362 | -1.26 | 0.04 |\n"
+        "| Ton_2 | -0.70 | 0.08 |\n"
+        "| VVV-CL001 | -0.40 | 0.12 |\n"
+    )
+    objetos = ["NGC_362", "Ton_2", "VVV-CL001"]
+    trozos = fragmentar(tabla)
+    # Cada objeto llega entero, con sus columnas: por eso preguntar
+    # por uno con su nombre funciona.
+    for objeto in objetos:
+        assert any(objeto in t and "Metalicidad" in t for t in trozos)
+    # Y ninguna porcion contiene la tabla completa: por eso contar las
+    # filas o buscar el minimo de una columna no funciona.
+    assert not any(all(o in t for o in objetos) for t in trozos)

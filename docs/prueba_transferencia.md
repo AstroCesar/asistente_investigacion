@@ -3,13 +3,13 @@
 Fecha: 2026-12-13
 Lector: Tres lecturas en frio de quien no escribio los documentos; ningun lector humano ajeno todavia
 Meta: llegar a la primera respuesta sin preguntas al autor y sin dejar hallazgos de documentacion. Con lecturas cronometradas, ademas en 30 minutos o menos.
-Huella del registro: eb2595badb76
+Huella del registro: 42841650c280
 
 ## Pasadas
 
 | Pasada | Lector | Tiempo | Preguntas al autor | Hallazgos de documentacion | Resultado |
 |--------|--------|--------|--------------------|----------------------------|-----------|
-| 1 | yo en otro computador, guiado por otra IA, con el README solamente | sin cronometrar | 0 | 1 | no cumple |
+| 1 | yo en otro computador, guiado por otra IA, con el README solamente | sin cronometrar | 0 | 2 | no cumple |
 | 2 | Codex, leyendo solo el README, sin ver el codigo | sin cronometrar | 0 | 8 | no cumple |
 | 3 | Codex, leyendo el README y docs/api.md, sin ver el codigo | sin cronometrar | 0 | 3 | no cumple |
 | 4 | Codex otra vez, con el README y docs/api.md ya corregidos | sin cronometrar | 0 | 4 | no cumple |
@@ -26,7 +26,7 @@ Huella del registro: eb2595badb76
 | ID | Pasada | Momento | Que paso | Causa | Arreglo | Estado |
 |----|--------|---------|----------|-------|---------|--------|
 | T-01 | 1 | cargar el catalogo | El README mandaba cargar los archivos de uno en uno, con un curl por archivo. Con cien articulos eso no se puede hacer. | documentacion | Una linea que recorre la carpeta entera y carga cada archivo que encuentra. | resuelta |
-| T-02 | 1 | hacer preguntas | No sabia que catalogo estaba activo al preguntar. Uno pregunta y ya; no eligio ningun catalogo. | producto | Se declara como limitacion: el catalogo activo se fija por entorno y la API no lo recibe ni lo devuelve. | declarada |
+| T-02 | 1 | hacer preguntas | No sabia que catalogo estaba activo al preguntar. Uno pregunta y ya; no eligio ningun catalogo. | documentacion | Reclasificada al registrar las limitaciones: el dato si existe. /salud devuelve el catalogo activo en modo real y cada respuesta cita sus fuentes; lo que faltaba era decirlo. La tabla de campos de la respuesta, que anadi en la pasada 3, lo documenta. No es del producto. | resuelta |
 | T-03 | 1 | hacer preguntas | Pregunto varias veces cuantos cumulos contiene la tabla y nunca obtuvo el numero. | producto | Se declara como limitacion: las tablas se fragmentan por objeto y ninguna porcion tiene la tabla entera. | declarada |
 | T-04 | 2 | instalar | Encontro antes el bloque de verificadores que la instalacion, y los ejecuto sin tener las dependencias. | documentacion | Seccion propia de instalacion, antes de todo lo que haya que ejecutar. | resuelta |
 | T-05 | 2 | instalar | La activacion del entorno fallo por la politica de ejecucion de PowerShell y se quedo ahi. | entorno | La salida sin activar el entorno, llamando al python del propio .venv. | resuelta |
