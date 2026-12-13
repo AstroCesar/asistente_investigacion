@@ -1,9 +1,9 @@
 """Reglas de práctica del modo simulado; el modo real usa servicio/rag.py."""
 
+import hashlib
 import logging
 import re
 import unicodedata
-from uuid import uuid4
 
 logger = logging.getLogger("servicio")
 
@@ -47,7 +47,11 @@ def validar_documento(nombre: str | None, contenido: bytes) -> tuple[str, str]:
 
 def guardar_documento(nombre: str | None, contenido: bytes) -> dict:
     fuente, texto = validar_documento(nombre, contenido)
-    documento_id = "DOC-" + uuid4().hex[:12]
+    # El identificador sale del nombre, igual que en modo real
+    # (servicio/rag.py:827). Con uuid4 el mismo archivo recibia un
+    # identificador distinto cada vez, y como el almacen esta indexado
+    # por nombre, el anterior quedaba apuntando a nada.
+    documento_id = "DOC-" + hashlib.sha256(fuente.encode()).hexdigest()[:12]
     _documentos[fuente] = texto
     _identificadores[documento_id] = fuente
     return {

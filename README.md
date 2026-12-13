@@ -337,6 +337,23 @@ Las pocas elecciones que otra persona podría querer cambiar, cada una con lo qu
 
 ---
 
+## Referencia de la API
+
+El detalle de cada operación está en [la referencia de la API](docs/api.md): qué recibe, qué devuelve, los estados posibles y un ejemplo de cada uno con la respuesta de verdad.
+
+Ese archivo no se edita a mano. Lo escribe `generar_api_md.py`, que ejecuta cada petición de `ejemplos_api.py` contra la aplicación en memoria y pega lo que el servicio conteste. No hace falta Docker ni clave.
+
+```powershell
+python generar_api_md.py
+python generar_api_md.py --comprobar
+```
+
+El primero lo escribe. El segundo lo vuelve a generar en memoria y lo compara con el archivo guardado, así que falla si alguien cambió el servicio y no regeneró, o si alguien editó el documento a mano. Lo corro antes de cada entrega, junto con los demás verificadores.
+
+Si agrego una operación y no le escribo un ejemplo, el generador se niega y la nombra. Lo mismo si un estado que el contrato declara se queda sin ningún ejemplo que lo produzca: los dos 503 de este servicio salen de pedir el modo real sin clave, que es lo que le pasa a quien lo arranca sin configurar nada.
+
+---
+
 ## Comprobaciones y estado de la entrega
 
 El [registro de ejecución](docs/registro_ejecucion.md) identifica la versión medida, sus componentes y el resultado de los verificadores. La revisión de evidencia y sus ocho sondas están en [el informe del componente](docs/revision_evidencia.md). Las pruebas aisladas comprueban contratos y errores; la calidad de las respuestas científicas se revisa aparte.
