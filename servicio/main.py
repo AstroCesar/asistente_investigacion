@@ -66,7 +66,7 @@ def salud():
     responses={400: ERROR_400, 422: ERROR_422},
 )
 def cargar_documento(
-    archivo: UploadFile = File(description="Archivo TXT o Markdown preparado por la persona.")
+    archivo: UploadFile = File(description="Archivo TXT o Markdown guardado en UTF-8, preparado por la persona.")
 ):
     """Indexa el texto en modo real; en práctica conserva la carga temporal."""
     activo = respaldo.elegir_modelo()

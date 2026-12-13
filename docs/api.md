@@ -4,6 +4,8 @@ Generado por `generar_api_md.py`: cada respuesta es la que el servicio devuelve.
 
 Direccion base: http://127.0.0.1:8000
 
+Estas 4 operaciones son toda la API. No hay autenticacion: quien alcanza la direccion puede llamarla. No hay forma de listar ni de retirar los documentos cargados. Tampoco hay un parametro que limite una consulta a un documento concreto: se puede pedir dentro del texto de la pregunta, pero eso es una peticion al modelo y no una garantia. Los limites del proveedor no se traducen a un estado propio: cuando el modo real no puede responder, esta API devuelve un 503. Un 504 no lo produce esta API; viene del proveedor o de lo que haya por el camino.
+
 Las respuestas de abajo son las del modo de practica, sin indice y sin clave. Es lo que se obtiene al arrancar sin un archivo `.env`, porque `MODELO` vale `simulado` cuando nadie la define; la plantilla `.env.example` trae `MODELO=real`, asi que copiada tal cual el servicio pide el modo real. En practica no se rellenan `evidencias` ni `catalogo`, y por eso no aparecen en los JSON de abajo aunque el contrato los declare. Los ejemplos que llevan una linea con `MODELO=real` piden el modo real sin configurarlo, para mostrar como se ve ese fallo.
 
 ## GET /salud
@@ -19,13 +21,13 @@ Comprobar el servicio.
 
 **Cuerpo de la respuesta correcta**
 
-| Campo | Descripcion |
-|-------|-------------|
-| `catalogo` | Catálogo seleccionado en el modo real. |
-| `estado` | Estado de la configuración local del servicio. |
-| `modelo_activo` | Modo que atiende consultas: simulado, respaldo o real. |
-| `entorno` | Entorno declarado al arrancar el contenedor. |
-| `modelo` | Indica si la clave está presente, sin mostrarla. |
+| Campo | Tipo | Descripcion |
+|-------|------|-------------|
+| `catalogo` | texto o nulo | Catálogo seleccionado en el modo real. |
+| `estado` | texto | Estado de la configuración local del servicio. |
+| `modelo_activo` | texto | Modo que atiende consultas: simulado, respaldo o real. |
+| `entorno` | texto | Entorno declarado al arrancar el contenedor. |
+| `modelo` | texto | Indica si la clave está presente, sin mostrarla. |
 
 **Ejemplos**
 
@@ -76,7 +78,7 @@ Indexa el texto en modo real; en práctica conserva la carga temporal.
 
 | Campo | Regla | Descripcion |
 |-------|-------|-------------|
-| `archivo` | archivo que se sube | Archivo TXT o Markdown preparado por la persona. |
+| `archivo` | archivo que se sube | Archivo TXT o Markdown guardado en UTF-8, preparado por la persona. |
 
 **Respuestas**
 
@@ -88,13 +90,13 @@ Indexa el texto en modo real; en práctica conserva la carga temporal.
 
 **Cuerpo de la respuesta correcta**
 
-| Campo | Descripcion |
-|-------|-------------|
-| `revision_recuperacion` | Revisión local de estructura y acceso a apartados; no valida respuestas científicas. |
-| `documento_id` | Identificador opaco para consultar esta carga. |
-| `fuente` | Nombre del archivo recibido. |
-| `estado` | Dónde quedó guardado el contenido en esta etapa. |
-| `fragmentos_indexados` | Fragmentos persistidos en Chroma; cero en los modos de práctica. |
+| Campo | Tipo | Descripcion |
+|-------|------|-------------|
+| `revision_recuperacion` | objeto o nulo | Revisión local de estructura y acceso a apartados; no valida respuestas científicas. |
+| `documento_id` | texto | Identificador opaco para consultar esta carga. |
+| `fuente` | texto | Nombre del archivo recibido. |
+| `estado` | texto | Dónde quedó guardado el contenido en esta etapa. |
+| `fragmentos_indexados` | numero | Fragmentos persistidos en Chroma; cero en los modos de práctica. |
 
 **Ejemplos**
 
@@ -154,6 +156,25 @@ Respuesta: estado **422**.
 }
 ```
 
+#### E-13. El mismo archivo cargado otra vez
+
+```
+curl -s -X POST http://127.0.0.1:8000/documentos \
+  -F "archivo=@docs/datos_prueba/registro_sesion.md"
+```
+
+Respuesta: estado **201**.
+
+```json
+{
+  "revision_recuperacion": null,
+  "documento_id": "DOC-4548aeb0f373",
+  "fuente": "registro_sesion.md",
+  "estado": "en_memoria",
+  "fragmentos_indexados": 0
+}
+```
+
 ## GET /documentos/{documento_id}
 
 Ver un documento cargado.
@@ -176,13 +197,13 @@ Devuelve los datos de la carga, sin mostrar el texto del archivo.
 
 **Cuerpo de la respuesta correcta**
 
-| Campo | Descripcion |
-|-------|-------------|
-| `revision_recuperacion` | Revisión local de estructura y acceso a apartados; no valida respuestas científicas. |
-| `documento_id` | Identificador opaco para consultar esta carga. |
-| `fuente` | Nombre del archivo recibido. |
-| `estado` | Dónde quedó guardado el contenido en esta etapa. |
-| `fragmentos_indexados` | Fragmentos persistidos en Chroma; cero en los modos de práctica. |
+| Campo | Tipo | Descripcion |
+|-------|------|-------------|
+| `revision_recuperacion` | objeto o nulo | Revisión local de estructura y acceso a apartados; no valida respuestas científicas. |
+| `documento_id` | texto | Identificador opaco para consultar esta carga. |
+| `fuente` | texto | Nombre del archivo recibido. |
+| `estado` | texto | Dónde quedó guardado el contenido en esta etapa. |
+| `fragmentos_indexados` | numero | Fragmentos persistidos en Chroma; cero en los modos de práctica. |
 
 **Ejemplos**
 
@@ -262,11 +283,11 @@ Consulta los pasajes del catálogo o las reglas de práctica según el modo acti
 
 **Cuerpo de la respuesta correcta**
 
-| Campo | Descripcion |
-|-------|-------------|
-| `evidencias` | Pasajes originales seleccionados por el modelo en la ruta RAG. |
-| `respuesta` | Texto de la respuesta o aviso de información insuficiente. |
-| `fuentes` | Nombres de los archivos cargados que respaldan la respuesta; vacía si no hay. |
+| Campo | Tipo | Descripcion |
+|-------|------|-------------|
+| `evidencias` | lista o nulo | Evidencias de la ruta RAG: pasajes originales seleccionados por el modelo, o datos de estructura local con el conteo, la seccion y la version del archivo. |
+| `respuesta` | texto | Texto de la respuesta o aviso de información insuficiente. |
+| `fuentes` | lista | Nombres de los archivos cargados que respaldan la respuesta; vacía si no hay. |
 
 **Ejemplos**
 
@@ -361,3 +382,9 @@ Sus campos son:
 | `codigo` | Código estable para identificar el error. |
 | `mensaje` | Explicación breve para quien usa la API. |
 | `campos` | Detalle de los campos inválidos, si corresponde. |
+
+## Lo que este documento no muestra
+
+- Los cuerpos que solo rellena el modo real: `catalogo` en la salud, `evidencias` con contenido y `revision_recuperacion` con contenido. Aqui salen vacios o ausentes porque el modo de practica no los produce.
+- El limite de tamano de un archivo. No hay uno declarado en el contrato, asi que tampoco lo invento aqui.
+- Que estado y que cuerpo llegan si la indexacion falla en modo real, por ejemplo por cuota del proveedor. Ese camino no se puede ejecutar sin gastar cuota, y un ejemplo escrito a mano es justo lo que este documento evita.

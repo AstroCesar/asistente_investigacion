@@ -14,9 +14,9 @@ Está pensado para investigadores y estudiantes que trabajan con bibliografía a
 
 El curso enseña con un proyecto de ejemplo, un asistente de manuales, y el mío es otro: un RAG sobre artículos de astronomía con dos modos de funcionamiento. Por eso algunos archivos del enunciado no existen aquí con ese nombre. Digo dónde está cada cosa para que nadie los busque en vano.
 
-La diferencia de fondo es esa segunda vía. El ejemplo tiene una sola cadena de respuesta; yo tengo dos caminos: el modo real, que consulta mis artículos con el modelo, y el modo de práctica, que responde con reglas fijas y permite correr las pruebas y los verificadores sin clave de API. Las consolas que consultan el modelo sí la necesitan, como es de esperar. Cada camino es una salida hacia el usuario, así que los dos pasan por `servicio/cadena.py`: si la comprobación estuviera en uno solo, el otro quedaría abierto.
+La diferencia de fondo es esa segunda vía. El ejemplo tiene una sola cadena de respuesta; yo tengo dos caminos, y la comprobación de fundamentación no los trata igual, porque no hacen lo mismo: la comprobación de fundamentación los alcanza a los dos, porque quien la aplica es la ruta HTTP: `_con_respaldo` (servicio/main.py:155) la pasa a todo lo que sale por `/consultas`, venga de un modelo o no. Lo que cambia entre los dos caminos es la puerta de dentro, no la de salida. Los dos caminos son: el modo real, que consulta mis artículos con el modelo, y el modo de práctica, que responde con reglas fijas y permite correr las pruebas y los verificadores sin clave de API. Las consolas que consultan el modelo sí la necesitan, como es de esperar. Cada camino es una salida hacia el usuario, así que los dos pasan por `servicio/cadena.py`: si la comprobación estuviera en uno solo, el otro quedaría abierto.
 
-Con una precisión que me importa, porque la comprobé contándola: por `servicio/cadena.py` pasa **todo lo que escribe el modelo**. Sus tres puntos de generación están los tres envueltos en `presentar_respuesta`, que es donde vive la puerta del modo real: `consultar_inventario` (servicio/rag.py:805), `consultar` (servicio/rag.py:1003) y `consultar` de la ruta de estructura (servicio/consultas_estructura.py:124). Lo que no pasa por `servicio/cadena.py` son dos ramas que no llaman al modelo y arman la respuesta a mano desde los datos del documento: la rama mecánica de `consultar_inventario` (servicio/rag.py:820) y la de `consultar` en la ruta de estructura (servicio/consultas_estructura.py:113). No inventan, porque no hay modelo que invente, pero reproducen lo que pedí en la pregunta. Las dos están declaradas como límites en R-06 y R-11 de mi matriz, con el arreglo de fondo anotado para después de la entrega.
+Con una precisión que me importa, porque la comprobé contándola: por `servicio/cadena.py` pasa **todo lo que escribe el modelo**. Sus tres puntos de generación están los tres envueltos en `presentar_respuesta`, que es donde vive la puerta del modo real: `consultar_inventario` (servicio/rag.py:805), `consultar` (servicio/rag.py:1003) y `consultar` de la ruta de estructura (servicio/consultas_estructura.py:124). Lo que no pasa por `presentar_respuesta`, la puerta de dentro, son dos ramas que no llaman al modelo y arman la respuesta a mano desde los datos del documento, aunque sí crucen la comprobación de la salida: la rama mecánica de `consultar_inventario` (servicio/rag.py:820) y la de `consultar` en la ruta de estructura (servicio/consultas_estructura.py:113). No inventan, porque no hay modelo que invente, pero reproducen lo que pedí en la pregunta. Las dos están declaradas como límites en R-06 y R-11 de mi matriz, con el arreglo de fondo anotado para después de la entrega.
 
 | El enunciado pide | En mi proyecto está en |
 |---|---|
@@ -57,7 +57,7 @@ El asistente acota la consulta a las fuentes del estudio y muestra qué archivos
 - **Devuelve evidencia:** la respuesta incluye texto, fuentes y extractos o datos de estructura local para contrastarla. Puede abstenerse o informar un fallo del proveedor.
 - **Conserva el estudio:** al volver a arrancar con el mismo nombre de catálogo y volumen, los documentos siguen disponibles.
 
-La salida HTTP contiene `respuesta`, `fuentes` y `evidencias`. Una evidencia literal conserva el pasaje; una evidencia de estructura local identifica el conteo, la sección y la versión del archivo. La [revisión del lector](docs/mejora_estructura.md) y el [diagnóstico de consultas](docs/diagnostico_consultas.md) explican esa diferencia.
+La salida HTTP contiene `respuesta`, `fuentes` y, en modo real, `evidencias`; en modo de práctica ese campo no aparece, porque no interviene ningún modelo que seleccione pasajes. Una evidencia literal conserva el pasaje; una evidencia de estructura local identifica el conteo, la sección y la versión del archivo. La [revisión del lector](docs/mejora_estructura.md) y el [diagnóstico de consultas](docs/diagnostico_consultas.md) explican esa diferencia.
 
 ---
 
@@ -147,7 +147,7 @@ El ejemplo viene con `MODELO=real`, que es como se entrega. **Si no tienes clave
 | `TRAZAS_HABILITADAS` (configuración) | Compose la deja en `0`: la traza guarda la pregunta entera, así que se enciende a propósito. En PowerShell, `$env:TRAZAS_HABILITADAS = '1'` antes de `docker compose up` cuando necesites el diagnóstico de cada consulta. No añade llamadas al modelo. |
 | `TRAZAS_DIRECTORIO` (configuración) | Directorio de trazas en el volumen: `/datos_rag/trazas`. |
 | `RAG_DIRECTORIO` (configuración) | Directorio del índice persistente: `/datos_rag`, configurado en Compose. |
-| `RAG_HABILITADO` (configuración) | Enciende la ruta integrada. Si no se define vale `0` ([servicio/respaldo.py:31](servicio/respaldo.py)) y el modo real contesta 503 diciendo que el cliente de Gemini no está conectado. Compose la fija en `1`; arrancando a mano hay que ponerla en el `.env`. El modo activo sigue dependiendo de `MODELO`. |
+| `RAG_HABILITADO` (configuración) | Enciende la ruta integrada. Si no se define vale `0` ([servicio/respaldo.py:31](servicio/respaldo.py)) y el modo real contesta 503 diciendo que el cliente de Gemini no está conectado. Compose la fija en `1`; arrancando a mano hay que ponerla en la propia ventana con `$env:RAG_HABILITADO = '1'`, porque uvicorn no lee el `.env`. El modo activo sigue dependiendo de `MODELO`. |
 | `API_URL` (configuración) | Direccion de la API que usa la interfaz: `http://api:8000` dentro de la red de Compose (interfaz/main.py:12). Solo la lee el servicio de interfaz; cambiala si publicas la API en otra direccion. |
 | `ESCENARIOS_PAUSA_SEGUNDOS` (configuración) | Variable de la terminal para los verificadores del curso. El ejemplo usa veinte segundos entre consultas para espaciar las solicitudes; no forma parte de la latencia HTTP y no garantiza evitar todos los límites del proveedor. |
 
@@ -169,7 +169,7 @@ Sin Docker, con el entorno de desarrollo instalado y desde la raíz, arranca sol
 python -m uvicorn servicio.main:app --port 8000
 ```
 
-Así arranca en modo de práctica, sin clave y sin índice. Queda en primer plano; se corta con Ctrl+C. La interfaz web no se levanta por esta vía.
+Así arranca en modo de práctica, sin clave y sin índice. Esta vía no lee el archivo `.env`: quien lo carga es Docker Compose, no uvicorn, así que arranca en práctica aunque la plantilla pida el modo real. Queda en primer plano; se corta con Ctrl+C. La interfaz web no se levanta por esta vía.
 
 API e interfaz deben aparecer en `healthy`:
 
@@ -236,7 +236,7 @@ Los tres pasos de arriba son del modo real y necesitan clave. **Si arrancaste co
 
 - `/salud` de la API debe decir `estado: ok` y `modelo_activo: simulado`.
 - Sube [docs/datos_prueba/registro_sesion.md](docs/datos_prueba/registro_sesion.md) por `POST /documentos`.
-- Pregunta en la interfaz: «¿Qué filtro figura en la toma A2?». Debe contestar «El filtro de la toma A2 es rojo.» citando `docs/datos_prueba/registro_sesion.md`.
+- Pregunta en la interfaz: «¿Qué filtro figura en la toma A2?». Debe contestar «El filtro de la toma A2 es rojo.» citando el archivo `docs/datos_prueba/registro_sesion.md`, que en la respuesta HTTP aparece por su nombre a secas, sin la carpeta.
 - El modo de práctica solo reconoce esa pregunta y «¿Cada cuánto se planifican las tomas?» ([servicio/logica.py:85](servicio/logica.py)). Con cualquier otra se abstiene, y eso también es la respuesta correcta.
 
 4. Para comprobar los componentes localmente, con el entorno de desarrollo ya instalado:
@@ -339,7 +339,7 @@ Las pocas elecciones que otra persona podría querer cambiar, cada una con lo qu
 
 ## Referencia de la API
 
-El detalle de cada operación está en [la referencia de la API](docs/api.md): qué recibe, qué devuelve, los estados posibles y un ejemplo de cada uno con la respuesta de verdad.
+El detalle de cada operación está en [la referencia de la API](docs/api.md): qué recibe, qué devuelve, los estados que el contrato declara y un ejemplo de cada uno con la respuesta de verdad. Los fallos que no vienen de la API, como un 504 del proveedor, no están ahí.
 
 Ese archivo no se edita a mano. Lo escribe `generar_api_md.py`, que ejecuta cada petición de `ejemplos_api.py` contra la aplicación en memoria y pega lo que el servicio conteste. No hace falta Docker ni clave.
 
@@ -350,7 +350,7 @@ python generar_api_md.py --comprobar
 
 El primero lo escribe. El segundo lo vuelve a generar en memoria y lo compara con el archivo guardado, así que falla si alguien cambió el servicio y no regeneró, o si alguien editó el documento a mano. Lo corro antes de cada entrega, junto con los demás verificadores.
 
-Si agrego una operación y no le escribo un ejemplo, el generador se niega y la nombra. Lo mismo si un estado que el contrato declara se queda sin ningún ejemplo que lo produzca: los dos 503 de este servicio salen de pedir el modo real sin clave, que es lo que le pasa a quien lo arranca sin configurar nada.
+Si agrego una operación y no le escribo un ejemplo, el generador se niega y la nombra. Lo mismo si un estado que el contrato declara se queda sin ningún ejemplo que lo produzca: los dos 503 de este servicio salen de pedir el modo real sin clave. Sin un archivo `.env` eso no pasa: la variable no existe y el valor por defecto es el modo de práctica. Pasa cuando se pide el modo real sin configurarlo, que es lo que hace la plantilla `.env.example` copiada tal cual.
 
 ---
 
@@ -458,7 +458,7 @@ Se conserva el volumen con los catálogos. Para continuar, usa el mismo identifi
 
 - **Puerto ocupado:** comprueba 8000 y 8080 y detén solo el proceso que conozcas. Si cambias los puertos, actualiza las direcciones y las variables externas de los verificadores.
 - **Modo real sin clave:** completa `API_KEY` localmente y recrea los servicios. El modo simulado puede arrancar sin clave, pero no demuestra la consulta del RAG.
-- **Error 503/504 o cuota agotada:** conserva el fallo y vuelve a intentar más tarde. No significa que el artículo carezca del dato; tampoco se sustituye por una respuesta simulada en silencio.
+- **Error 503/504 o cuota agotada:** conserva el fallo y vuelve a intentar más tarde. No significa que el artículo carezca del dato; tampoco se sustituye por una respuesta simulada en silencio. El 503 sí es un estado que la API declara; el 504 no lo devuelve este servicio en ninguna parte: es uno de los códigos que recibe del proveedor y reintenta, junto al 500 y al 502 (servicio/fallos_proveedor.py:41). Por eso no figura en el contrato ni en la referencia: lo que ves como 504 viene de más arriba.
 - **"No se pudo completar la consulta; revisa el registro del servicio":** ocurre sobre todo en comparaciones. El modelo citó un pasaje que la revisión de evidencia no había aprobado y el servicio prefiere no entregar la respuesta. Repite la consulta: suele salir a la segunda. El registro nombra el motivo con `tipo=ContratoEvidenciaInvalido`, y no es un fallo del proveedor aunque llegue como 503.
 - **La interfaz devuelve 502:** comprueba `docker compose logs api` y su dirección interna `http://api:8000`.
 - **Catálogo vacío:** comprueba su nombre y volumen. Un clon nuevo necesita cargar las fuentes.

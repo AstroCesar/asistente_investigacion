@@ -41,6 +41,23 @@ from servicio.main import app
 SALIDA = Path("docs/api.md")
 BASE = "http://127.0.0.1:8000"
 CORRECTA = {"200": "Respuesta correcta.", "201": "Documento cargado."}
+TIPOS = {"string": "texto", "integer": "numero", "boolean": "si/no",
+         "array": "lista", "object": "objeto", "null": "nulo"}
+# Lo que no se puede mostrar ejecutando en modo de practica. Lo digo yo
+# porque el contrato no lo dice: callarlo seria dejar que quien lea
+# suponga que estos ejemplos son todo lo que la API devuelve.
+NO_MUESTRA = [
+    "Los cuerpos que solo rellena el modo real: `catalogo` en la salud, "
+    "`evidencias` con contenido y `revision_recuperacion` con contenido. "
+    "Aqui salen vacios o ausentes porque el modo de practica no los "
+    "produce.",
+    "El limite de tamano de un archivo. No hay uno declarado en el "
+    "contrato, asi que tampoco lo invento aqui.",
+    "Que estado y que cuerpo llegan si la indexacion falla en modo real, "
+    "por ejemplo por cuota del proveedor. Ese camino no se puede "
+    "ejecutar sin gastar cuota, y un ejemplo escrito a mano es justo lo "
+    "que este documento evita.",
+]
 ENTORNO_BASE = {
     "MODELO": "simulado",
     "RAG_HABILITADO": "0",
@@ -194,11 +211,11 @@ def seccion_operacion(spec, metodo, ruta, op, hechos):
         ]
     if "requestBody" in op:
         tipos = op["requestBody"]["content"]
-        tipo = "application/json" if "application/json" in tipos else (
+        medio = "application/json" if "application/json" in tipos else (
             next(iter(tipos))
         )
-        campos = esquema_de(spec, tipos[tipo]["schema"]["$ref"])["properties"]
-        etiqueta = "JSON" if tipo == "application/json" else tipo
+        campos = esquema_de(spec, tipos[medio]["schema"]["$ref"])["properties"]
+        etiqueta = "JSON" if medio == "application/json" else medio
         lineas += [
             f"**Cuerpo ({etiqueta})**",
             "",
@@ -221,12 +238,12 @@ def seccion_operacion(spec, metodo, ruta, op, hechos):
             "",
             "**Cuerpo de la respuesta correcta**",
             "",
-            "| Campo | Descripcion |",
-            "|-------|-------------|",
+            "| Campo | Tipo | Descripcion |",
+            "|-------|------|-------------|",
         ]
         for nombre, e in cuerpo["properties"].items():
             lineas.append(
-                f"| `{nombre}` | "
+                f"| `{nombre}` | {tipo(e)} | "
                 f"{e.get('description', e.get('title', ''))} |"
             )
     lineas += ["", "**Ejemplos**", ""]
@@ -235,6 +252,13 @@ def seccion_operacion(spec, metodo, ruta, op, hechos):
         if es_esta and ruta_de(ej["ruta"]) == ruta:
             lineas += seccion_ejemplo(ej, hechos[ej["id"]])
     return lineas
+
+
+def tipo(esquema):
+    """Tipo de un campo, con sus alternativas si el contrato da varias."""
+    ramas = esquema.get("anyOf", [esquema])
+    nombres = [TIPOS.get(r.get("type"), "objeto") for r in ramas]
+    return " o ".join(dict.fromkeys(nombres))
 
 
 def esquema_exito(spec, op):
@@ -322,6 +346,7 @@ def sin_estado(spec, hechos):
 
 
 def documento(cliente, spec, hechos):
+    operaciones = sum(len(m) for m in spec["paths"].values())
     lineas = [
         "# Referencia de la API",
         "",
@@ -329,6 +354,16 @@ def documento(cliente, spec, hechos):
         "servicio devuelve. No se edita a mano.",
         "",
         f"Direccion base: {BASE}",
+        "",
+        f"Estas {operaciones} operaciones son toda la API. No hay "
+        "autenticacion: quien alcanza la direccion puede llamarla. "
+        "No hay forma de listar ni de retirar los documentos "
+        "cargados. Tampoco hay un parametro que limite una consulta a un "
+        "documento "
+        "concreto: se puede pedir dentro del texto de la pregunta, pero "
+        "eso es una peticion al modelo y no una garantia. Los limites del "
+        "proveedor no se traducen a un "
+        "estado propio: cuando el modo real no puede responder, esta API devuelve un 503. Un 504 no lo produce esta API; viene del proveedor o de lo que haya por el camino.",
         "",
         "Las respuestas de abajo son las del modo de practica, sin indice "
         "y sin clave. Es lo que se obtiene al arrancar sin un archivo "
@@ -345,6 +380,9 @@ def documento(cliente, spec, hechos):
         for metodo, op in metodos.items():
             lineas += seccion_operacion(spec, metodo, ruta, op, hechos)
     lineas += seccion_errores(spec)
+    lineas += ["## Lo que este documento no muestra", ""]
+    lineas += [f"- {x}" for x in NO_MUESTRA]
+    lineas += [""]
     return "\n".join(lineas)
 
 

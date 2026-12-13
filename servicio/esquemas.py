@@ -15,7 +15,7 @@ class Consulta(BaseModel):
 
 
 class Respuesta(BaseModel):
-    evidencias: list[dict] | None = Field(default=None, description="Pasajes originales seleccionados por el modelo en la ruta RAG.")
+    evidencias: list[dict] | None = Field(default=None, description="Evidencias de la ruta RAG: pasajes originales seleccionados por el modelo, o datos de estructura local con el conteo, la seccion y la version del archivo.")
     respuesta: str = Field(description="Texto de la respuesta o aviso de información insuficiente.")
     fuentes: list[str] = Field(
         description="Nombres de los archivos cargados que respaldan la respuesta; vacía si no hay."

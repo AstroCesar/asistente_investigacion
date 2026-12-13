@@ -102,4 +102,13 @@ EJEMPLOS = [
         "json": {"pregunta": "¿Qué filtro figura en la toma A2?"},
         "entorno": {"MODELO": "real", "API_KEY": ""},
     },
+    {
+        # Demuestra que el identificador sale del nombre: el mismo
+        # archivo cargado otra vez devuelve el mismo DOC-, no uno nuevo.
+        "id": "E-13",
+        "titulo": "El mismo archivo cargado otra vez",
+        "metodo": "POST",
+        "ruta": "/documentos",
+        "archivo": PRUEBA,
+    },
 ]
