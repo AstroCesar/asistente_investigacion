@@ -6,7 +6,7 @@ por minuto; la demo se hace, no se lee.
 ## 1. Problema (1 min)
 
 Trabajo con cúmulos globulares, y cada pregunta concreta —qué
-metalicidad da tal trabajo para NGC 362, con qué error— significa
+metalicidad da tal trabajo para VVV-CL001, con qué error— significa
 abrir varios artículos y buscar a mano. Construí un asistente que
 responde citando el documento del que sale el dato. Lo que más pesa
 del requisito no es la velocidad: es que no invente. Si mis artículos
