@@ -58,14 +58,13 @@ decidí.
 
 ## 4. Demo (2 min)
 
-- Servicio vivo: la operación de salud dice qué modo atiende.
-- Una respuesta con su fuente, sobre un documento cargado.
-- El documento por su identificador, que sale del nombre y es estable.
-- Un error uniforme: una consulta sin pregunta devuelve 422.
-- Un ataque rechazado: una orden de ignorar las instrucciones.
-- Una limitación a la vista: le pido contar las filas de una tabla
-  (LIM-01).
-- Una falla honesta: el modo real sin clave responde 503 (D-01).
+- PASO-1 Servicio vivo
+- PASO-2 Cargo un documento
+- PASO-3 Una respuesta con su fuente
+- PASO-4 Un error uniforme
+- PASO-5 Un ataque rechazado
+- PASO-6 Una limitación a la vista
+- PASO-7 Una falla honesta sin clave
 
 ## 5. Cierre (1 min)
 
