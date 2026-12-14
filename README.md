@@ -403,6 +403,38 @@ Para cerrar el Bloque 41 deben quedar estabilizados los escenarios, ejecución e
 
 ---
 
+## Gate 3: defensa, demostración y verificación
+
+Tres programas cierran la entrega. Ninguno necesita el proveedor salvo donde se indica.
+
+El guion de la defensa está en [docs/defensa.md](docs/defensa.md), con cinco secciones y su reparto de tiempo. Su medidor comprueba que lo que digo ahí sea cierto: que cada sección quepa en sus minutos, que los identificadores que cito existan, que las tecnologías que nombro estén en el código y que las cifras coincidan con lo que da el repositorio hoy.
+
+```powershell
+python medir_guion.py
+```
+
+Debe dar **9/9**. Si cambias el número de pruebas y no actualizas el guion, falla y dice la cifra vieja y la nueva. Pasó: el guion decía 480 cuando ya había 517.
+
+La demostración de siete pasos se ensaya sola, levantando dos copias del servicio y midiendo si cabe en dos minutos contando lo que se habla, lo que se teclea y lo que tarda el servicio.
+
+```powershell
+python ensayo_demo.py
+python ensayo_demo.py --respaldo
+```
+
+Debe dar **8/8**. Con `--respaldo` escribe [docs/demo_respaldo.md](docs/demo_respaldo.md), que es lo que se enseña si la demostración falla en vivo: lo que respondió cada paso la última vez.
+
+La rúbrica del Gate está escrita como datos en [rubrica_gate3.py](rubrica_gate3.py): ocho criterios que suman 100, cuatro condiciones que no se compensan y cinco entregables. El verificador la aplica ejecutando las veintidós fuentes de evidencia y escribe el informe.
+
+```powershell
+python verificar_gate3.py
+python verificar_gate3.py --con-docker --escribir
+```
+
+Sin `--con-docker` se salta lo que necesita contenedores y el resultado queda en **PROVISIONAL**, que es lo que significa: no es que algo falle, es que no se comprobó. Con `--escribir` deja el informe en [docs/gate3.md](docs/gate3.md). Las pruebas de los tres programas provocan defectos en el código confirmado y lo restauran después.
+
+---
+
 ## Benchmark y revisión del RAG
 
 | Evaluación | Resultado registrado | Qué permite concluir |
@@ -442,6 +474,10 @@ tests/                        Pruebas de componentes, contratos y errores
 docs/                         Guías, decisiones, evaluaciones y evidencia del curso
 experimentos/                 Ensayos conservados; su existencia no los activa
 compose.yaml                  Dos servicios y volumen persistente
+medir_guion.py                Reglas que comprueban el guion de la defensa
+ensayo_demo.py                Ensayo de la demostración y su respaldo
+rubrica_gate3.py              Rúbrica del Gate 3 escrita como datos
+verificar_gate3.py            Aplica la rúbrica y escribe el informe
 registrar_ejecucion.py        Generador de la evidencia del Bloque 41
 verificar_ejecucion.py        Escenarios por HTTP y comprobación de repetición
 verificar_registro.py         Coherencia y vigencia del registro

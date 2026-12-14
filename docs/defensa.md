@@ -35,7 +35,7 @@ entrada rechaza las órdenes hostiles, la recuperación busca en el
 las cifras contra lo recuperado y descarta lo que no se apoya en las
 fuentes (D-05). La referencia de la API no se escribe: se genera
 ejecutando 13 ejemplos reales contra el servicio, y un comando avisa
-si se quedó vieja (D-06). En total hay 480 pruebas automáticas que
+si se quedó vieja (D-06). En total hay 517 pruebas automáticas que
 corren en segundos.
 
 ## 3. Riesgos y límites (2 min)
