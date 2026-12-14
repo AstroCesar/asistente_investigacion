@@ -3,7 +3,7 @@
 Fecha: 2026-12-13
 Lector: Tres lecturas en frio de quien no escribio los documentos; ningun lector humano ajeno todavia
 Meta: llegar a la primera respuesta sin preguntas al autor y sin dejar hallazgos de documentacion. Con lecturas cronometradas, ademas en 30 minutos o menos.
-Huella del registro: 42841650c280
+Huella del registro: 4743c416d15b
 
 ## Pasadas
 
@@ -20,6 +20,7 @@ Huella del registro: 42841650c280
 | 9 | Codex, septima lectura | sin cronometrar | 0 | 1 | no cumple |
 | 10 | Codex, octava lectura | sin cronometrar | 0 | 1 | no cumple |
 | 11 | Codex, novena lectura: sin hallazgos de documentacion | sin cronometrar | 0 | 0 | cumple |
+| 12 | un amigo que no conoce el proyecto, con su propia IA y solo el README y docs/api.md | 11 min | 2 | 4 | no cumple |
 
 ## Observaciones
 
@@ -62,3 +63,7 @@ Huella del registro: 42841650c280
 | T-35 | 8 | entender el proyecto | Mi frase excluia al modo de practica de la comprobacion, y la tabla de dos lineas mas abajo decia que ese modo tambien la llama, en _con_respaldo. | documentacion | Fui al codigo en vez de seguir reescribiendo: _con_respaldo (servicio/main.py:155) aplica cadena.bloqueos a todo lo que sale por /consultas, de los dos modos. Lo que esas dos ramas se saltan es presentar_respuesta, la puerta de dentro, no la de salida. La frase original de la tabla era la correcta y la estropee yo en la pasada 6. Cuatro pasadas girando sobre la misma frase, y lo que la zanjo fue leer el codigo, no redactarla otra vez. | resuelta |
 | T-36 | 9 | probar un error | La referencia decia que un 504 no lo produce esta API y el README decia que lo devuelve el proveedor o la propia aplicacion. Lei la segunda frase como esta API. | documentacion | Dicho con precision y comprobado: el servicio no devuelve 504 en ninguna parte; es uno de los codigos que recibe del proveedor y reintenta, con su referencia de linea. | resuelta |
 | T-37 | 10 | hacer preguntas | La referencia decia que no hay forma de pedir una consulta sobre un documento concreto, y el README trae una pregunta que dice usa solo esa tabla. | documentacion | Separadas las dos cosas: no hay un parametro que lo limite, y pedirlo dentro del texto es una peticion al modelo, no una garantia. | resuelta |
+| T-38 | 12 | clonar | El clon fallo dos veces por la conexion y el backend TLS de Git. Se resolvio cambiando ese backend. | entorno | Entrada en problemas frecuentes con el arreglo que le funciono. No es del proyecto, pero le costo tiempo y una pregunta. | resuelta |
+| T-39 | 12 | instalar | pip fallo con PermissionError al desempaquetar, porque su usuario no podia escribir en la carpeta temporal. Al quedarse sin entorno tiro del uvicorn del sistema y fallo por una dependencia que si esta declarada. | entorno | Entrada en problemas frecuentes que separa la causa del sintoma: la dependencia que falta es consecuencia, no el problema. | resuelta |
+| T-40 | 12 | hacer preguntas | Pregunto por el intervalo de las tomas, que el README nombra entre las que el modo de practica reconoce, y el servicio se abstuvo. No pudo explicarselo con los dos documentos. | documentacion | Tenia razon y el fallo era mio: esa pregunta se responde con otro archivo. Anadida con su archivo y su respuesta medida, y el enlace a las preguntas de evaluacion, que ya estaban en el repositorio y no se citaban desde ninguna parte. | resuelta |
+| T-41 | 12 | arrancar | El README abria el arranque con Docker Compose aunque le habian dicho que no hacia falta Docker. Encontro la via con uvicorn, pero buscandola. | documentacion | La seccion empieza diciendo que hay dos vias y cual no necesita Docker ni clave. | resuelta |

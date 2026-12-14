@@ -157,6 +157,8 @@ La interfaz llama a `http://api:8000` dentro de la red de Compose. En el navegad
 
 ## Cómo arrancar
 
+Hay dos formas y conviene elegir antes de seguir. Con **Docker Compose** se levantan la API y la interfaz web, y es la vía completa. Con **uvicorn a secas** se levanta solo la API, sin Docker y sin clave, en modo de práctica: es lo mínimo para probarla y está unas líneas más abajo, después del bloque de Compose.
+
 ```powershell
 docker compose config --quiet
 docker compose up -d --build --wait --wait-timeout 90
@@ -264,6 +266,7 @@ python registrar_ejecucion.py
 ```
 
 Aquí hay una parada a mano y por eso el bloque termina ahí. Abre [el registro de ejecución](docs/registro_ejecucion.md) y completa `Qué se observó`, `Qué no se probó` y un único `Siguiente paso`. El generador escribe entre sus marcas automáticas; esos tres campos son tuyos. Cuando estén escritos:
+- La otra pregunta que el modo de práctica reconoce sale de otro archivo: carga `docs/datos_prueba/plan_transito.txt` y pregunta «¿Cada cuánto se planifican las tomas?». Debe contestar «Las tomas se planifican cada 10 minutos.» citando ese archivo por su nombre, sin la carpeta. Si la haces con el registro de sesión cargado y no con este archivo, se abstiene, y hace bien: el dato no está ahí. Las dos preguntas con su respuesta y su archivo están en [preguntas de evaluación](docs/datos_prueba/preguntas_evaluacion.md).
 
 ```powershell
 python verificar_registro.py
@@ -460,6 +463,8 @@ Se conserva el volumen con los catálogos. Para continuar, usa el mismo identifi
 
 ## Problemas frecuentes
 
+- **El clon falla con un error de TLS o de conexión:** no es del repositorio. En Windows suele arreglarse cambiando el backend TLS de Git con `git config --global http.sslBackend schannel` y volviendo a clonar. Me lo reportó quien probó el proyecto desde una red restringida.
+- **`pip` falla con PermissionError al desempaquetar un paquete:** el usuario con el que ejecutas no puede escribir en la carpeta temporal del sistema. Tampoco es del proyecto: revisa esos permisos o ejecuta desde una cuenta que sí pueda escribir. Si te quedas sin entorno y tiras del `uvicorn` del sistema, faltarán dependencias declaradas en `requirements.txt` y el arranque fallará por otra cosa, que es el síntoma y no la causa.
 - **Puerto ocupado:** comprueba 8000 y 8080 y detén solo el proceso que conozcas. Si cambias los puertos, actualiza las direcciones y las variables externas de los verificadores.
 - **Modo real sin clave:** completa `API_KEY` localmente y recrea los servicios. El modo simulado puede arrancar sin clave, pero no demuestra la consulta del RAG.
 - **Error 503/504 o cuota agotada:** conserva el fallo y vuelve a intentar más tarde. No significa que el artículo carezca del dato; tampoco se sustituye por una respuesta simulada en silencio. El 503 sí es un estado que la API declara; el 504 no lo devuelve este servicio en ninguna parte: es uno de los códigos que recibe del proveedor y reintenta, junto al 500 y al 502 (servicio/fallos_proveedor.py:41). Por eso no figura en el contrato ni en la referencia: lo que ves como 504 viene de más arriba.

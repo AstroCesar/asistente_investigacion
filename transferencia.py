@@ -124,6 +124,14 @@ PASADAS = [
         "preguntas_al_autor": 0,
         "llego_a_respuesta": True,
     },
+    {
+        "numero": 12,
+        "lector": "un amigo que no conoce el proyecto, con su "
+        "propia IA y solo el README y docs/api.md",
+        "minutos": 11,
+        "preguntas_al_autor": 2,
+        "llego_a_respuesta": True,
+    },
 ]
 
 OBSERVACIONES = [
@@ -627,6 +635,51 @@ OBSERVACIONES = [
         "limite, y pedirlo dentro del texto es una peticion al modelo, "
         "no una garantia.",
         "verificacion": ("docs/api.md", "no una garantia"),
+        "estado": "resuelta",
+    },
+    # --- Pasada 12: el primer lector humano ajeno ------------------
+    {
+        "id": "T-38",
+        "pasada": 12,
+        "momento": "clonar",
+        "que_paso": "El clon fallo dos veces por la conexion y el backend TLS de Git. Se resolvio cambiando ese backend.",
+        "pregunto": True,
+        "causa": "entorno",
+        "arreglo": "Entrada en problemas frecuentes con el arreglo que le funciono. No es del proyecto, pero le costo tiempo y una pregunta.",
+        "verificacion": ("README.md", "backend TLS"),
+        "estado": "resuelta",
+    },
+    {
+        "id": "T-39",
+        "pasada": 12,
+        "momento": "instalar",
+        "que_paso": "pip fallo con PermissionError al desempaquetar, porque su usuario no podia escribir en la carpeta temporal. Al quedarse sin entorno tiro del uvicorn del sistema y fallo por una dependencia que si esta declarada.",
+        "pregunto": True,
+        "causa": "entorno",
+        "arreglo": "Entrada en problemas frecuentes que separa la causa del sintoma: la dependencia que falta es consecuencia, no el problema.",
+        "verificacion": ("README.md", "PermissionError"),
+        "estado": "resuelta",
+    },
+    {
+        "id": "T-40",
+        "pasada": 12,
+        "momento": "hacer preguntas",
+        "que_paso": "Pregunto por el intervalo de las tomas, que el README nombra entre las que el modo de practica reconoce, y el servicio se abstuvo. No pudo explicarselo con los dos documentos.",
+        "pregunto": False,
+        "causa": "documentacion",
+        "arreglo": "Tenia razon y el fallo era mio: esa pregunta se responde con otro archivo. Anadida con su archivo y su respuesta medida, y el enlace a las preguntas de evaluacion, que ya estaban en el repositorio y no se citaban desde ninguna parte.",
+        "verificacion": ("README.md", "plan_transito.txt"),
+        "estado": "resuelta",
+    },
+    {
+        "id": "T-41",
+        "pasada": 12,
+        "momento": "arrancar",
+        "que_paso": "El README abria el arranque con Docker Compose aunque le habian dicho que no hacia falta Docker. Encontro la via con uvicorn, pero buscandola.",
+        "pregunto": False,
+        "causa": "documentacion",
+        "arreglo": "La seccion empieza diciendo que hay dos vias y cual no necesita Docker ni clave.",
+        "verificacion": ("README.md", "Hay dos formas y conviene elegir"),
         "estado": "resuelta",
     },
 ]
