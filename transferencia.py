@@ -32,7 +32,7 @@ Cada pasada lleva su propio lector, porque no fue el mismo.
 
 LECTOR = (
     "Once lecturas en frio de quien no escribio los documentos y "
-    "dos pasadas de un amigo que no conoce el proyecto, con su "
+    "cuatro pasadas de un amigo que no conoce el proyecto, con su "
     "propia IA y solo el README y docs/api.md"
 )
 META = {"minutos": 30, "preguntas": 0, "documentacion_abierta": 0}
@@ -145,6 +145,14 @@ PASADAS = [
         "numero": 14,
         "lector": "el mismo amigo, tercer clon nuevo, sobre el aviso "
         "ya movido de sitio",
+        "minutos": 2,
+        "preguntas_al_autor": 0,
+        "llego_a_respuesta": True,
+    },
+    {
+        "numero": 15,
+        "lector": "el mismo amigo, cuarto clon nuevo, sin un solo "
+        "tropiezo que contar",
         "minutos": 2,
         "preguntas_al_autor": 0,
         "llego_a_respuesta": True,

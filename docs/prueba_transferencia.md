@@ -1,9 +1,9 @@
 # Prueba de transferencia
 
 Fecha: 2026-12-13
-Lector: Once lecturas en frio de quien no escribio los documentos y dos pasadas de un amigo que no conoce el proyecto, con su propia IA y solo el README y docs/api.md
+Lector: Once lecturas en frio de quien no escribio los documentos y cuatro pasadas de un amigo que no conoce el proyecto, con su propia IA y solo el README y docs/api.md
 Meta: llegar a la primera respuesta sin preguntas al autor y sin dejar hallazgos de documentacion. Con lecturas cronometradas, ademas en 30 minutos o menos.
-Huella del registro: 8976d93757ab
+Huella del registro: 517bdb607c59
 
 ## Pasadas
 
@@ -23,6 +23,7 @@ Huella del registro: 8976d93757ab
 | 12 | un amigo que no conoce el proyecto, con su propia IA y solo el README y docs/api.md | 11 min | 2 | 4 | no cumple |
 | 13 | el mismo amigo, desde un clon nuevo, sobre los documentos ya corregidos | 2 min | 0 | 1 | no cumple |
 | 14 | el mismo amigo, tercer clon nuevo, sobre el aviso ya movido de sitio | 2 min | 0 | 1 | no cumple |
+| 15 | el mismo amigo, cuarto clon nuevo, sin un solo tropiezo que contar | 2 min | 0 | 0 | cumple |
 
 ## Observaciones
 
