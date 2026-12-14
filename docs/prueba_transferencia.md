@@ -1,9 +1,9 @@
 # Prueba de transferencia
 
 Fecha: 2026-12-13
-Lector: Tres lecturas en frio de quien no escribio los documentos; ningun lector humano ajeno todavia
+Lector: Once lecturas en frio de quien no escribio los documentos y dos pasadas de un amigo que no conoce el proyecto, con su propia IA y solo el README y docs/api.md
 Meta: llegar a la primera respuesta sin preguntas al autor y sin dejar hallazgos de documentacion. Con lecturas cronometradas, ademas en 30 minutos o menos.
-Huella del registro: 4743c416d15b
+Huella del registro: b652da05babf
 
 ## Pasadas
 
@@ -21,6 +21,7 @@ Huella del registro: 4743c416d15b
 | 10 | Codex, octava lectura | sin cronometrar | 0 | 1 | no cumple |
 | 11 | Codex, novena lectura: sin hallazgos de documentacion | sin cronometrar | 0 | 0 | cumple |
 | 12 | un amigo que no conoce el proyecto, con su propia IA y solo el README y docs/api.md | 11 min | 2 | 4 | no cumple |
+| 13 | el mismo amigo, desde un clon nuevo, sobre los documentos ya corregidos | 2 min | 0 | 1 | no cumple |
 
 ## Observaciones
 
@@ -67,3 +68,4 @@ Huella del registro: 4743c416d15b
 | T-39 | 12 | instalar | pip fallo con PermissionError al desempaquetar, porque su usuario no podia escribir en la carpeta temporal. Al quedarse sin entorno tiro del uvicorn del sistema y fallo por una dependencia que si esta declarada. | entorno | Entrada en problemas frecuentes que separa la causa del sintoma: la dependencia que falta es consecuencia, no el problema. | resuelta |
 | T-40 | 12 | hacer preguntas | Pregunto por el intervalo de las tomas, que el README nombra entre las que el modo de practica reconoce, y el servicio se abstuvo. No pudo explicarselo con los dos documentos. | documentacion | Tenia razon y el fallo era mio: esa pregunta se responde con otro archivo. Anadida con su archivo y su respuesta medida, y el enlace a las preguntas de evaluacion, que ya estaban en el repositorio y no se citaban desde ninguna parte. | resuelta |
 | T-41 | 12 | arrancar | El README abria el arranque con Docker Compose aunque le habian dicho que no hacia falta Docker. Encontro la via con uvicorn, pero buscandola. | documentacion | La seccion empieza diciendo que hay dos vias y cual no necesita Docker ni clave. | resuelta |
+| T-42 | 13 | comprobar de mas | No se trabo en ninguna de las cinco tareas. Tuvo una duda menor al buscar por que se abstenia la segunda pregunta de practica: el aviso de que necesita otro archivo estaba 27 lineas mas abajo de donde se nombra la pregunta. | documentacion | Dicho donde se nombra la pregunta, no solo donde se comprueba. Una frase, pero es la que le hizo buscar. | resuelta |

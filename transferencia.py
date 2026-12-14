@@ -31,8 +31,9 @@ Cada pasada lleva su propio lector, porque no fue el mismo.
 """
 
 LECTOR = (
-    "Tres lecturas en frio de quien no escribio los documentos; "
-    "ningun lector humano ajeno todavia"
+    "Once lecturas en frio de quien no escribio los documentos y "
+    "dos pasadas de un amigo que no conoce el proyecto, con su "
+    "propia IA y solo el README y docs/api.md"
 )
 META = {"minutos": 30, "preguntas": 0, "documentacion_abierta": 0}
 CAUSAS = ("documentacion", "entorno", "expectativa", "producto")
@@ -130,6 +131,14 @@ PASADAS = [
         "propia IA y solo el README y docs/api.md",
         "minutos": 11,
         "preguntas_al_autor": 2,
+        "llego_a_respuesta": True,
+    },
+    {
+        "numero": 13,
+        "lector": "el mismo amigo, desde un clon nuevo, sobre los "
+        "documentos ya corregidos",
+        "minutos": 2,
+        "preguntas_al_autor": 0,
         "llego_a_respuesta": True,
     },
 ]
@@ -680,6 +689,22 @@ OBSERVACIONES = [
         "causa": "documentacion",
         "arreglo": "La seccion empieza diciendo que hay dos vias y cual no necesita Docker ni clave.",
         "verificacion": ("README.md", "Hay dos formas y conviene elegir"),
+        "estado": "resuelta",
+    },
+    # --- Pasada 13: el mismo lector sobre lo corregido -------------
+    {
+        "id": "T-42",
+        "pasada": 13,
+        "momento": "comprobar de mas",
+        "que_paso": "No se trabo en ninguna de las cinco tareas. "
+        "Tuvo una duda menor al buscar por que se abstenia la segunda "
+        "pregunta de practica: el aviso de que necesita otro archivo "
+        "estaba 27 lineas mas abajo de donde se nombra la pregunta.",
+        "pregunto": False,
+        "causa": "documentacion",
+        "arreglo": "Dicho donde se nombra la pregunta, no solo donde "
+        "se comprueba. Una frase, pero es la que le hizo buscar.",
+        "verificacion": ("README.md", "necesita otro archivo"),
         "estado": "resuelta",
     },
 ]
