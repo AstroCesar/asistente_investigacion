@@ -141,6 +141,14 @@ PASADAS = [
         "preguntas_al_autor": 0,
         "llego_a_respuesta": True,
     },
+    {
+        "numero": 14,
+        "lector": "el mismo amigo, tercer clon nuevo, sobre el aviso "
+        "ya movido de sitio",
+        "minutos": 2,
+        "preguntas_al_autor": 0,
+        "llego_a_respuesta": True,
+    },
 ]
 
 OBSERVACIONES = [
@@ -703,8 +711,28 @@ OBSERVACIONES = [
         "pregunto": False,
         "causa": "documentacion",
         "arreglo": "Dicho donde se nombra la pregunta, no solo donde "
-        "se comprueba. Una frase, pero es la que le hizo buscar.",
-        "verificacion": ("README.md", "necesita otro archivo"),
+        "se comprueba. Lo hice con un cartel que remitia mas abajo, y la "
+        "pasada siguiente demostro que no bastaba: T-43 lo sustituye por "
+        "el dato en la misma frase.",
+        "verificacion": ("README.md", "se responde con otro archivo"),
+        "estado": "resuelta",
+    },
+    # --- Pasada 14: el aviso estaba, el dato no -------------------
+    {
+        "id": "T-43",
+        "pasada": 14,
+        "momento": "comprobar de mas",
+        "que_paso": "El aviso de la pasada anterior ya estaba junto "
+        "al recorrido de practica, pero tuvo que seguir leyendo "
+        "hasta los escenarios del bloque 41 para encontrar el "
+        "nombre del archivo y la respuesta esperada.",
+        "pregunto": False,
+        "causa": "documentacion",
+        "arreglo": "Mi arreglo anterior fue un cartel y no el dato: "
+        "decia que el archivo estaba mas abajo en vez de nombrarlo. "
+        "Ahora el nombre y la respuesta estan en la misma frase, y "
+        "no hay nada que seguir leyendo.",
+        "verificacion": ("README.md", "planifican cada 10 minutos"),
         "estado": "resuelta",
     },
 ]

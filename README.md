@@ -239,7 +239,7 @@ Los tres pasos de arriba son del modo real y necesitan clave. **Si arrancaste co
 - `/salud` de la API debe decir `estado: ok` y `modelo_activo: simulado`.
 - Sube [docs/datos_prueba/registro_sesion.md](docs/datos_prueba/registro_sesion.md) por `POST /documentos`.
 - Pregunta en la interfaz: «¿Qué filtro figura en la toma A2?». Debe contestar «El filtro de la toma A2 es rojo.» citando el archivo `docs/datos_prueba/registro_sesion.md`, que en la respuesta HTTP aparece por su nombre a secas, sin la carpeta.
-- El modo de práctica solo reconoce esa pregunta y «¿Cada cuánto se planifican las tomas?» ([servicio/logica.py:85](servicio/logica.py)). Esa segunda pregunta necesita otro archivo, y más abajo digo cuál. Con cualquier otra se abstiene, y eso también es la respuesta correcta.
+- El modo de práctica solo reconoce esa pregunta y «¿Cada cuánto se planifican las tomas?» ([servicio/logica.py:85](servicio/logica.py)). Esa segunda pregunta se responde con otro archivo: carga `docs/datos_prueba/plan_transito.txt` y contesta «Las tomas se planifican cada 10 minutos.». Con cualquier otra se abstiene, y eso también es la respuesta correcta.
 
 4. Para comprobar los componentes localmente, con el entorno de desarrollo ya instalado:
 
