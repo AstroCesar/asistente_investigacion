@@ -5,10 +5,10 @@
 
 | Campo | Valor |
 |---|---|
-| Fecha (UTC) | 2026-12-07 22:34:37 |
-| Commit del código | 51d8329 (sin cambios) |
+| Fecha (UTC) | 2026-12-17 05:21:28 |
+| Commit del código | 65aeb5e (sin cambios) |
 | Python local (verificador) | 3.14.7 |
-| Imágenes | asistente-investigacion/api:0.8-b41 (healthy), sha256:f75bc832a128eb48bf82182752b508514fc48959d65770e4be1ce7d1606e46cb (healthy) |
+| Imágenes | asistente-investigacion/api:0.8-b41 (healthy), asistente-investigacion/interfaz:0.7-b41 (healthy) |
 | Pausa entre escenarios | 20 segundos; fuera de la latencia HTTP |
 | Comando de escenarios | `python ejecutar_escenarios.py --destino interfaz` |
 
@@ -27,7 +27,7 @@
 ## Resultados
 
 - Escenarios: 14 de 14 cumplidos por la interfaz.
-- Pruebas automáticas: 363 pasan, 0 fallan, 3 omitidas.
+- Pruebas automáticas: 517 pasan, 0 fallan, 5 omitidas.
 - Verificador de ejecución: 5 de 5 comprobaciones cumplidas.
 - Ajustes: 7 iteraciones, 6 conservadas (ver docs/bitacora_ajustes.md).
 
